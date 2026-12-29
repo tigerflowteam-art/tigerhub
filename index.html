@@ -1213,7 +1213,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v62';
+const APP_VERSION = 'v63';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -9138,7 +9138,11 @@ const MODULES_COMMERCIAL = ['sales'];
    la vue d'équipe, et le journal d'audit qui reste votre trace à vous.
    Les leads lui sont ouverts, mais seulement les siens : sans ça il ne
    peut pas tenir le délai de 2 heures qu'on lui demande. */
-const SECTIONS_FERMEES = ['settings', 'reps', 'audit'];
+const SECTIONS_FERMEES = ['settings', 'reps', 'audit', 'contracts', 'perf', 'leads'];
+/* Pourquoi ces trois de plus : un commercial ne peut ni envoyer ni signer
+   un contrat, il n'en suit que l'état — visible dans le pipeline et dans
+   ses clients. Ses performances et ses nouveaux leads sont remontés sur
+   son tableau de bord : neuf écrans au lieu de douze, pour le même travail. */
 function accessibleModule(m){
   if(CURRENT_USER.isOwner) return true;
   return MODULES_COMMERCIAL.includes(m.id);
@@ -9319,6 +9323,16 @@ function renderSalesDashboard(){
       <div class="stat-card green" onclick="gotoSales('clients')" style="cursor:pointer"><div class="stat-card-icon">${ic('ti-trophy')}</div>
         <div class="val">${gagnes.length}</div><div class="label">Clients · ${mrr} € MRR</div></div>
     </div>
+
+    ${(()=>{ const mesLeads = LEADS.filter(l=>monPerimetreLead(l) && l.statut === 'Attribué');
+      if(!mesLeads.length) return '';
+      const urgents = mesLeads.filter(l=>l.recu && (Date.now()-new Date(l.recu))/3600000 > 1.5).length;
+      return `<div class="alert ${urgents?'warn':'opp'}" style="margin-bottom:16px">
+        <div class="alert-icon">${ic('ti-bell',14)}</div>
+        <div class="alert-text"><b>${mesLeads.length} nouveau${mesLeads.length>1?'x':''} lead${mesLeads.length>1?'s':''} pour vous.</b>
+          ${urgents?`${urgents} ${urgents>1?'dépassent':'dépasse'} le délai de 2 heures. `:''}
+          ${mesLeads.slice(0,3).map(l=>esc(l.entreprise||'—')).join(' · ')}${mesLeads.length>3?` et ${mesLeads.length-3} autre${mesLeads.length-3>1?'s':''}`:''}.</div></div>`;
+    })()}
 
     <div class="grid-2">
       <div class="card">

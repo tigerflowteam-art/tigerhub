@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v63** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Vue commercial allégée : 12 → 9 écrans |
 | **v62** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Périmètre du commercial arrêté |
 | **v61** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Aperçu de la vue commercial |
 | **v60** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Correction : trois modules écrasés par du code mort |
@@ -30,6 +31,20 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v63 — 29 décembre 2026
+
+**Vue commercial allégée — douze écrans deviennent neuf.**
+
+Trois sections retirées à un commercial, sans rien perdre de son travail :
+Contrats, parce qu'il ne peut ni envoyer ni signer et que l'état est déjà
+visible dans le pipeline et ses clients ; Performances, parce que son
+tableau de bord affiche déjà son activité et ses taux ; Leads entrants,
+parce que ses nouveaux leads remontent désormais en bandeau sur son
+tableau de bord, avec l'alerte quand le délai de deux heures est dépassé.
+
+Il lui reste : tableau de bord, prospects, prospection, pipeline,
+rendez-vous, devis, clients, commissions, documents et scripts.
 
 ### v62 — 29 décembre 2026
 
