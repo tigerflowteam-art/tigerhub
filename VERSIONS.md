@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v56** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Visibilité fondatrice, Veille, Semaine |
 | **v55** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Équipe & ressources, Centre IA, Versions livrées |
 | **v54** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Cockpit de lancement : Accueil, Lancements, OKR |
 | **v53** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Numéro de version visible, anti-cache |
@@ -23,6 +24,23 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v56 — 29 décembre 2026
+
+**Visibilité fondatrice** — votre voix, distincte des pages de la marque.
+Trois sujets de publication avec leur angle et la raison de les traiter,
+les relais à atteindre (fédérations, presse métier, pairs fondateurs),
+et les occasions de prise de parole avec leur coût en temps.
+
+**Veille concurrentielle** (9 → 5 sections) — un comparatif fonctionnel
+face à Stann et InterFast, les tarifs avec leur source, les observations
+datées, et les opportunités : ce qu'ils ne font pas. Le tableau de bord
+lit désormais le comparatif au lieu d'afficher des zéros. Sections
+retirées : SEO, Publicités et Marketing, repliées dans le comparatif.
+
+**Planificateur — Cette semaine** — toutes les échéances des modules au
+même endroit : recrutements, versions attendues, publications prévues,
+relances commerciales, rendez-vous. Rien ne s'y saisit.
 
 ### v55 — 29 décembre 2026
 

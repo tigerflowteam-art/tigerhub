@@ -991,6 +991,7 @@ const ICONS = {
 'message-2':'<path d="M4 5h16v11H8l-4 4z"/>',
 'message-code':'<path d="M4 5h16v11H8l-4 4z"/><polyline points="10,9 8,11 10,13"/><polyline points="14,9 16,11 14,13"/>',
 'messages':'<path d="M3 5h13v8H9l-3 3v-3H3z"/><path d="M10 9h11v8h-4l-3 3v-3h-4z" opacity="0.5"/>',
+'microphone':'<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><line x1="12" y1="18" x2="12" y2="22"/>',
 'news':'<rect x="3" y="4" width="18" height="16" rx="1"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/>',
 'note':'<rect x="5" y="3" width="14" height="18" rx="1"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/>',
 'notebook':'<rect x="5" y="3" width="14" height="18" rx="1"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="12" y1="8" x2="17" y2="8"/><line x1="12" y1="12" x2="17" y2="12"/>',
@@ -1061,14 +1062,7 @@ const MODULES = [
   ]},
   { id:'planner', label:'Planificateur quotidien', group:'🧠 Organisation personnelle', icon:'ti-calendar-event', sections:[
     { id:'today', label:"Aujourd'hui", icon:'ti-sun', kind:'plannerToday' },
-    { id:'week', label:'Cette semaine', icon:'ti-calendar-week', desc:"Vue étendue sur 7 jours." },
-    { id:'calendar', label:'Calendrier', icon:'ti-calendar', desc:"Vue calendrier une fois les tâches datées." },
-    { id:'all', label:'Toutes les tâches', icon:'ti-list', desc:"Vue complète, actives et terminées." },
-    { id:'priorities', label:'Priorités', icon:'ti-star', desc:"Vue dédiée aux tâches prioritaires." },
-    { id:'routine', label:'Routine', icon:'ti-repeat', desc:"Tâches récurrentes." },
-    { id:'goals', label:'Objectifs', icon:'ti-target', desc:"Objectifs personnels à plus long terme." },
-    { id:'archives', label:'Archives', icon:'ti-archive', desc:"Historique des tâches terminées." },
-    { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Préférences d'affichage et de tri." },
+    { id:'week', label:'Cette semaine', icon:'ti-calendar', kind:'plannerWeek' },
   ]},
   { id:'ideabox', label:'Boîte à idées', icon:'ti-bulb', sections:[
     { id:'inbox', label:'Boîte de réception', icon:'ti-inbox', kind:'ideaInbox' },
@@ -1094,9 +1088,9 @@ const MODULES = [
   ]},
 
   { id:'visibility', label:'Visibilité fondatrice', icon:'ti-user-check', sections:[
-    { id:'presence', label:'Présence', icon:'ti-share', desc:"Prises de parole et publications personnelles de la fondatrice." },
-    { id:'network', label:'Réseau', icon:'ti-users', desc:"Relations et communautés à entretenir." },
-    { id:'opportunities', label:'Opportunités', icon:'ti-sparkles', desc:"Podcasts, interventions et collaborations à saisir." },
+    { id:'presence', label:'Présence', icon:'ti-user-check', kind:'visPresence' },
+    { id:'network', label:'Réseau', icon:'ti-share', kind:'visNetwork' },
+    { id:'opportunities', label:'Opportunités', icon:'ti-microphone', kind:'visOpportunities' },
   ]},
   { id:'sales', label:'Prospection commerciale', icon:'ti-briefcase', sections:[
     { id:'sales-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', kind:'salesDashboard' },
@@ -1168,13 +1162,9 @@ const MODULES = [
   { id:'competitor', label:'Veille concurrentielle', icon:'ti-eye', sections:[
     { id:'cw-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', kind:'cwDashboard' },
     { id:'competitors', label:'Concurrents', icon:'ti-building', kind:'cwCompetitors' },
-    { id:'features', label:'Fonctionnalités', icon:'ti-puzzle', desc:"Comparaison avec TigerFlow." },
-    { id:'pricing', label:'Tarifs', icon:'ti-tag', desc:"Évolution des grilles tarifaires." },
-    { id:'marketing', label:'Marketing', icon:'ti-speakerphone', desc:"Positionnement marketing des concurrents." },
-    { id:'seo', label:'SEO', icon:'ti-search', desc:"Positionnement SEO comparé." },
-    { id:'ads', label:'Publicités', icon:'ti-ad-2', desc:"Publicités actives des concurrents." },
-    { id:'news', label:'Actualités', icon:'ti-news', desc:"Fil d'annonces et de sorties." },
-    { id:'opportunities', label:'Opportunités', icon:'ti-bulb', desc:"Faiblesses à exploiter." },
+    { id:'features', label:'Comparatif', icon:'ti-list-check', kind:'cwCompare' },
+    { id:'news', label:'Observations', icon:'ti-news', kind:'cwNews' },
+    { id:'opportunities', label:'Opportunités', icon:'ti-trophy', kind:'cwOpps' },
   ]},
   { id:'ai', label:'Centre IA', icon:'ti-brain', sections:[
     { id:'tools', label:'Outils IA', icon:'ti-tools', kind:'aiTools' },
@@ -1230,7 +1220,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v55';
+const APP_VERSION = 'v56';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1507,6 +1497,13 @@ function panelTemplate(moduleId, s){
     case 'aiTools': return `<div class="page-head"><div><h1>Outils IA</h1><p class="subtitle">Ce que vous utilisez, ce que vous avez écarté, et pourquoi</p></div></div><div id="${p}-toolsContent"></div>`;
     case 'aiPrompts': return `<div class="page-head"><div><h1>Prompts</h1><p class="subtitle">Ceux qui ont donné un bon résultat, prêts à réutiliser</p></div></div><div id="${p}-promptsContent"></div>`;
     case 'aiUsages': return `<div class="page-head"><div><h1>Usages &amp; limites</h1><p class="subtitle">Où l'IA est dans votre travail, et où elle ne doit pas être</p></div></div><div id="${p}-usagesContent"></div>`;
+    case 'visPresence': return `<div class="page-head"><div><h1>Présence</h1><p class="subtitle">Ce que vous dites en votre nom, pas au nom de la marque</p></div></div><div id="${p}-presenceContent"></div>`;
+    case 'visNetwork': return `<div class="page-head"><div><h1>Réseau</h1><p class="subtitle">Qui peut vous ouvrir des portes</p></div></div><div id="${p}-networkContent"></div>`;
+    case 'visOpportunities': return `<div class="page-head"><div><h1>Opportunités</h1><p class="subtitle">Parler de TigerFlow ailleurs que sur vos pages</p></div></div><div id="${p}-opportunitiesContent"></div>`;
+    case 'cwCompare': return `<div class="page-head"><div><h1>Comparatif</h1><p class="subtitle">Fonctionnalités et tarifs, face à face</p></div></div><div id="${p}-featuresContent"></div>`;
+    case 'cwNews': return `<div class="page-head"><div><h1>Observations</h1><p class="subtitle">Ce que vous relevez chez eux, daté</p></div></div><div id="${p}-newsContent"></div>`;
+    case 'cwOpps': return `<div class="page-head"><div><h1>Opportunités</h1><p class="subtitle">Ce qu'ils ne font pas, et ce que vous en faites</p></div></div><div id="${p}-opportunitiesContent"></div>`;
+    case 'plannerWeek': return `<div class="page-head"><div><h1>Cette semaine</h1><p class="subtitle">Toutes les échéances des modules, au même endroit</p></div></div><div id="${p}-weekContent"></div>`;
     case 'finDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Combien j'ai, combien je brûle, combien de temps je tiens</p></div></div><div id="${p}-dashboardContent"></div>`;
     case 'finRevenue': return `<div class="page-head"><div><h1>Revenus</h1><p class="subtitle">Abonnements lus depuis les clients gagnés, plus les revenus ponctuels</p></div></div><div id="${p}-revenueContent"></div>`;
     case 'finExpenses': return `<div class="page-head"><div><h1>Dépenses</h1><p class="subtitle">Charges d'exploitation — la seule saisie financière de TigerHub</p></div></div><div id="${p}-expensesContent"></div>`;
@@ -1516,7 +1513,8 @@ function panelTemplate(moduleId, s){
     case 'finForecast': return `<div class="page-head"><div><h1>Prévisions</h1><p class="subtitle">Quand atteindrez-vous l'équilibre, et que faut-il vendre</p></div></div><div id="${p}-forecastContent"></div>`;
     case 'finKpi': return `<div class="page-head"><div><h1>KPI</h1><p class="subtitle">Les indicateurs qui comptent, et d'où vient chaque chiffre</p></div></div><div id="${p}-kpiContent"></div>`;
     case 'finSettings': return `<div class="page-head"><div><h1>Paramètres</h1><p class="subtitle">Trésorerie de départ, objectifs et tarification</p></div></div><div id="${p}-settingsContent"></div>`;
-    case 'cwDashboard': return `<h1>Tableau de bord</h1><p class="subtitle">Que font mes concurrents et quelles opportunités puis-je saisir ?</p><div class="stats-grid" id="${p}-statsGrid"></div>`;
+    case 'cwDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Que font mes concurrents et quelles opportunités puis-je saisir ?</p></div></div>
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)" id="${p}-statsGrid"></div><div id="${p}-content"></div>`;
     case 'cwCompetitors': return `
       <h1>Concurrents</h1><p class="subtitle">Ceux que tu surveilles activement</p>
       <div class="capture"><div class="capture-row">
@@ -2008,6 +2006,321 @@ function renderAiUsages(){
 }
 
 function renderAiAll(){ renderAiTools(); renderAiPrompts(); renderAiUsages(); }
+
+/* ================= VISIBILITÉ FONDATRICE =================
+   Votre voix, distincte des pages de la marque. Les pages TigerFlow
+   sont gérées dans Marketing : ici c'est ce que vous dites en votre nom. */
+
+const PRESENCE_STATUSES = ['Idée','À écrire','Prêt','Publié','Abandonné'];
+const FOUNDER_POSTS = [
+  { id:'fp1', titre:"Pourquoi j'ai créé TigerFlow", plateforme:'LinkedIn perso', statut:'Idée',
+    datePrevue:'2027-01-12', angle:"Trois ans dans la dératisation : interventions sur WhatsApp, planning sur Google Agenda, devis dans un logiciel, contrats dans un autre. Aucun outil ne parlait aux sociétés dont les clients sont des particuliers.",
+    pourquoi:"Donne la légitimité métier. C'est ce qui vous distingue d'un éditeur qui n'a jamais vu un chantier." },
+  { id:'fp2', titre:"Ce que j'ai appris en gérant 10 salariés pendant 10 ans", plateforme:'LinkedIn perso', statut:'Idée',
+    datePrevue:'2027-02-02', angle:"Ce que le terrain apprend sur l'organisation, et pourquoi j'ai construit l'outil que j'aurais voulu avoir.",
+    pourquoi:"Crédibilité auprès des patrons de TPE, qui vivent la même chose." },
+  { id:'fp3', titre:"Construire un logiciel depuis l'autre bout du monde", plateforme:'LinkedIn perso', statut:'Idée',
+    datePrevue:'2027-02-16', angle:"Une équipe au Vietnam, des clients en France, un marché qu'on connaît de l'intérieur.",
+    pourquoi:"Sujet qui circule bien. Attention : ne pas donner l'impression d'un service délocalisé." },
+];
+const NETWORK_TYPES = ['Fédération','Média','Pair fondateur','Influenceur métier','Partenaire potentiel'];
+const NETWORK = [
+  { id:'nw1', nom:"Fédérations et syndicats du métier", type:'Fédération', statut:'À contacter',
+    pourquoi:"Accès direct à des centaines d'entreprises du secteur, et une caution professionnelle.",
+    action:"Identifier les fédérations 3D et assainissement, repérer qui y publie." },
+  { id:'nw2', nom:"Presse spécialisée du bâtiment et des services", type:'Média', statut:'À contacter',
+    pourquoi:"Un article dans un titre que lisent les patrons de TPE vaut des mois de publicité.",
+    action:"Lister 5 titres, repérer les journalistes qui traitent d'outils numériques." },
+  { id:'nw3', nom:"Fondateurs de logiciels métier français", type:'Pair fondateur', statut:'À contacter',
+    pourquoi:"Retours concrets sur le lancement, la tarification, les premiers clients.",
+    action:"Repérer 10 fondateurs de SaaS vertical, engager la conversation sans rien demander." },
+  { id:'nw4', nom:"Techniciens qui publient sur le terrain", type:'Influenceur métier', statut:'À contacter',
+    pourquoi:"Ils ont l'audience des praticiens, pas des dirigeants. Crédibilité immédiate.",
+    action:"Identifier ceux qui filment déjà leurs interventions." },
+];
+const NETWORK_STATUSES = ['À contacter','Contacté','En échange','Relation établie','Sans suite'];
+const OPPORTUNITIES = [
+  { id:'op1', titre:"Podcasts d'entrepreneurs francophones", type:'Podcast', statut:'À explorer',
+    quand:'T1 2027', effort:'Moyen',
+    note:"Parcours atypique : dératisation, Vietnam, logiciel. Les podcasts cherchent ce genre d'histoire." },
+  { id:'op2', titre:"Salons professionnels du métier", type:'Salon', statut:'À explorer',
+    quand:'2027', effort:'Élevé',
+    note:"Coûteux et loin depuis le Vietnam. À envisager seulement si un déplacement en France est déjà prévu." },
+  { id:'op3', titre:"Témoignage client filmé", type:'Contenu', statut:'À explorer',
+    quand:'Après les premiers clients', effort:'Faible',
+    note:"Le stagiaire vidéo pourra le tourner. Plus convaincant que n'importe quel argumentaire." },
+];
+const OPP_STATUSES = ['À explorer','En discussion','Accepté','Fait','Écarté'];
+
+function setFounderPost(id, champ, val){
+  const p = FOUNDER_POSTS.find(x=>x.id===id); if(!p) return; p[champ] = val; renderVisibilityAll();
+}
+function setNetwork(id, champ, val){
+  const n = NETWORK.find(x=>x.id===id); if(!n) return; n[champ] = val; renderVisibilityAll();
+}
+function setOpportunity(id, champ, val){
+  const o = OPPORTUNITIES.find(x=>x.id===id); if(!o) return; o[champ] = val; renderVisibilityAll();
+}
+
+function renderVisPresence(){
+  const el = document.getElementById('visibility-presenceContent'); if(!el) return;
+  const publies = FOUNDER_POSTS.filter(p=>p.statut==='Publié').length;
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-user-check',14)}</div>
+      <div class="alert-text">Ici c'est <b>votre voix</b>, sur votre compte personnel. Les publications des pages TigerFlow sont dans
+        <span class="obj-link" onclick="goTo('marketing','contents')">Marketing → Contenus</span>.</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${publies}</div><div class="label">Publiés</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-bulb')}</div>
+        <div class="val">${FOUNDER_POSTS.filter(p=>p.statut==='Idée').length}</div><div class="label">En réserve</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-calendar')}</div>
+        <div class="val">${FOUNDER_POSTS.filter(p=>p.datePrevue && joursAvant(p.datePrevue)>=0).length}</div><div class="label">Programmés</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-briefcase')}</div>
+        <div class="val">LinkedIn</div><div class="label">Canal principal</div></div>
+    </div>
+
+    ${FOUNDER_POSTS.map(p=>{
+      const j = p.datePrevue ? joursAvant(p.datePrevue) : null;
+      return `<div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-user-check',17)}<span>${esc(p.titre)}</span></div>
+          <div style="display:flex;gap:9px;align-items:center">
+            <span class="badge gray">${esc(p.plateforme)}</span>
+            ${j!==null?`<span class="badge ${j<14&&j>=0?'orange':'gray'}" style="${j<14&&j>=0?'color:var(--th-orange);background:var(--th-orange-bg)':''}">${j>=0?`dans ${j} j`:'passé'}</span>`:''}
+            <select class="status-select" onchange="setFounderPost('${p.id}','statut',this.value)">
+              ${PRESENCE_STATUSES.map(s=>`<option ${p.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+        <div style="font-size:12.5px;line-height:1.75;margin-bottom:12px">${esc(p.angle)}</div>
+        <div style="font-size:12.5px;line-height:1.7;color:var(--th-text-2);padding:11px 13px;background:var(--th-bg-alt);border-radius:11px">
+          ${ic('ti-bulb',14)} <b>Pourquoi ce sujet.</b> ${esc(p.pourquoi)}</div>
+      </div>`;
+    }).join('')}
+
+    <div class="hint-bar">${ic('ti-alert-triangle',16)}<span>Vous avez choisi de <b>vous afficher publiquement</b> comme fondatrice. Le milieu de la dératisation est petit : le lien avec l'entreprise de Jo finira par se savoir. Autant le dire vous-même, dans vos termes.</span></div>`;
+}
+
+function renderVisNetwork(){
+  const el = document.getElementById('visibility-networkContent'); if(!el) return;
+  el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:16px;max-width:700px">
+      Qui peut vous ouvrir des portes. Un relais crédible dans le métier vaut mieux qu'une campagne.</p>
+    <table class="data-table"><thead><tr><th>Cible</th><th>Type</th><th>Pourquoi</th><th>Première action</th><th>Statut</th></tr></thead><tbody>
+      ${NETWORK.map(n=>`<tr>
+        <td class="dt-title">${esc(n.nom)}</td>
+        <td><span class="badge gray">${esc(n.type)}</span></td>
+        <td style="font-size:12px;color:var(--th-text-2);max-width:280px">${esc(n.pourquoi)}</td>
+        <td style="font-size:12px;max-width:280px">${esc(n.action)}</td>
+        <td><select class="status-select" onchange="setNetwork('${n.id}','statut',this.value)">
+          ${NETWORK_STATUSES.map(s=>`<option ${n.statut===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}
+    </tbody></table>
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-link',16)}<span>Un contact qui devient un vrai interlocuteur commercial a sa place dans <b>Contacts</b> ou dans le pipeline de <b>Prospection</b>, pas ici.</span></div>`;
+}
+
+function renderVisOpportunities(){
+  const el = document.getElementById('visibility-opportunitiesContent'); if(!el) return;
+  el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:16px;max-width:700px">
+      Les occasions de parler de TigerFlow ailleurs que sur vos propres pages. Chacune a un coût en temps : l'effort compte autant que l'audience.</p>
+    ${OPPORTUNITIES.map(o=>`<div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-microphone',17)}<span>${esc(o.titre)}</span></div>
+        <div style="display:flex;gap:9px;align-items:center">
+          <span class="badge gray">${esc(o.type)}</span>
+          <span class="badge ${o.effort==='Élevé'?'red':o.effort==='Moyen'?'orange':'green'}">Effort ${esc(o.effort).toLowerCase()}</span>
+          <select class="status-select" onchange="setOpportunity('${o.id}','statut',this.value)">
+            ${OPP_STATUSES.map(s=>`<option ${o.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+      <div style="font-size:12.5px;line-height:1.75;color:var(--th-text-2)">${esc(o.note)}</div>
+      <div style="font-size:11.5px;color:var(--th-text-3);margin-top:10px">${ic('ti-calendar',12)} ${esc(o.quand)}</div>
+    </div>`).join('')}`;
+}
+function renderVisibilityAll(){ renderVisPresence(); renderVisNetwork(); renderVisOpportunities(); }
+
+/* ================= VEILLE CONCURRENTIELLE =================
+   Comparatif, actualités, et ce que les concurrents ne font pas. */
+const CW_FEATURES = [
+  { f:"Clients particuliers au cœur du produit", tf:'oui', stann:'partiel', interfast:'non' },
+  { f:"Planning multi-jours avec passages liés", tf:'oui', stann:'non', interfast:'partiel' },
+  { f:"Paiement par carte à la signature du devis", tf:'oui', stann:'non', interfast:'non' },
+  { f:"Consommation de produits dans le rapport", tf:'oui', stann:'oui', interfast:'non' },
+  { f:"Contrats et suivis récurrents", tf:'oui', stann:'oui', interfast:'oui' },
+  { f:"Application technicien sur le terrain", tf:'oui', stann:'oui', interfast:'oui' },
+  { f:"Facturation électronique 2027", tf:'prévu', stann:'inconnu', interfast:'inconnu' },
+  { f:"Multi-métiers au-delà des nuisibles", tf:'prévu', stann:'non', interfast:'oui' },
+  { f:"Simplicité de prise en main", tf:'oui', stann:'partiel', interfast:'non' },
+];
+const CW_PRICING = [
+  { nom:'TigerFlow', modele:"Par compte", detail:"49 € opérateur · 19 € technicien", entree:68, source:'Interne' },
+  { nom:'Stann', modele:"Inconnu", detail:"Tarifs non publiés", entree:null, source:'À vérifier' },
+  { nom:'InterFast', modele:"Inconnu", detail:"Tarifs non publiés", entree:null, source:'À vérifier' },
+];
+const CW_NEWS = [
+  { id:'nw_a', date:'2026-12-15', concurrent:'—', titre:"Aucune actualité relevée",
+    quoi:"La veille n'est pas encore alimentée. À remplir au fil des observations.", impact:'Neutre' },
+];
+const CW_OPPS = [
+  { id:'cw1', titre:"Le particulier, angle mort des concurrents", force:'Élevée',
+    constat:"Les outils du marché sont pensés pour des clients professionnels récurrents. Les sociétés qui interviennent surtout chez des particuliers s'y retrouvent mal.",
+    action:"En faire l'argument principal de la landing et des posts." },
+  { id:'cw2', titre:"Être payé sur place", force:'Élevée',
+    constat:"Le paiement par carte à la signature du devis n'existe nulle part ailleurs. C'est le sujet qui a le mieux marché en publication.",
+    action:"Démonstration vidéo dédiée, et argument de vente systématique." },
+  { id:'cw3', titre:"La simplicité contre la richesse fonctionnelle", force:'Moyenne',
+    constat:"InterFast est complet mais lourd. Une TPE de trois personnes n'a pas le temps de s'y former.",
+    action:"Positionner TigerFlow comme « ce qu'il faut, rien de plus », et le prouver par la prise en main." },
+  { id:'cw4', titre:"Les métiers non couverts", force:'Moyenne',
+    constat:"Assainissement, hottes professionnelles, nettoyage extrême : personne ne les adresse spécifiquement.",
+    action:"Ouvrir un secteur tous les trois mois, avec le vocabulaire du métier." },
+];
+const CW_FORCE = ['Faible','Moyenne','Élevée'];
+const CW_IMPACT = ['Favorable','Neutre','Menace'];
+
+const CW_CELL = { oui:{t:'Oui',c:'var(--th-green)',b:'var(--th-green-bg)'},
+  partiel:{t:'Partiel',c:'var(--th-orange)',b:'var(--th-orange-bg)'},
+  non:{t:'Non',c:'var(--th-text-3)',b:'var(--th-bg-alt)'},
+  prévu:{t:'Prévu',c:'var(--th-blue)',b:'var(--th-blue-bg)'},
+  inconnu:{t:'Inconnu',c:'var(--th-text-3)',b:'var(--th-bg-alt)'} };
+
+function addNews(){
+  const titre = prompt("Qu'avez-vous observé ?"); if(!titre || !titre.trim()) return;
+  const qui = prompt("Chez quel concurrent ?", 'Stann') || '—';
+  CW_NEWS.unshift({ id:'nw_'+Date.now(), date:todayISO(), concurrent:qui, titre:titre.trim(), quoi:'', impact:'Neutre' });
+  if(CW_NEWS.length>1 && CW_NEWS[CW_NEWS.length-1].id==='nw_a') CW_NEWS.pop();
+  renderCwAll();
+}
+function setNews(id, champ, val){ const n = CW_NEWS.find(x=>x.id===id); if(!n) return; n[champ]=val; renderCwAll(); }
+function setCwOpp(id, champ, val){ const o = CW_OPPS.find(x=>x.id===id); if(!o) return; o[champ]=val; renderCwAll(); }
+
+function renderCwCompare(){
+  const el = document.getElementById('competitor-featuresContent'); if(!el) return;
+  const avantages = CW_FEATURES.filter(f=>f.tf==='oui' && f.stann!=='oui' && f.interfast!=='oui').length;
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-trophy')}</div>
+        <div class="val">${avantages}</div><div class="label">Avantages exclusifs</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${CW_FEATURES.filter(f=>f.tf==='oui').length}/${CW_FEATURES.length}</div><div class="label">Fonctions couvertes</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${CW_FEATURES.filter(f=>f.tf==='prévu').length}</div><div class="label">Prévues</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${CW_FEATURES.filter(f=>f.tf!=='oui' && (f.stann==='oui'||f.interfast==='oui')).length}</div><div class="label">Retards sur eux</div></div>
+    </div>
+
+    <p class="section-label">Comparatif fonctionnel</p>
+    <table class="data-table"><thead><tr><th>Fonctionnalité</th><th style="text-align:center">TigerFlow</th><th style="text-align:center">Stann</th><th style="text-align:center">InterFast</th></tr></thead><tbody>
+      ${CW_FEATURES.map(f=>`<tr>
+        <td class="dt-title">${esc(f.f)}</td>
+        ${['tf','stann','interfast'].map(k=>{ const c = CW_CELL[f[k]]||CW_CELL.inconnu;
+          return `<td style="text-align:center"><span class="badge" style="background:${c.b};color:${c.c}">${c.t}</span></td>`; }).join('')}
+      </tr>`).join('')}
+    </tbody></table>
+
+    <p class="section-label" style="margin-top:26px">Tarifs</p>
+    <table class="data-table"><thead><tr><th>Éditeur</th><th>Modèle</th><th>Détail</th><th>Entrée de gamme</th><th>Source</th></tr></thead><tbody>
+      ${CW_PRICING.map(p=>`<tr${p.nom==='TigerFlow'?' style="background:var(--th-orange-bg)"':''}>
+        <td class="dt-title">${esc(p.nom)}</td><td>${esc(p.modele)}</td>
+        <td style="font-size:12px;color:var(--th-text-2)">${esc(p.detail)}</td>
+        <td><b>${p.entree?eur(p.entree)+'/mois':'—'}</b></td>
+        <td><span class="badge ${p.source==='Interne'?'green':'gray'}">${esc(p.source)}</span></td></tr>`).join('')}
+    </tbody></table>
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-alert-triangle',16)}<span>Les tarifs des concurrents ne sont <b>pas publiés</b> : ils se découvrent en demandant un devis. Tant qu'ils ne sont pas vérifiés, ne construisez pas votre argumentaire dessus.</span></div>`;
+}
+
+function renderCwNews(){
+  const el = document.getElementById('competitor-newsContent'); if(!el) return;
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin:0;max-width:680px">
+        Ce que vous observez chez eux : nouvelle fonctionnalité, changement de discours, campagne. Daté, pour voir les tendances.</p>
+      <button class="add-btn" onclick="addNews()">${ic('ti-plus',14)} Noter une observation</button></div>
+    ${CW_NEWS.map(n=>`<div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-news',17)}<span>${esc(n.titre)}</span></div>
+        <div style="display:flex;gap:9px;align-items:center">
+          <span class="badge gray">${esc(n.concurrent)}</span>
+          <span style="font-size:11.5px;color:var(--th-text-3)">${fmtDate(n.date)}</span>
+          <select class="status-select" onchange="setNews('${n.id}','impact',this.value)">
+            ${CW_IMPACT.map(i=>`<option ${n.impact===i?'selected':''}>${i}</option>`).join('')}</select></div></div>
+      ${n.quoi?`<div style="font-size:12.5px;line-height:1.75;color:var(--th-text-2)">${esc(n.quoi)}</div>`:''}
+    </div>`).join('')}`;
+}
+
+function renderCwOpps(){
+  const el = document.getElementById('competitor-opportunitiesContent'); if(!el) return;
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-bulb',14)}</div>
+      <div class="alert-text">Ce que les concurrents <b>ne font pas</b>. C'est là que se gagne la différence, pas en les rattrapant fonctionnalité par fonctionnalité.</div></div>
+    ${CW_OPPS.map(o=>`<div class="card" style="${o.force==='Élevée'?'border-left:3px solid var(--th-green)':''}">
+      <div class="card-header"><div class="card-title">${ic('ti-trophy',17)}<span>${esc(o.titre)}</span></div>
+        <select class="status-select" onchange="setCwOpp('${o.id}','force',this.value)">
+          ${CW_FORCE.map(f=>`<option ${o.force===f?'selected':''}>${f}</option>`).join('')}</select></div>
+      <div style="font-size:12.5px;line-height:1.75;margin-bottom:12px">${esc(o.constat)}</div>
+      <div style="font-size:12.5px;line-height:1.7;padding:11px 13px;background:var(--th-orange-bg);border-radius:11px;color:var(--th-text-2)">
+        ${ic('ti-target',14)} <b>Ce qu'on en fait.</b> ${esc(o.action)}</div>
+    </div>`).join('')}`;
+}
+function renderCwAll(){ renderCwCompare(); renderCwNews(); renderCwOpps(); renderCwStats(); renderCompetitors(); }
+
+/* ================= PLANIFICATEUR — LA SEMAINE =================
+   Les échéances ne se ressaisissent pas : elles viennent des modules. */
+function echeancesSemaine(jours){
+  const out = [];
+  const limite = jours || 7;
+  const dans = iso => iso ? joursAvant(iso) : null;
+  const add = (d, quoi, dom, mod, sec) => { const j = dans(d); if(j!==null && j<=limite) out.push({ d, j, quoi, dom, mod, sec }); };
+
+  RECRUTEMENTS.filter(r=>r.statut!=='Choisi').forEach(r=>
+    add(r.debut, `Début du stage « ${r.poste} » — recrutement non terminé`, 'Équipe', 'team', 'capacity'));
+  DEPLOY_STEPS.filter(s=>s.statut!=='Fait' && s.bloquant).forEach(s=>{
+    const l = prochainLancement(); if(l) add(l.date, `Bloquant mise en production : ${s.etape.split('(')[0].trim()}`, 'Lancement', 'launch', 'deployment'); });
+  RELEASES.filter(r=>r.statut!=='Livrée').forEach(r=>
+    add(r.date, `Version ${r.version} attendue de l'agence`, 'Produit', 'bugs', 'versions'));
+  CONTENTS.filter(c=>c.reseaux).forEach(c=>Object.entries(c.reseaux).forEach(([res,r])=>{
+    if(r.statut!=='Publié' && r.statut!=='Abandonné') add(r.datePrevue, `Publier « ${c.titre} » sur ${res}`, 'Marketing', 'marketing', 'contents'); }));
+  FOUNDER_POSTS.filter(p=>p.statut!=='Publié' && p.statut!=='Abandonné').forEach(p=>
+    add(p.datePrevue, `Publier « ${p.titre} » sur votre compte`, 'Visibilité', 'visibility', 'presence'));
+  scopedProspects().filter(p=>!['Gagné','Perdu'].includes(p.stage)).forEach(p=>
+    add(p.prochaineActionDate, `${p.prochaineAction || 'Relancer'} — ${p.entreprise}`, 'Prospection', 'sales', 'prospects'));
+  MEETINGS.filter(m=>['Planifié','Confirmé'].includes(m.statut)).forEach(m=>{
+    const pr = prospectById(m.prospectId);
+    add(m.date, `${m.type || 'Rendez-vous'} — ${pr?pr.entreprise:'—'}`, 'Prospection', 'sales', 'meetings'); });
+
+  return out.sort((a,b)=>a.j-b.j);
+}
+function renderPlannerWeek(){
+  const el = document.getElementById('planner-weekContent'); if(!el) return;
+  const ech = echeancesSemaine(7);
+  const passees = ech.filter(e=>e.j<0);
+  const auj = ech.filter(e=>e.j===0);
+  const aVenir = ech.filter(e=>e.j>0);
+  const bloc = (titre, items, couleur) => items.length ? `
+    <p class="section-label">${titre} · ${items.length}</p>
+    <div class="card">
+      ${items.map(e=>`<div class="dec-row" onclick="goTo('${e.mod}','${e.sec}')">
+        <span class="dec-dot" style="background:${couleur}"></span>
+        <div style="flex:1;min-width:0"><div style="font-size:12.5px">${esc(e.quoi)}</div>
+          <div style="font-size:11px;color:var(--th-text-3)">${esc(e.dom)} · ${e.j<0?`en retard de ${-e.j} j`:e.j===0?"aujourd'hui":`dans ${e.j} j`}</div></div>
+        <span class="obj-link">→</span></div>`).join('')}
+    </div>` : '';
+
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Ces échéances <b>ne se saisissent pas ici</b> : elles viennent de Prospection, Marketing, Lancements, Équipe et Produit. Vos tâches personnelles restent dans « Aujourd'hui ».</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card ${passees.length?'red':''}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${passees.length}</div><div class="label">En retard</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-calendar')}</div>
+        <div class="val">${auj.length}</div><div class="label">Aujourd'hui</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${aVenir.length}</div><div class="label">Cette semaine</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-list-check')}</div>
+        <div class="val">${tasks.filter(t=>!t.done).length}</div><div class="label">Vos tâches</div></div>
+    </div>
+
+    ${bloc('En retard', passees, 'var(--th-red)')}
+    ${bloc("Aujourd'hui", auj, 'var(--th-orange)')}
+    ${bloc('Les 7 prochains jours', aVenir, 'var(--th-blue)')}
+    ${!ech.length?`<div class="empty">${ic('ti-calendar',24)}Aucune échéance dans les 7 jours.</div>`:''}`;
+}
+function renderPlannerAll2(){ renderPlannerWeek(); }
 
 /* ================= COCKPIT DE LANCEMENT =================
    Accueil, Gestion des lancements, Objectifs & OKR.
@@ -13379,9 +13692,23 @@ function renderFinanceAll(){
 /* ================= COMPETITOR WATCH ================= */
 function renderCwStats(){
   const grid = document.getElementById('competitor-statsGrid'); if(!grid) return;
-  grid.innerHTML = `<div class="stat-card"><div class="stat-card-icon">${ic('ti-building')}</div><div class="val">${competitors.length}</div><div class="label">Concurrents suivis</div></div>
-    <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-bulb')}</div><div class="val">0</div><div class="label">Opportunités identifiées</div></div>
-    <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-bell')}</div><div class="val">0</div><div class="label">Alertes récentes</div></div>`;
+  /* Lu depuis le comparatif et les opportunités, pas depuis une liste à remplir */
+  const suivis = CW_PRICING.filter(p=>p.nom!=='TigerFlow').length + competitors.length;
+  const fortes = CW_OPPS.filter(o=>o.force==='Élevée').length;
+  const exclusifs = CW_FEATURES.filter(f=>f.tf==='oui' && f.stann!=='oui' && f.interfast!=='oui').length;
+  const retards = CW_FEATURES.filter(f=>f.tf!=='oui' && (f.stann==='oui'||f.interfast==='oui')).length;
+  const tarifsInconnus = CW_PRICING.filter(p=>p.entree===null).length;
+  grid.innerHTML = `
+    <div class="stat-card"><div class="stat-card-icon">${ic('ti-building')}</div>
+      <div class="val">${suivis}</div><div class="label">Concurrents suivis</div></div>
+    <div class="stat-card green"><div class="stat-card-icon">${ic('ti-trophy')}</div>
+      <div class="val">${exclusifs}</div><div class="label">Avantages exclusifs</div></div>
+    <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-bulb')}</div>
+      <div class="val">${CW_OPPS.length}</div><div class="label">Opportunités · ${fortes} fortes</div></div>
+    <div class="stat-card ${retards?'red':''}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+      <div class="val">${retards}</div><div class="label">Retards sur eux</div></div>
+    <div class="stat-card ${tarifsInconnus?'orange':''}"><div class="stat-card-icon">${ic('ti-tag')}</div>
+      <div class="val">${tarifsInconnus}</div><div class="label">Tarifs à vérifier</div></div>`;
 }
 function renderCompetitors(){
   const c = document.getElementById('competitor-content'); if(!c) return;
@@ -13555,7 +13882,7 @@ async function init(){
 /* Rend tous les modules. Appelé au démarrage et après une reconstruction
    du DOM (changement d'affichage des sections à venir). */
 function refreshAll(){
-  renderCockpitAll(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
+  renderCockpitAll(); renderVisibilityAll(); renderCwAll(); renderPlannerWeek(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
   refreshMktgAll();
   renderSalesAll();
   renderFbStats(); renderFeedbacks();
