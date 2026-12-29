@@ -548,6 +548,10 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .res-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
 .brand-swatch{width:100%;height:52px;border-radius:10px;border:1px solid var(--th-border)}
 .api-card{border:1px solid var(--th-border);border-radius:13px;padding:14px 15px;margin-bottom:11px}
+.user-row{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid var(--th-border);
+  border-radius:13px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.user-row:hover{border-color:rgba(255,90,31,0.4)}
+.user-row.on{border-color:var(--th-orange);background:var(--th-orange-bg)}
 .sop-num{width:22px;height:22px;border-radius:7px;background:var(--th-orange-bg);color:var(--th-orange);
   font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
 .prompt-box{background:var(--th-bg-alt);border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.8;
@@ -917,6 +921,7 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 </aside>
 <div id="app"></div>
 <div class="modal-overlay" id="wizard-overlay"><div class="wiz-modal"><div id="wizard-body"></div></div></div>
+<div class="modal-overlay" id="user-overlay"><div class="wiz-modal" style="max-width:540px"><div id="user-body"></div></div></div>
 <div class="modal-overlay" id="sim-overlay"><div class="wiz-modal" style="max-width:580px"><div id="sim-body"></div></div></div>
 <div class="modal-overlay" id="nc-overlay"><div class="wiz-modal" style="max-width:620px"><div id="nc-body"></div></div></div>
 <div class="modal-overlay" id="nq-overlay"><div class="wiz-modal" style="max-width:640px"><div id="nq-body"></div></div></div>
@@ -1201,7 +1206,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v60';
+const APP_VERSION = 'v61';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1271,9 +1276,9 @@ function bindSubmenuFades(){
    clic mène quelque part. L'interrupteur fait réapparaître le reste. */
 let SHOW_SOON = false;
 function sectionVisible(s){ return SHOW_SOON || !!s.kind; }
-function moduleSections(m){ return m.sections.filter(sectionVisible); }
+function moduleSections(m){ return m.sections.filter(s=>sectionVisible(s) && accessibleSection(m, s)); }
 function moduleVisible(m){ return moduleSections(m).length > 0; }
-function visibleModules(){ return MODULES.filter(moduleVisible); }
+function visibleModules(){ return MODULES.filter(m=>accessibleModule(m) && moduleVisible(m)); }
 function toggleSoon(){
   SHOW_SOON = !SHOW_SOON;
   const mem = currentModule;
@@ -1389,9 +1394,9 @@ function buildApp(){
       <div class="topbar-search">${ic('ti-search')}Rechercher dans TigerHub...<span class="topbar-kbd">⌘K</span></div>
       <div class="topbar-icon-btn">${ic('ti-plus')}</div>
       <div class="topbar-icon-btn" style="position:relative">${ic('ti-bell')}<span class="topbar-badge">3</span></div>
-      <div class="topbar-profile">
-        <div class="topbar-avatar">S</div>
-        <div class="topbar-profile-text"><div class="name">Sophie</div><div class="role">Owner</div></div>
+      <div class="topbar-profile" onclick="document.getElementById('user-overlay').classList.add('open')" style="cursor:pointer">
+        <div class="topbar-avatar" id="tb-avatar">S</div>
+        <div class="topbar-profile-text"><div class="name" id="tb-name">Sophie</div><div class="role" id="tb-role">Owner</div></div>
         <span style="color:var(--th-text-3);display:inline-flex">${ic("chevron-down",14)}</span>
       </div>
     `;
@@ -2606,6 +2611,45 @@ const SEED_NOTES = [
     body:"Couleurs, police, formats et règles d'usage des logos sont dans Marketing → Paramètres. Ne jamais retaper le mot TIGERFLOW avec une police : utiliser les fichiers du pack logo.",
     createdAt:'2026-11-25T00:00:00.000Z' },
 ];
+
+/* ---------- Aperçu « vu par un commercial » ---------- */
+function renderUserSwitch(){
+  const el = document.getElementById('user-body'); if(!el) return;
+  el.innerHTML = `
+    <p class="wiz-q">Voir TigerHub comme…</p>
+    <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:18px">
+      Changez d'identité pour voir exactement ce qu'un commercial aurait sous les yeux.</p>
+
+    ${SALES_REPS.filter(r=>r.statut==='Actif').map(r=>{
+      const actif = CURRENT_USER.id === r.id;
+      const nbMods = MODULES.filter(m=>r.isOwner || MODULES_COMMERCIAL.includes(m.id)).filter(moduleVisible).length;
+      const clients = WON_CLIENTS.filter(c=>c.repId===r.id).length;
+      return `<div class="user-row ${actif?'on':''}" onclick="switchUser('${r.id}');closeUserSwitch()">
+        <span class="pc-avatar" style="background:${repColor(r.id)};width:36px;height:36px;font-size:13px">${esc(repInitials(r.id))}</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:700">${esc(r.nom)}${actif?' · vous':''}</div>
+          <div style="font-size:11.5px;color:var(--th-text-2)">${esc(r.role)} · ${esc(r.zone)}</div>
+          <div style="font-size:11px;color:var(--th-text-3);margin-top:2px">
+            ${nbMods} module${nbMods>1?'s':''} accessible${nbMods>1?'s':''}${r.isOwner?'' : ` · ${clients} client${clients>1?'s':''} · ses prospects uniquement`}</div>
+        </div>
+        ${actif?ic('ti-circle-check',17):''}</div>`;
+    }).join('')}
+
+    <div class="alert warn" style="margin-top:18px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>Ceci est un aperçu, pas une sécurité.</b> Masquer des modules dans l'affichage n'empêche personne d'ouvrir le code de la page et de tout voir. Une vraie séparation des accès se décide côté serveur.</div></div>
+
+    <div class="wiz-foot"><button class="btn-ghost" onclick="closeUserSwitch()">Fermer</button></div>`;
+}
+function closeUserSwitch(){ document.getElementById('user-overlay').classList.remove('open'); }
+function syncTopbarUser(){
+  document.querySelectorAll('#tb-avatar').forEach(e=>{ e.textContent = repInitials(CURRENT_USER.id)[0]; e.style.background = repColor(CURRENT_USER.id); });
+  document.querySelectorAll('#tb-name').forEach(e=>e.textContent = CURRENT_USER.nom);
+  document.querySelectorAll('#tb-role').forEach(e=>e.textContent = CURRENT_USER.role);
+  document.querySelectorAll('.sidebar-user .name').forEach(e=>e.textContent = CURRENT_USER.nom);
+  document.querySelectorAll('.sidebar-user .role').forEach(e=>e.innerHTML = `${esc(CURRENT_USER.isOwner?'Fondatrice':'Commercial')} · <span class="sidebar-ver">${APP_VERSION}</span>`);
+  document.querySelectorAll('.sidebar-avatar').forEach(e=>{ e.textContent = repInitials(CURRENT_USER.id)[0]; });
+  renderUserSwitch();
+}
 
 /* ================= CONTACTS =================
    Un annuaire unique. Les personnes ne sont pas ressaisies : elles
@@ -8655,7 +8699,16 @@ let openProspectId = null;
 let perfTab = 0;
 let docsTab = 0;
 
-function scopedProspects(){ return PROSPECTS_DATA.filter(p=>matchSector(p.sectorId)); }
+/* Un commercial ne voit que son portefeuille. L'Owner voit tout. */
+function scopedProspects(){
+  return PROSPECTS_DATA.filter(p=>matchSector(p.sectorId) && (canSeeAllReps() || p.repId === CURRENT_USER.id));
+}
+/* Même règle pour tout ce qui dépend d'un prospect */
+function scopedMeetings(){ return MEETINGS.filter(x=>monPerimetre(x.repId)); }
+function scopedQuotes(){ return QUOTES.filter(x=>monPerimetre(x.repId)); }
+function scopedContracts(){ return CONTRACTS.filter(x=>monPerimetre(x.repId)); }
+function scopedClients(){ return WON_CLIENTS.filter(x=>monPerimetre(x.repId)); }
+function monPerimetre(repId){ return canSeeAllReps() || repId === CURRENT_USER.id; }
 function prospectById(id){ return PROSPECTS_DATA.find(p=>p.id===id); }
 function prospectCalls(id){ return CALLS.filter(c=>c.prospectId===id); }
 function prospectMeetings(id){ return MEETINGS.filter(m=>m.prospectId===id); }
@@ -9009,7 +9062,33 @@ let dashRep = 'Tous';
 let dashPeriod = 'month';
 const DASH_PERIODS = { 'week':'7 jours', 'month':'Ce mois', 'quarter':'Ce trimestre', 'all':'Tout' };
 /* En V1 l'utilisateur connecté est l'Owner. Un freelance ne verrait que ses données. */
-const CURRENT_USER = SALES_REPS[0];
+/* ---------- Identité et périmètre d'accès ----------
+   Le modèle de rôles existe ; l'authentification n'existe pas. Changer
+   d'identité ici est un APERÇU : cela montre ce qu'un commercial verrait,
+   cela ne protège rien. Une vraie séparation exige un serveur. */
+let CURRENT_USER = SALES_REPS[0];
+/* Modules ouverts à un commercial freelance */
+const MODULES_COMMERCIAL = ['sales'];
+/* Sections de Prospection fermées à un commercial freelance */
+const SECTIONS_FERMEES = ['settings', 'reps', 'audit', 'leads'];
+function accessibleModule(m){
+  if(CURRENT_USER.isOwner) return true;
+  return MODULES_COMMERCIAL.includes(m.id);
+}
+function accessibleSection(m, s){
+  if(CURRENT_USER.isOwner) return true;
+  if(!MODULES_COMMERCIAL.includes(m.id)) return false;
+  return !SECTIONS_FERMEES.includes(s.id);
+}
+function switchUser(repId){
+  const r = SALES_REPS.find(x=>x.id===repId); if(!r) return;
+  CURRENT_USER = r;
+  openGroups = null; currentModule = r.isOwner ? 'dashboard' : 'sales';
+  document.getElementById('sidebar').innerHTML = '';
+  document.getElementById('app').innerHTML = '';
+  buildSidebar(); buildApp(); bindEvents(); refreshAll(); bindSubmenuFades();
+  selectModule(currentModule);
+}
 function canSeeAllReps(){ return CURRENT_USER.isOwner; }
 function setDashRep(v){ dashRep = v; renderSalesDashboard(); }
 function setDashPeriod(v){ dashPeriod = v; renderSalesDashboard(); }
@@ -14446,60 +14525,64 @@ function deleteLaunchItem(id){ launchItems=launchItems.filter(i=>i.id!==id); sav
 
 /* ---------- Liaison des événements (une seule fois) ---------- */
 function bindEvents(){
-  document.getElementById('planner-addBtn').addEventListener('click', addTask);
-  document.getElementById('planner-taskInput').addEventListener('keydown', e=>{ if(e.key==='Enter') addTask(); });
-  document.getElementById('planner-impactToggle').addEventListener('click', () => {
+  /* Les modules masqués par le rôle n'existent pas dans la page :
+     chaque accès doit tolérer l'absence de l'élément. */
+  const noop = { addEventListener(){}, classList:{toggle(){},add(){},remove(){}}, focus(){}, click(){} };
+  const $ = id => document.getElementById(id) || Object.assign(Object.create(noop), { value:'', textContent:'', innerHTML:'' });
+  $('planner-addBtn').addEventListener('click', addTask);
+  $('planner-taskInput').addEventListener('keydown', e=>{ if(e.key==='Enter') addTask(); });
+  $('planner-impactToggle').addEventListener('click', () => {
     pendingImpact = !pendingImpact;
-    document.getElementById('planner-impactToggle').classList.toggle('active', pendingImpact);
+    $('planner-impactToggle').classList.toggle('active', pendingImpact);
   });
-  document.getElementById('planner-subtitle').textContent = new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  $('planner-subtitle').textContent = new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 
-  document.getElementById('ideabox-addBtn').addEventListener('click', addIdea);
-  document.getElementById('ideabox-ideaInput').addEventListener('keydown', e=>{ if(e.key==='Enter') addIdea(); });
+  $('ideabox-addBtn').addEventListener('click', addIdea);
+  $('ideabox-ideaInput').addEventListener('keydown', e=>{ if(e.key==='Enter') addIdea(); });
 
 
 
-  document.getElementById('feedback-addBtn').addEventListener('click', () => {
+  $('feedback-addBtn').addEventListener('click', () => {
     const input = document.getElementById('feedback-reqInput'); const text = input.value.trim(); if(!text) return;
-    const requester = document.getElementById('feedback-requesterInput').value.trim();
+    const requester = $('feedback-requesterInput').value.trim();
     addFeedback(text, requester);
-    input.value=''; document.getElementById('feedback-requesterInput').value=''; input.focus();
+    input.value=''; $('feedback-requesterInput').value=''; input.focus();
   });
-  document.getElementById('feedback-reqInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('feedback-addBtn').click(); });
+  $('feedback-reqInput').addEventListener('keydown', e=>{ if(e.key==='Enter') $('feedback-addBtn').click(); });
 
-  document.getElementById('pm-addBtn').addEventListener('click', () => {
+  $('pm-addBtn').addEventListener('click', () => {
     const input = document.getElementById('pm-featInput'); const title = input.value.trim(); if(!title) return;
     addFeature(title, null, 0); input.value=''; input.focus();
   });
-  document.getElementById('pm-featInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('pm-addBtn').click(); });
-  document.getElementById('pm-importBtn').addEventListener('click', () => {
+  $('pm-featInput').addEventListener('keydown', e=>{ if(e.key==='Enter') $('pm-addBtn').click(); });
+  $('pm-importBtn').addEventListener('click', () => {
     const html = [...feedbacks].sort((a,b)=>(b.votes||0)-(a.votes||0)).map(f=>`<div class="modal-item" onclick="importFeedbackToFeature('${f.id}')">${esc(f.text)} <span style="color:var(--th-text-2)">— ${f.votes||0} votes</span></div>`).join('');
     openModal('Valider une demande en fonctionnalité', html, 'Aucune demande dans Retours clients.');
   });
 
-  document.getElementById('bugs-addBtn').addEventListener('click', () => {
+  $('bugs-addBtn').addEventListener('click', () => {
     const input = document.getElementById('bugs-bugInput'); const title = input.value.trim(); if(!title) return;
-    addBug(title, document.getElementById('bugs-severitySelect').value); input.value=''; input.focus();
+    addBug(title, $('bugs-severitySelect').value); input.value=''; input.focus();
   });
-  document.getElementById('bugs-bugInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('bugs-addBtn').click(); });
+  $('bugs-bugInput').addEventListener('keydown', e=>{ if(e.key==='Enter') $('bugs-addBtn').click(); });
 
-  document.getElementById('knowledge-addBtn').addEventListener('click', () => {
-    const title = document.getElementById('knowledge-noteTitle').value.trim(); if(!title) return;
-    addNote(title, document.getElementById('knowledge-noteBody').value.trim());
-    document.getElementById('knowledge-noteTitle').value=''; document.getElementById('knowledge-noteBody').value='';
-  });
-
-  document.getElementById('decision-addBtn').addEventListener('click', () => {
-    const title = document.getElementById('decision-decTitle').value.trim(); if(!title) return;
-    addDecision(title, document.getElementById('decision-decBody').value.trim());
-    document.getElementById('decision-decTitle').value=''; document.getElementById('decision-decBody').value='';
+  $('knowledge-addBtn').addEventListener('click', () => {
+    const title = $('knowledge-noteTitle').value.trim(); if(!title) return;
+    addNote(title, $('knowledge-noteBody').value.trim());
+    $('knowledge-noteTitle').value=''; $('knowledge-noteBody').value='';
   });
 
-  document.getElementById('launch-addBtn').addEventListener('click', () => {
+  $('decision-addBtn').addEventListener('click', () => {
+    const title = $('decision-decTitle').value.trim(); if(!title) return;
+    addDecision(title, $('decision-decBody').value.trim());
+    $('decision-decTitle').value=''; $('decision-decBody').value='';
+  });
+
+  $('launch-addBtn').addEventListener('click', () => {
     const input = document.getElementById('launch-taskInput'); const title = input.value.trim(); if(!title) return;
     addLaunchItem(title); input.value=''; input.focus();
   });
-  document.getElementById('launch-taskInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('launch-addBtn').click(); });
+  $('launch-taskInput').addEventListener('keydown', e=>{ if(e.key==='Enter') $('launch-addBtn').click(); });
 }
 
 /* ---------- Initialisation ---------- */
@@ -14523,6 +14606,7 @@ async function init(){
 /* Rend tous les modules. Appelé au démarrage et après une reconstruction
    du DOM (changement d'affichage des sections à venir). */
 function refreshAll(){
+  syncTopbarUser();
   renderCockpitAll(); renderSops(); renderLegalAll(); renderIdeaTriage(); renderSuccessAll(); renderFbPriorities(); renderPmSectors(); renderVisibilityAll(); renderCwAll(); renderPlannerWeek(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
   refreshMktgAll();
   renderSalesAll();

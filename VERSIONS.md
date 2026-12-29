@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v61** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Aperçu de la vue commercial |
 | **v60** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Correction : trois modules écrasés par du code mort |
 | **v59** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Groupes de navigation repliables |
 | **v58** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Tout construit — plus aucune section vide |
@@ -28,6 +29,22 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v61 — 29 décembre 2026
+
+**Aperçu de la vue commercial.** En cliquant sur le profil en haut à
+droite, on peut voir TigerHub comme le verrait chaque commercial : un
+seul module, Prospection commerciale, sans les paramètres, les autres
+commerciaux, le journal d'audit ni les leads entrants. Son portefeuille
+seul : Thomas voit 6 prospects sur 10, et tous les chiffres suivent.
+
+**Ceci est un aperçu, pas une sécurité.** Masquer des modules dans
+l'affichage n'empêche pas d'ouvrir le code de la page. Une vraie
+séparation des accès se décide côté serveur. C'est écrit dans l'écran.
+
+**Correction** — `bindEvents` accédait directement à des éléments qui
+n'existent plus quand un module est masqué par le rôle. Les 33 accès
+tolèrent maintenant l'absence.
 
 ### v60 — 29 décembre 2026
 
