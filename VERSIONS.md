@@ -15,9 +15,25 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v51** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 921 183 o | Navigation à une colonne, dates recalées |
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v51 — 29 décembre 2026
+
+**Une seule colonne de navigation**, comme TigerFlow. Les sections du
+module deviennent des onglets sous la barre de recherche : 196 px rendus
+au contenu. Défilement horizontal avec dégradé quand les onglets
+dépassent, et l'onglet choisi se recentre tout seul.
+
+**Barre latérale défilante**, avec l'interrupteur et le profil épinglés
+en bas. Avec 21 modules affichés, les derniers étaient inatteignables.
+
+**Dates de démonstration recalées** sur le jour d'ouverture. Elles étaient
+figées au 6 novembre : tout paraissait en retard de trois mois et l'outil
+semblait en panne. Les vraies données — publications réseaux sociaux,
+charges saisies, paramètres — ne sont jamais décalées.
 
 ### v50 — 29 décembre 2026
 

@@ -58,7 +58,24 @@ body{
   background:linear-gradient(185deg, var(--th-sidebar-2) 0%, var(--th-sidebar) 100%);
   padding:22px 12px 16px;display:flex;flex-direction:column;
   position:sticky;top:0;height:100vh;
+  /* 21 modules dépassent la hauteur d'écran : sans ceci, les derniers
+     éléments et l'interrupteur sont inatteignables. */
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,0.18) transparent;
 }
+#sidebar::-webkit-scrollbar{width:6px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.18);border-radius:4px}
+#sidebar::-webkit-scrollbar-track{background:transparent}
+#sidebar .logo{flex-shrink:0}
+/* Interrupteur et profil épinglés en bas : toujours à portée,
+   quel que soit le nombre de modules affichés. */
+#sidebar .soon-toggle,#sidebar .sidebar-foot{
+  flex-shrink:0;position:sticky;z-index:2;
+  background:var(--th-sidebar);margin-left:-12px;margin-right:-12px;
+  padding-left:13px;padding-right:13px;
+}
+#sidebar .soon-toggle{bottom:58px;border-radius:0;border-left:0;border-right:0}
+#sidebar .sidebar-foot{bottom:0;margin-top:0;padding-bottom:4px}
 .logo{
   display:flex;align-items:center;gap:9px;
   font-weight:700;font-size:15.5px;padding:2px 10px;margin-bottom:22px;color:#fff;
@@ -117,16 +134,28 @@ body{
 /* Module shell */
 .module-view{display:none;flex:1;min-width:0}
 .module-view.active{display:flex}
+/* Une seule colonne de navigation, comme TigerFlow.
+   Les sections du module deviennent des onglets sous la barre de recherche. */
 .submenu{
-  width:196px;flex-shrink:0;padding:28px 12px;
-  border-right:1px solid var(--th-border);background:rgba(255,255,255,0.4);
+  display:flex;align-items:center;gap:4px;flex-wrap:nowrap;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+  border-bottom:1px solid var(--th-border);
+  margin:0 -44px 24px;padding:0 44px 10px;
 }
-.submenu-title{
-  font-size:10px;color:var(--th-text-3);font-weight:700;padding:0 10px;
-  margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em;
+.submenu::-webkit-scrollbar{height:5px}
+.submenu::-webkit-scrollbar-thumb{background:var(--th-border);border-radius:4px}
+.submenu-wrap{position:relative;margin:0 -44px 24px}
+.submenu-wrap>.submenu{margin:0}
+.submenu-wrap::after{
+  content:'';position:absolute;top:0;right:0;width:56px;height:calc(100% - 11px);
+  background:linear-gradient(90deg,rgba(247,248,250,0) 0%,var(--th-bg) 72%);
+  pointer-events:none;opacity:0;transition:opacity .18s;
 }
+.submenu-wrap.more::after{opacity:1}
+.submenu-title{display:none}
 .sub-item{
-  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;
+  display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:11px;
+  white-space:nowrap;flex-shrink:0;
   font-size:13px;color:var(--th-text-2);cursor:pointer;margin-bottom:2px;font-weight:500;
   transition:background .12s ease,color .12s ease;
 }
@@ -324,7 +353,7 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .plan-channel-card.selected{border-color:var(--th-orange);background:var(--th-orange-bg)}
 .plan-channel-icon{width:34px;height:34px;border-radius:10px;background:var(--th-orange-bg);color:var(--th-orange);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
 .plan-channel-card.selected .plan-channel-icon{background:#fff}
-.sub-group-title{font-size:9.5px;color:var(--th-text-3);font-weight:800;padding:0 10px;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.09em}
+.sub-group-title{flex-shrink:0;width:1px;height:20px;background:var(--th-border);margin:0 7px;overflow:hidden;text-indent:-999px}
 .sub-group-title:first-of-type{margin-top:4px}
 
 /* Cartes canal riches */
@@ -1190,6 +1219,67 @@ const MODULES = [
 
 let currentModule = 'dashboard';
 
+/* ---------- Fraîcheur des données de démonstration ----------
+   Les données ont été écrites avec le 6 novembre pour « aujourd'hui ».
+   Sans recalage, tout paraît en retard de plusieurs mois et l'outil
+   semble en panne. On décale à l'ouverture, jamais les vraies données
+   (publications réelles, charges saisies, paramètres). */
+const DEMO_ANCHOR = '2026-11-06';
+function demoShiftDays(){
+  const a = new Date(DEMO_ANCHOR + 'T00:00:00');
+  const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((t - a) / 86400000);
+}
+function shiftISO(s, days){
+  const m = /^(\d{4}-\d{2}-\d{2})(T.*)?$/.exec(s);
+  if(!m) return s;
+  const d = new Date(m[1] + 'T00:00:00');
+  if(isNaN(d)) return s;
+  d.setDate(d.getDate() + days);
+  const out = d.toISOString().slice(0,10);
+  return m[2] ? out + m[2] : out;
+}
+function shiftDates(node, days, seen){
+  seen = seen || new Set();
+  if(!node || typeof node !== 'object' || seen.has(node)) return;
+  seen.add(node);
+  if(Array.isArray(node)){
+    node.forEach((v,i)=>{ if(typeof v === 'string') node[i] = shiftISO(v, days); else shiftDates(v, days, seen); });
+    return;
+  }
+  Object.keys(node).forEach(k=>{
+    const v = node[k];
+    if(typeof v === 'string') node[k] = shiftISO(v, days);
+    else shiftDates(v, days, seen);
+  });
+}
+/* Contenus écrits à partir de vraies publications : on n'y touche pas. */
+const CONTENTS_REELS = ['ct12','ct13','ct14','ct15'];
+function refreshDemoDates(){
+  const days = demoShiftDays();
+  if(!days) return;
+  [LEADS, AUDIT_LOG, PROSPECTS_DATA, MEETINGS, QUOTES, CONTRACTS, WON_CLIENTS, COMMISSIONS,
+   EXPERIMENTS, LEARNINGS].forEach(a=>shiftDates(a, days));
+  shiftDates(campaigns, days);
+  CONTENTS.filter(ct=>!CONTENTS_REELS.includes(ct.id)).forEach(ct=>shiftDates(ct, days));
+}
+
+/* Le dégradé de droite n'apparaît que s'il reste des onglets à voir */
+function updateSubmenuFade(view){
+  const wrap = (view || document).querySelector('.submenu-wrap');
+  if(!wrap) return;
+  const sm = wrap.querySelector('.submenu');
+  if(!sm) return;
+  const reste = sm.scrollWidth - sm.clientWidth - sm.scrollLeft > 8;
+  wrap.classList.toggle('more', reste);
+}
+function bindSubmenuFades(){
+  document.querySelectorAll('.submenu').forEach(sm=>{
+    sm.addEventListener('scroll', ()=>updateSubmenuFade(sm.closest('.module-view')));
+  });
+  window.addEventListener('resize', ()=>updateSubmenuFade(document.querySelector('.module-view.active')));
+}
+
 /* ---------- Filtrage des destinations ----------
    Deux tiers des sections déclarées n'ont pas encore d'écran.
    Par défaut on ne montre que ce qui existe : un menu où chaque
@@ -1204,7 +1294,7 @@ function toggleSoon(){
   const mem = currentModule;
   document.getElementById('sidebar').innerHTML = '';
   document.getElementById('app').innerHTML = '';
-  buildSidebar(); buildApp(); bindEvents(); refreshAll();
+  buildSidebar(); buildApp(); bindEvents(); refreshAll(); bindSubmenuFades();
   const target = visibleModules().some(m=>m.id===mem) ? mem : visibleModules()[0].id;
   selectModule(target);
 }
@@ -1289,6 +1379,10 @@ function buildApp(){
       </div>
     `;
     mainEl.appendChild(topbar);
+    const subWrap = document.createElement('div');
+    subWrap.className = 'submenu-wrap';
+    subWrap.appendChild(submenu);
+    mainEl.appendChild(subWrap);
     moduleSections(m).forEach((s, sIdx) => {
       const panel = document.createElement('div');
       panel.className = 'panel' + (sIdx===0 ? ' active' : '');
@@ -1305,7 +1399,6 @@ function buildApp(){
       mainEl.appendChild(detailPanel);
     }
 
-    view.appendChild(submenu);
     view.appendChild(mainEl);
     app.appendChild(view);
   });
@@ -1448,10 +1541,21 @@ function selectModule(moduleId){
   currentModule = moduleId;
   document.querySelectorAll('#sidebar .nav-item').forEach(el => el.classList.toggle('active', el.dataset.module === moduleId));
   document.querySelectorAll('.module-view').forEach(el => el.classList.toggle('active', el.id === 'view-' + moduleId));
+  /* La largeur n'est mesurable qu'une fois la vue affichée */
+  updateSubmenuFade(document.getElementById('view-' + moduleId));
 }
 function selectSection(moduleId, sectionId){
   const view = document.getElementById('view-' + moduleId);
-  view.querySelectorAll('.sub-item').forEach(el => el.classList.toggle('active', el.dataset.section === sectionId));
+  view.querySelectorAll('.sub-item').forEach(el => {
+    const on = el.dataset.section === sectionId;
+    el.classList.toggle('active', on);
+    if(on){
+      const sm = el.closest('.submenu');
+      if(sm && sm.scrollWidth > sm.clientWidth)
+        sm.scrollLeft = el.offsetLeft - sm.clientWidth/2 + el.offsetWidth/2;
+    }
+  });
+  updateSubmenuFade(view);
   view.querySelectorAll('.panel').forEach(el => el.classList.toggle('active', el.id === `panel-${moduleId}-${sectionId}`));
 }
 
@@ -12460,7 +12564,10 @@ async function init(){
   ]);
   bindEvents();
   await seedDemoCampaignsIfEmpty();
+  refreshDemoDates();
   refreshAll();
+  bindSubmenuFades();
+  updateSubmenuFade(document.querySelector('.module-view.active'));
 }
 /* Rend tous les modules. Appelé au démarrage et après une reconstruction
    du DOM (changement d'affichage des sections à venir). */
