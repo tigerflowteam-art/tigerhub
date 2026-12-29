@@ -1,0 +1,64 @@
+# Versions de TigerHub
+
+Le site publié est le fichier `index.html` à la racine. Chaque publication
+écrase le précédent, mais **rien n'est perdu** : chaque publication est un
+commit, et le fichier exact de chaque version reste récupérable.
+
+## Comment revenir à une version précédente
+
+1. Ouvrir le commit de la version voulue (lien dans le tableau ci-dessous)
+2. Cliquer sur **Browse files** en haut à droite
+3. Ouvrir `index.html`, puis **Raw**, puis enregistrer la page
+4. Reverser ce fichier avec **Add file → Upload files → Commit changes**
+
+## Historique
+
+| Version | Commit | Date | Taille | Contenu |
+|---|---|---|---|---|
+| **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
+| **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v49 — 29 décembre 2026
+
+Trois modules livrés d'un coup (v47 et v48 n'ont jamais été publiées
+séparément, elles sont incluses ici).
+
+**Commissions** (v47)
+- La règle appliquée est figée dans chaque commission : modifier un taux
+  n'affecte jamais l'historique
+- Lots de paiement par commercial
+- Simulateur : coût d'acquisition et mois de rentabilisation
+
+**Finances** (v48) — 9 sections
+- Trésorerie, charges mensuelles, runway, résultat du mois
+- Point de rentabilité : combien de clients pour couvrir les charges
+- Coût d'acquisition réel, consolidé depuis Marketing + Commissions
+- Projection de trésorerie sur 12 mois, 3 scénarios
+- Aucune double saisie : le MRR vient des clients gagnés, les dépenses
+  marketing des campagnes, les commissions de Prospection
+
+**Marketing** (v49)
+- Un texte par réseau social : LinkedIn, Facebook et Instagram ont chacun
+  leur contenu, leur format et leur statut
+- Date prévue distincte de la date publiée, avec l'historique des décalages
+- Alerte sur les publications dont la date prévue est passée
+- Charte graphique intégrée : couleurs, police, formats, logos, règles
+- Les six connexions réseaux sociaux documentées : ce que chacune
+  remonterait, ce qu'elle exige, et son délai
+
+### v46 — 25 août 2026
+
+Dernier état avant la reprise de décembre. Marketing complet et Prospection
+commerciale jusqu'aux clients gagnés, sans le module Commissions ni Finances.
+
+## Ce que le prototype ne fait pas encore
+
+- **Aucune sauvegarde.** Les données vivent en mémoire : un rafraîchissement
+  de la page les efface. Il n'y a pas encore de base de données.
+- **Aucune connexion externe.** Meta, LinkedIn, signature électronique,
+  banque, email, téléphonie : tout est marqué « à connecter », rien n'est
+  simulé. Ces connexions exigent un serveur, qu'une page statique ne peut
+  pas fournir.
+- **Données de démonstration.** Les clients, contrats et commissions
+  affichés sont fictifs, à l'exception des publications réseaux sociaux
+  qui reprennent les vraies.
