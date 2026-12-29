@@ -15,10 +15,20 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v52** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 921 228 o | Plein écran, palette nettoyée |
 | **v51** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 921 183 o | Navigation à une colonne, dates recalées |
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v52 — 29 décembre 2026
+
+**Plein écran.** Le contenu était plafonné à 1900 px : sur un écran de
+2560 px, 444 px restaient vides à droite. Le plafond est retiré.
+
+**Palette nettoyée.** Dix traces de l'ancien orange `#F97316` et de
+l'ancien noir subsistaient dans les ombres, les dégradés de fond et les
+états survolés. Toutes remplacées par les couleurs TigerFlow.
 
 ### v51 — 29 décembre 2026
 

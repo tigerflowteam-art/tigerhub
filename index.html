@@ -40,7 +40,7 @@
 body{
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   background:
-    radial-gradient(1100px 520px at 100% -10%, rgba(249,115,22,0.07), transparent 60%),
+    radial-gradient(1100px 520px at 100% -10%, rgba(255,90,31,0.07), transparent 60%),
     radial-gradient(900px 500px at -10% 110%, rgba(139,92,246,0.05), transparent 55%),
     var(--th-bg);
   color:var(--th-text);
@@ -84,7 +84,7 @@ body{
   width:26px;height:26px;border-radius:8px;flex-shrink:0;
   background:linear-gradient(135deg, var(--th-orange) 0%, #FDBA74 100%);
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 12px -2px rgba(249,115,22,0.55);
+  box-shadow:0 4px 12px -2px rgba(255,90,31,0.55);
 }
 .logo-mark svg{width:14px;height:14px}
 .logo span{color:var(--th-orange-2)}
@@ -97,7 +97,7 @@ body{
 .nav-group-title::before{
   content:'';width:5px;height:5px;border-radius:50%;
   background:var(--th-orange-2);flex-shrink:0;
-  box-shadow:0 0 0 3px rgba(249,115,22,0.18);
+  box-shadow:0 0 0 3px rgba(255,90,31,0.18);
 }
 .nav-item{
   display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;
@@ -165,7 +165,7 @@ body{
 .soon-dot{width:5px;height:5px;border-radius:50%;background:#D8D5E0;margin-left:auto}
 
 main{flex:1;min-width:0;width:100%;padding:32px 44px 60px;overflow-y:auto}
-main > *{max-width:1900px}
+/* Pas de plafond de largeur : le contenu occupe tout l'écran disponible. */
 @media (max-width:1100px){main{padding:24px 20px 48px}}
 h1{font-family:Sora,Inter,sans-serif;font-size:23px;font-weight:700;margin-bottom:4px;letter-spacing:-0.02em}
 .subtitle{color:var(--th-text-2);font-size:13.5px;margin-bottom:4px;font-weight:500}
@@ -260,12 +260,12 @@ h1{font-family:Sora,Inter,sans-serif;font-size:23px;font-weight:700;margin-botto
 .capture-title{width:100%;border:none;outline:none;font-size:14.5px;background:transparent;color:var(--th-text);font-weight:600;font-family:inherit}
 .capture-footer{display:flex;justify-content:flex-end;margin-top:8px}
 .add-btn{
-  background:linear-gradient(135deg, var(--th-orange) 0%, #EA6A0C 100%);color:#fff;border:none;
+  background:linear-gradient(135deg, var(--th-orange) 0%, #E64A12 100%);color:#fff;border:none;
   border-radius:10px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
-  box-shadow:0 4px 14px -4px rgba(249,115,22,0.55);transition:transform .12s ease,box-shadow .12s ease;
+  box-shadow:0 4px 14px -4px rgba(255,90,31,0.55);transition:transform .12s ease,box-shadow .12s ease;
   font-family:inherit;
 }
-.add-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -4px rgba(249,115,22,0.6)}
+.add-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -4px rgba(255,90,31,0.6)}
 .import-btn{
   background:var(--th-card);color:var(--th-orange);border:1px solid var(--th-orange);border-radius:10px;
   padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:flex;
@@ -829,7 +829,7 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .kanban-col{background:var(--th-card);border-radius:16px;padding:14px;box-shadow:var(--th-shadow-sm);border:1px solid var(--th-border);min-height:100px}
 .kanban-col-title{font-size:11px;color:var(--th-text-3);font-weight:700;margin-bottom:11px;text-transform:uppercase;letter-spacing:.04em}
-.kanban-card{background:var(--th-bg-alt);border-radius:11px;padding:11px;font-size:12.5px;margin-bottom:7px;font-weight:600;box-shadow:0 1px 2px rgba(26,21,35,0.04)}
+.kanban-card{background:var(--th-bg-alt);border-radius:11px;padding:11px;font-size:12.5px;margin-bottom:7px;font-weight:600;box-shadow:0 1px 2px rgba(16,18,22,0.04)}
 .kanban-card .kv{font-size:11px;color:var(--th-text-2);margin-top:3px;font-weight:500}
 .kanban-empty{font-size:11px;color:var(--th-text-3);text-align:center;padding:14px 0}
 .note-card{background:var(--th-card);border-radius:16px;padding:17px;box-shadow:var(--th-shadow-sm);border:1px solid var(--th-border);margin-bottom:9px}
@@ -1621,7 +1621,7 @@ function renderPlanner(){
   const row = t => `<div class="row-card ${t.done?'':''}" style="${t.done?'opacity:.5':''}">
     <input type="checkbox" ${t.done?'checked':''} onchange="toggleTaskDone('${t.id}')" style="width:18px;height:18px;accent-color:var(--th-orange)">
     <span class="row-main" style="${t.done?'text-decoration:line-through':''}">${esc(t.title)}</span>
-    <button class="delete-btn" style="opacity:1;color:${t.impact?'#F97316':'#D1D5DB'}" onclick="toggleTaskImpact('${t.id}')">${ic(t.impact?"star-filled":"star",17)}</button>
+    <button class="delete-btn" style="opacity:1;color:${t.impact?'#FF5A1F':'#D1D5DB'}" onclick="toggleTaskImpact('${t.id}')">${ic(t.impact?"star-filled":"star",17)}</button>
     <button class="delete-btn" style="opacity:1" onclick="deleteTask('${t.id}')">${ic('ti-trash')}</button>
   </div>`;
   let html = '';
@@ -3830,7 +3830,7 @@ const CHANNEL_PORTFOLIO = [
   { id:'courrier', nom:'Courrier & offline', cat:'Offline & événements', icon:'ti-mail', c:'#6E6A7A', tint:'#EFEEF4', statut:'À venir', priorite:'Faible', mode:'Payant', objectif:'Notoriété', role:"Courrier, flyers, presse papier, radio", source:'manuel', collecte:'manuel', platformSrc:"Aucune source automatique — saisie intégrale" },
 
   /* PRODUIT & VIRALITÉ */
-  { id:'viral', nom:'Viral / Product-led', cat:'Produit & viralité', icon:'ti-share', c:'#F97316', tint:'#FFF1E7', statut:'À venir', priorite:'Moyenne', mode:'Propriétaire', objectif:'Acquisition',
+  { id:'viral', nom:'Viral / Product-led', cat:'Produit & viralité', icon:'ti-share', c:'#FF5A1F', tint:'#FFF1E7', statut:'À venir', priorite:'Moyenne', mode:'Propriétaire', objectif:'Acquisition',
     role:"Rapports partagés, devis signés, invitations entre confrères",
     opportunite:"Chaque devis envoyé par TigerFlow est vu par un client final — mécanique virale naturelle.", source:'tigerhub', collecte:'sync', modulesSrc:"Success client · Contacts" },
   { id:'marketplaces', nom:'Marketplaces SaaS', cat:'Produit & viralité', icon:'ti-building', c:'#6E6A7A', tint:'#EFEEF4', statut:'À venir', priorite:'Faible', mode:'Earned', objectif:'Acquisition', role:"Annuaires et comparateurs de logiciels", source:'externe', collecte:'import', platformSrc:"Annuaires et comparateurs SaaS" },
@@ -6336,7 +6336,7 @@ function repInitials(id){
   return r.nom.split(' ').map(w=>w.charAt(0)).slice(0,2).join('').toUpperCase();
 }
 function repColor(id){
-  const palette = ['#F97316','#0A66C2','#7C3AED','#0F766E','#EC4899','#B45309'];
+  const palette = ['#FF5A1F','#0A66C2','#7C3AED','#0F766E','#EC4899','#B45309'];
   const i = SALES_REPS.findIndex(x=>x.id===id);
   return palette[(i<0?0:i) % palette.length];
 }
@@ -11625,7 +11625,7 @@ const FIN_SETTINGS = {
 
 const EXPENSE_CATEGORIES = [
   { id:'dev',        label:'Développement',          icon:'ti-code',          couleur:'#6366F1' },
-  { id:'marketing',  label:'Marketing & publicité',  icon:'ti-speakerphone',  couleur:'#F97316' },
+  { id:'marketing',  label:'Marketing & publicité',  icon:'ti-speakerphone',  couleur:'#FF5A1F' },
   { id:'outils',     label:'Outils & abonnements',   icon:'ti-tools',         couleur:'#0EA5E9' },
   { id:'rh',         label:'Équipe & stagiaires',    icon:'ti-users',         couleur:'#8B5CF6' },
   { id:'commissions',label:'Commissions',            icon:'ti-coin',          couleur:'#10B981' },
