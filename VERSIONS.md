@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v64** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Briefing par commercial |
 | **v63** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Vue commercial allégée : 12 → 9 écrans |
 | **v62** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Périmètre du commercial arrêté |
 | **v61** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Aperçu de la vue commercial |
@@ -31,6 +32,26 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v64 — 29 décembre 2026
+
+**Briefing par commercial.** Dans Commerciaux, cliquer sur une fiche
+ouvre tout ce qu'il faut savoir avant de lui parler.
+
+Ses chiffres situés par rapport à la moyenne de l'équipe. **Ce qui
+marche** et **ce qui ne marche pas**, déduits de son activité réelle :
+l'origine qui lui convertit le mieux, son résultat d'appel dominant, ses
+motifs de perte récurrents, ses dossiers qui dorment, ses devis sans
+réponse depuis trois semaines.
+
+Ses commissions par état, avec le **montant menacé** : les commissions en
+attente dont le client présente un risque de départ élevé. Un lien direct
+vers les clients fragiles, et le bouton de création du lot de paiement.
+
+Ses dernières actions, lues dans le journal d'audit non modifiable.
+
+Et une liste numérotée de points à aborder, qui commence par ce qui
+marche.
 
 ### v63 — 29 décembre 2026
 

@@ -1213,7 +1213,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v63';
+const APP_VERSION = 'v64';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1774,7 +1774,7 @@ function renderTeamRecrut(){
     ${RECRUTEMENTS.map(r=>{
       const faites = r.etapes.filter(e=>e.f).length;
       const j = joursAvant(r.debut);
-      return `<div class="card">
+      return `<div class="card" onclick="openBrief('${r.id}')" style="cursor:pointer">
         <div class="card-header">
           <div class="card-title">${ic('ti-user-plus',17)}<span>${esc(r.poste)}</span></div>
           <div style="display:flex;gap:9px;align-items:center">
@@ -13357,8 +13357,211 @@ function CS_setRegle(type, champ, val){
 }
 
 /* ---------- 10. COMMERCIAUX ---------- */
+/* ---------- Briefing commercial ----------
+   Tout ce qu'il faut savoir avant de parler à un commercial : ce qui
+   marche chez lui, ce qui ne marche pas, et ce qu'il y a à décider.
+   Rien ne se saisit : tout est lu dans son activité. */
+
+let openBriefId = null;
+function openBrief(id){ openBriefId = id; renderSalesReps(); }
+function closeBrief(){ openBriefId = null; renderSalesReps(); }
+
+function repStats(repId){
+  const ps = PROSPECTS_DATA.filter(p=>p.repId===repId);
+  const calls = CALLS.filter(c=>c.repId===repId);
+  const mtgs = MEETINGS.filter(m=>m.repId===repId);
+  const qts = QUOTES.filter(q=>q.repId===repId);
+  const cts = CONTRACTS.filter(c=>c.repId===repId);
+  const cls = WON_CLIENTS.filter(c=>c.repId===repId);
+  const perdus = ps.filter(p=>p.stage==='Perdu');
+  const joints = calls.filter(c=>!['Pas de réponse','Répondeur','Mauvais numéro'].includes(c.resultat));
+  return {
+    ps, calls, mtgs, qts, cts, cls, perdus, joints,
+    tauxJoint: calls.length ? Math.round(joints.length/calls.length*100) : null,
+    tauxRdv: joints.length ? Math.round(mtgs.length/joints.length*100) : null,
+    tauxSigne: qts.length ? Math.round(cls.length/qts.length*100) : null,
+    mrr: cls.reduce((s,c)=>s+(c.mrr||0),0),
+    enCours: ps.filter(p=>!['Gagné','Perdu'].includes(p.stage)).length,
+  };
+}
+/* Moyenne de l'équipe, pour situer chacun sans le comparer nommément */
+function moyenneEquipe(champ){
+  const vals = SALES_REPS.filter(r=>!r.isOwner).map(r=>repStats(r.id)[champ]).filter(v=>v!==null && v!==undefined);
+  return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : null;
+}
+/* Ce qui marche, ce qui ne marche pas — déduit de son activité réelle */
+function repLecture(repId){
+  const s = repStats(repId);
+  const marche = [], marchePas = [];
+
+  /* Origines qui convertissent chez lui */
+  const parOrigine = {};
+  s.ps.forEach(p=>{ const o = parOrigine[p.source] = parOrigine[p.source] || { total:0, gagnes:0 };
+    o.total++; if(p.stage==='Gagné') o.gagnes++; });
+  const meilleure = Object.entries(parOrigine).filter(([,v])=>v.total>=2)
+    .sort((a,b)=>(b[1].gagnes/b[1].total)-(a[1].gagnes/a[1].total))[0];
+  if(meilleure && meilleure[1].gagnes)
+    marche.push(`<b>${esc(meilleure[0])}</b> : ${meilleure[1].gagnes} signé${meilleure[1].gagnes>1?'s':''} sur ${meilleure[1].total}. À lui en donner davantage.`);
+
+  /* Résultats d'appel dominants */
+  const parResultat = {};
+  s.calls.forEach(c=>parResultat[c.resultat] = (parResultat[c.resultat]||0)+1);
+  const topRes = Object.entries(parResultat).sort((a,b)=>b[1]-a[1])[0];
+  if(topRes && ['RDV obtenu','Intéressé'].includes(topRes[0]))
+    marche.push(`Son résultat d'appel le plus fréquent est <b>${esc(topRes[0])}</b> — son accroche fonctionne.`);
+  if(topRes && ['Pas de réponse','Répondeur'].includes(topRes[0]) && s.calls.length >= 3)
+    marchePas.push(`<b>${topRes[1]} appels sur ${s.calls.length}</b> finissent en ${esc(topRes[0]).toLowerCase()}. Revoir ses créneaux d'appel.`);
+
+  /* Taux face à la moyenne */
+  const mJoint = moyenneEquipe('tauxJoint');
+  if(s.tauxJoint !== null && mJoint !== null){
+    if(s.tauxJoint >= mJoint + 10) marche.push(`Il joint <b>${s.tauxJoint}%</b> de ses appels, au-dessus de la moyenne (${mJoint}%).`);
+    if(s.tauxJoint <= mJoint - 10) marchePas.push(`Il ne joint que <b>${s.tauxJoint}%</b> de ses appels, contre ${mJoint}% en moyenne.`);
+  }
+  const mRdv = moyenneEquipe('tauxRdv');
+  if(s.tauxRdv !== null && mRdv !== null && s.tauxRdv <= mRdv - 15)
+    marchePas.push(`Il transforme <b>${s.tauxRdv}%</b> de ses contacts en rendez-vous, contre ${mRdv}% en moyenne. Travailler l'accroche.`);
+
+  /* Motifs de perte récurrents */
+  const parMotif = {};
+  s.perdus.forEach(p=>{ if(p.motifPerte) parMotif[p.motifPerte] = (parMotif[p.motifPerte]||0)+1; });
+  const topMotif = Object.entries(parMotif).sort((a,b)=>b[1]-a[1])[0];
+  if(topMotif && topMotif[1] >= 2)
+    marchePas.push(`Il perd surtout sur <b>${esc(topMotif[0])}</b> (${topMotif[1]} dossiers). Lui donner la réponse à cette objection.`);
+
+  /* Dossiers qui dorment */
+  const dorment = s.ps.filter(p=>!['Gagné','Perdu'].includes(p.stage)
+    && p.prochaineActionDate && joursAvant(p.prochaineActionDate) < -14);
+  if(dorment.length)
+    marchePas.push(`<b>${dorment.length} dossier${dorment.length>1?'s':''}</b> sans action depuis plus de deux semaines.`);
+
+  /* Devis sans suite */
+  const devisVieux = s.qts.filter(q=>['Envoyé','Consulté'].includes(q.statut)
+    && q.envoye && joursAvant(q.envoye) < -21);
+  if(devisVieux.length)
+    marchePas.push(`<b>${devisVieux.length} devis</b> envoyés il y a plus de trois semaines sans réponse.`);
+
+  if(!marche.length && s.cls.length)
+    marche.push(`<b>${s.cls.length} client${s.cls.length>1?'s':''} signé${s.cls.length>1?'s':''}</b> pour ${eur(s.mrr)} de MRR.`);
+  if(!marche.length && !marchePas.length)
+    marche.push("Pas encore assez d'activité pour en tirer quoi que ce soit.");
+  return { marche, marchePas };
+}
+/* Commissions en jeu : acquises, en attente, et menacées par un client fragile */
+function repCommissions(repId){
+  const coms = COMMISSIONS.filter(c=>c.repId===repId);
+  const t = st => coms.filter(c=>c.statut===st).reduce((s,c)=>s+c.montant,0);
+  const menacees = coms.filter(c=>{
+    if(c.statut !== 'En attente') return false;
+    const cl = WON_CLIENTS.find(x=>x.id===c.clientId);
+    return cl && clientScore(cl) >= 60;
+  });
+  return { coms, attente:t('En attente'), acquise:t('Acquise'), aPayer:t('À payer'), payee:t('Payée'),
+           menacees, montantMenace: menacees.reduce((s,c)=>s+c.montant,0) };
+}
+
+function renderBriefing(repId){
+  const r = SALES_REPS.find(x=>x.id===repId);
+  const s = repStats(repId);
+  const lecture = repLecture(repId);
+  const com = repCommissions(repId);
+  const actions = AUDIT_LOG.filter(a=>a.qui === r.nom).slice(0, 8);
+
+  return `
+    <div class="btn-back" onclick="closeBrief()" style="display:inline-flex;align-items:center;gap:6px;color:var(--th-text-2);font-size:12.5px;font-weight:600;cursor:pointer;margin-bottom:16px">${ic('ti-arrow-left',14)} Retour aux commerciaux</div>
+
+    <div class="pros-hero">
+      <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px">
+        <span class="pc-avatar" style="background:${repColor(r.id)};width:52px;height:52px;font-size:19px;border-radius:16px">${esc(repInitials(r.id))}</span>
+        <div><h1 style="margin-bottom:4px">${esc(r.nom)}</h1>
+          <div style="font-size:12.5px;color:var(--th-text-2)">${esc(r.role)} · ${esc(r.zone)} · depuis ${fmtDate(r.debut)}</div></div>
+      </div>
+      <div class="pros-hero-metrics">
+        <div class="phm-item"><div class="phm-val">${s.cls.length}</div><div class="phm-lab">Clients signés</div>
+          <div class="phm-sub">${eur(s.mrr)} de MRR</div></div>
+        <div class="phm-sep"></div>
+        <div class="phm-item"><div class="phm-val" style="color:var(--th-orange)">${s.enCours}</div><div class="phm-lab">En cours</div>
+          <div class="phm-sub">objectif ${r.objectifMensuel}/mois</div></div>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(6,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-phone')}</div>
+        <div class="val">${s.calls.length}</div><div class="label">Appels</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-users')}</div>
+        <div class="val">${s.tauxJoint===null?'—':s.tauxJoint+'%'}</div><div class="label">Joints${moyenneEquipe('tauxJoint')!==null?` · moy. ${moyenneEquipe('tauxJoint')}%`:''}</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-calendar')}</div>
+        <div class="val">${s.mtgs.length}</div><div class="label">Rendez-vous</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-file-invoice')}</div>
+        <div class="val">${s.qts.length}</div><div class="label">Devis</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-trophy')}</div>
+        <div class="val">${s.tauxSigne===null?'—':s.tauxSigne+'%'}</div><div class="label">Devis signés</div></div>
+      <div class="stat-card ${s.perdus.length?'red':''}"><div class="stat-card-icon">${ic('ti-circle-x')}</div>
+        <div class="val">${s.perdus.length}</div><div class="label">Perdus</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-circle-check',17)}<span>Ce qui marche</span></div></div>
+        ${lecture.marche.length ? lecture.marche.map(x=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--th-border)">
+          ${ic('ti-circle-check',15)}<span style="font-size:12.5px;line-height:1.7">${x}</span></div>`).join('')
+        : `<div class="empty">${ic('ti-circle-check',24)}Rien à signaler.</div>`}
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-alert-triangle',17)}<span>Ce qui ne marche pas</span></div>
+          ${lecture.marchePas.length?`<span class="badge" style="background:var(--th-orange-bg);color:var(--th-orange)">${lecture.marchePas.length}</span>`:''}</div>
+        ${lecture.marchePas.length ? lecture.marchePas.map(x=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--th-border)">
+          ${ic('ti-alert-triangle',15)}<span style="font-size:12.5px;line-height:1.7">${x}</span></div>`).join('')
+        : `<div class="alert opp"><div class="alert-icon">${ic('ti-circle-check',14)}</div>
+            <div class="alert-text">Rien d'anormal dans son activité.</div></div>`}
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-coin',17)}<span>Ses commissions</span></div>
+          ${com.aPayer?`<button class="add-btn" style="padding:5px 12px;font-size:11.5px" onclick="createBatch('${r.id}')">Créer un lot de paiement</button>`:''}</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px">
+          ${[['En attente',com.attente,'var(--th-text-2)'],['Acquises',com.acquise,'var(--th-blue)'],
+             ['À payer',com.aPayer,'var(--th-purple)'],['Payées',com.payee,'var(--th-green)']]
+            .map(x=>`<div class="seuil-card" style="text-align:center;padding:12px">
+              <div style="font-size:17px;font-weight:800;color:${x[2]}">${eur(x[1])}</div>
+              <div style="font-size:11px;color:var(--th-text-2);margin-top:2px">${x[0]}</div></div>`).join('')}
+        </div>
+        ${com.montantMenace ? `<div class="alert warn"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+          <div class="alert-text"><b>${eur(com.montantMenace)} menacés.</b> ${com.menacees.length} commission${com.menacees.length>1?'s':''} en attente dont le client présente un risque de départ élevé.
+            <span class="obj-link" onclick="goTo('success','accounts')">Voir les clients fragiles →</span></div></div>`
+        : com.attente ? `<div class="hint-bar">${ic('ti-bulb',15)}<span>${eur(com.attente)} en attente d'acquisition. Rien n'est dû tant que le client n'a pas payé ${COMMISSION_SETTINGS.moisAcquisition} mois.</span></div>` : ''}
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-history',17)}<span>Ses dernières actions</span></div>
+          <span class="badge gray">journal non modifiable</span></div>
+        ${actions.length ? actions.map(a=>`<div class="hist-row">
+          <div class="hist-icon">${ic('ti-circle-check',13)}</div>
+          <div style="flex:1;min-width:0"><div style="font-size:12.5px">${esc(a.quoi)}</div></div>
+          <span style="font-size:11.5px;color:var(--th-text-3);white-space:nowrap">${fmtDate(a.date.slice(0,10))}</span></div>`).join('')
+        : `<div class="empty">${ic('ti-history',24)}Aucune action enregistrée.</div>`}
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><div class="card-title">${ic('ti-messages',17)}<span>Points à aborder</span></div></div>
+      <div style="font-size:12.5px;line-height:1.9">
+        ${[...lecture.marchePas.map(x=>({t:x, k:'corriger'})),
+           ...(com.montantMenace?[{t:`Ses <b>${eur(com.montantMenace)}</b> de commission dépendent de clients fragiles : lui demander de les rappeler.`, k:'corriger'}]:[]),
+           ...lecture.marche.map(x=>({t:x, k:'garder'}))]
+          .slice(0,6).map((x,i)=>`<div style="display:flex;gap:11px;align-items:flex-start;padding:7px 0">
+            <span class="sop-num" style="${x.k==='garder'?'background:var(--th-green-bg);color:var(--th-green)':''}">${i+1}</span>
+            <span style="flex:1">${x.t}</span></div>`).join('')}
+      </div>
+      <div class="hint-bar" style="margin-top:12px">${ic('ti-bulb',15)}<span>Commencer par ce qui marche. Un commercial indépendant qu'on n'appelle que pour les reproches finit par ne plus décrocher.</span></div>
+    </div>`;
+}
+
 function renderSalesReps(){
   const el = document.getElementById('sales-repsContent'); if(!el) return;
+  if(openBriefId){ el.innerHTML = renderBriefing(openBriefId); return; }
   el.innerHTML = sectorSelector() + `
     <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button class="add-btn">${ic('ti-plus',14)} Nouveau commercial</button></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px">
