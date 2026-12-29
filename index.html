@@ -2,6 +2,9 @@
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TigerHub</title>
 <!-- Icônes intégrées directement dans le fichier, aucune dépendance externe -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -74,7 +77,8 @@ body{
   background:var(--th-sidebar);margin-left:-12px;margin-right:-12px;
   padding-left:13px;padding-right:13px;
 }
-#sidebar .soon-toggle{bottom:58px;border-radius:0;border-left:0;border-right:0}
+#sidebar .sidebar-ver{color:var(--th-orange);font-weight:700;letter-spacing:.02em}
+.soon-toggle{bottom:58px;border-radius:0;border-left:0;border-right:0}
 #sidebar .sidebar-foot{bottom:0;margin-top:0;padding-bottom:4px}
 .logo{
   display:flex;align-items:center;gap:9px;
@@ -1217,6 +1221,9 @@ const MODULES = [
   ]},
 ];
 
+/* Affiché dans la barre latérale : permet de voir immédiatement si
+   le navigateur sert encore une version en cache. */
+const APP_VERSION = 'v53';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1332,7 +1339,7 @@ function buildSidebar(){
     <div class="sidebar-avatar">S</div>
     <div class="sidebar-user">
       <div class="name">Sophie</div>
-      <div class="role">Fondatrice</div>
+      <div class="role">Fondatrice · <span class="sidebar-ver">${APP_VERSION}</span></div>
     </div>
   `;
   sb.appendChild(foot);

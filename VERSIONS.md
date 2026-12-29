@@ -15,11 +15,21 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v53** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Numéro de version visible, anti-cache |
 | **v52** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 921 228 o | Plein écran, palette nettoyée |
 | **v51** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 921 183 o | Navigation à une colonne, dates recalées |
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v53 — 29 décembre 2026
+
+**Le numéro de version s'affiche** sous le nom dans la barre latérale.
+Il suffit de le lire pour savoir si le navigateur sert encore une
+version périmée.
+
+**En-têtes anti-cache** ajoutés : le navigateur revérifie le fichier à
+chaque ouverture au lieu de garder l'ancien.
 
 ### v52 — 29 décembre 2026
 
