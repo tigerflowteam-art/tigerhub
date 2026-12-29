@@ -4,37 +4,41 @@
 <!-- Icônes intégrées directement dans le fichier, aucune dépendance externe -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --th-bg:#F6F5F8;
-  --th-bg-alt:#EFEEF4;
-  --th-sidebar:#1B1523;
-  --th-sidebar-2:#241D2E;
+  /* Tokens relevés dans la landing officielle TigerFlow — une seule source de vérité */
+  --th-bg:#F7F8FA;
+  --th-bg-alt:#F1F2F6;
+  --th-sidebar:#101216;
+  --th-sidebar-2:#1A1D23;
   --th-card:#FFFFFF;
-  --th-text:#1A1523;
-  --th-text-2:#6E6A7A;
-  --th-text-3:#9793A3;
-  --th-border:#E9E7EF;
-  --th-orange:#F97316;
-  --th-orange-2:#FB8B3D;
-  --th-orange-bg:#FFF1E7;
-  --th-blue:#3B82F6;
-  --th-blue-bg:#EAF1FE;
+  --th-text:#101216;
+  --th-text-2:#3D434E;
+  --th-text-3:#6B7280;
+  --th-border:#E7E9EE;
+  --th-orange:#FF5A1F;
+  --th-orange-2:#E64A12;
+  --th-orange-bg:#FFF1EA;
+  --th-blue:#2563EB;
+  --th-blue-bg:#EAF0FE;
   --th-red:#EF4444;
   --th-red-bg:#FEECEC;
-  --th-green:#16A34A;
-  --th-green-bg:#EAFAF0;
+  --th-green:#12B76A;
+  --th-green-bg:#E6F8F0;
   --th-purple:#8B5CF6;
   --th-purple-bg:#F3EEFE;
-  --th-shadow:0 1px 2px rgba(26,21,35,0.04), 0 8px 24px -8px rgba(26,21,35,0.10);
-  --th-shadow-sm:0 1px 2px rgba(26,21,35,0.05);
-  --th-shadow-lg:0 20px 48px -16px rgba(26,21,35,0.22);
+  --th-amber:#F0A202;
+  --th-amber-bg:#FEF4E2;
+  --th-radius:18px;
+  --th-shadow:0 1px 2px rgba(16,18,22,0.05), 0 12px 32px -12px rgba(16,18,22,0.14);
+  --th-shadow-sm:0 1px 2px rgba(16,18,22,0.05);
+  --th-shadow-lg:0 20px 48px -16px rgba(16,18,22,0.22);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 .icon{display:inline-block;vertical-align:-3px;flex-shrink:0}
 body{
-  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   background:
     radial-gradient(1100px 520px at 100% -10%, rgba(249,115,22,0.07), transparent 60%),
     radial-gradient(900px 500px at -10% 110%, rgba(139,92,246,0.05), transparent 55%),
@@ -79,17 +83,23 @@ body{
   box-shadow:0 0 0 3px rgba(249,115,22,0.18);
 }
 .nav-item{
-  display:flex;align-items:center;gap:9px;padding:8.5px 10px;border-radius:9px;
-  font-size:13px;color:rgba(255,255,255,0.62);margin-bottom:1px;cursor:pointer;
+  display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;
+  font-size:14px;color:rgba(255,255,255,0.70);margin-bottom:2px;cursor:pointer;
   font-weight:500;transition:background .12s ease,color .12s ease;
 }
-.nav-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.92)}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:#fff}
 .nav-item.active{
-  background:linear-gradient(135deg, var(--th-orange) 0%, #EA6A0C 100%);
-  color:#fff;font-weight:600;
-  box-shadow:0 6px 16px -4px rgba(249,115,22,0.6);
+  background:var(--th-orange);color:#fff;font-weight:600;
+  box-shadow:0 8px 20px -6px rgba(255,90,31,0.55);
 }
 .nav-item i{font-size:16px;flex-shrink:0}
+.soon-toggle{
+  display:flex;align-items:center;gap:9px;margin-top:14px;padding:10px 13px;border-radius:12px;
+  font-size:12px;font-weight:500;color:rgba(255,255,255,0.45);cursor:pointer;
+  border:1px dashed rgba(255,255,255,0.14);transition:color .12s,border-color .12s;
+}
+.soon-toggle:hover{color:rgba(255,255,255,0.80);border-color:rgba(255,255,255,0.30)}
+.soon-toggle.on{color:var(--th-orange);border-color:rgba(255,90,31,0.45);border-style:solid}
 .sidebar-foot{
   margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);
   display:flex;align-items:center;gap:9px;
@@ -128,7 +138,7 @@ body{
 main{flex:1;min-width:0;width:100%;padding:32px 44px 60px;overflow-y:auto}
 main > *{max-width:1900px}
 @media (max-width:1100px){main{padding:24px 20px 48px}}
-h1{font-size:22px;font-weight:800;margin-bottom:4px;letter-spacing:-0.02em}
+h1{font-family:Sora,Inter,sans-serif;font-size:23px;font-weight:700;margin-bottom:4px;letter-spacing:-0.02em}
 .subtitle{color:var(--th-text-2);font-size:13.5px;margin-bottom:4px;font-weight:500}
 .tone{color:var(--th-text-3);font-size:13px;margin-bottom:26px}
 .panel{display:none}.panel.active{display:block}
@@ -181,11 +191,21 @@ h1{font-size:22px;font-weight:800;margin-bottom:4px;letter-spacing:-0.02em}
 
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .stat-card{
-  background:var(--th-card);border-radius:18px;padding:19px;box-shadow:var(--th-shadow);
-  border:1px solid var(--th-border);position:relative;overflow:hidden;
+  background:#FDF9F6;border-radius:18px;padding:19px;box-shadow:var(--th-shadow-sm);
+  border:1px solid rgba(255,90,31,0.10);position:relative;overflow:hidden;
   transition:transform .15s ease, box-shadow .15s ease;
 }
-.stat-card:hover{transform:translateY(-2px);box-shadow:var(--th-shadow-lg)}
+.stat-card.green{background:var(--th-green-bg);border-color:rgba(18,183,106,0.16)}
+.stat-card.red{background:var(--th-red-bg);border-color:rgba(239,68,68,0.16)}
+.stat-card.blue{background:var(--th-blue-bg);border-color:rgba(37,99,235,0.14)}
+.stat-card.purple{background:var(--th-purple-bg);border-color:rgba(139,92,246,0.16)}
+.stat-card.orange{background:var(--th-orange-bg);border-color:rgba(255,90,31,0.20)}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--th-shadow)}
+.stat-card-icon{background:rgba(255,255,255,0.72)!important}
+.stat-card.green .stat-card-icon{color:var(--th-green)}
+.stat-card.red .stat-card-icon{color:var(--th-red)}
+.stat-card.blue .stat-card-icon{color:var(--th-blue)}
+.stat-card.purple .stat-card-icon{color:var(--th-purple)}
 .stat-card-icon{
   width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;
   background:var(--th-orange-bg);color:var(--th-orange);margin-bottom:12px;font-size:15px;
@@ -283,11 +303,19 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 }
 .empty i{font-size:24px;color:var(--th-orange);display:block;margin-bottom:10px}
 .card{
-  background:var(--th-card);border-radius:20px;padding:26px;margin-bottom:20px;
+  background:var(--th-card);border-radius:var(--th-radius);padding:26px;margin-bottom:20px;
   box-shadow:var(--th-shadow);border:1px solid var(--th-border);
 }
 .card-header{display:flex;align-items:center;gap:9px;margin-bottom:17px}
-.card-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.card-title{display:flex;align-items:center;gap:11px;font-size:15.5px;font-weight:700;font-family:Sora,Inter,sans-serif}
+.card-title>.icon:first-child{
+  background:var(--th-orange-bg);color:var(--th-orange);
+  padding:8px;border-radius:11px;box-sizing:content-box;vertical-align:middle;
+}
+.grid-2>div:nth-child(2) .card-title>.icon:first-child,
+.grid-2>.card:nth-child(2) .card-title>.icon:first-child{background:var(--th-blue-bg);color:var(--th-blue)}
+.grid-3>.card:nth-child(2) .card-title>.icon:first-child{background:var(--th-green-bg);color:var(--th-green)}
+.grid-3>.card:nth-child(3) .card-title>.icon:first-child{background:var(--th-purple-bg);color:var(--th-purple)}
 .card-title .icon{color:var(--th-orange)}
 .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
 @media (max-width:900px){.grid-2{grid-template-columns:1fr}}
@@ -939,7 +967,7 @@ const ICONS = {
 'target':'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/>',
 'target-arrow':'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/><line x1="19" y1="5" x2="14" y2="10"/><polygon points="19,5 15.5,5 19,8.5" fill="currentColor" stroke="none"/>',
 'thumb-up':'<path d="M7 11v9H4v-9z"/><path d="M7 11l3-7a2 2 0 012 2v4h5a2 2 0 012 2l-1.5 6a2 2 0 01-2 1.5H9"/>',
-'timeline':'<line x1="3" y1="12" x2="21" y2="12"/><circle cx="7" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+'timeline':'<line x1="3" y1="15" x2="21" y2="15"/><circle cx="6.5" cy="15" r="2.3"/><circle cx="12" cy="15" r="2.3"/><circle cx="17.5" cy="15" r="2.3"/><line x1="6.5" y1="12.7" x2="6.5" y2="7"/><line x1="17.5" y1="12.7" x2="17.5" y2="9"/>',
 'tools':'<path d="M21 7a4 4 0 01-5.7 3.6L6 20l-2-2 9.4-9.3A4 4 0 0117 3l-2.5 2.5 1 1L18 4a4 4 0 013 3z"/>',
 'trash':'<line x1="4" y1="7" x2="20" y2="7"/><path d="M6 7l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/><path d="M9 7V4h6v3"/>',
 'trending-down':'<polyline points="3,7 10,14 14,10 21,17"/><polyline points="21,10 21,17 14,17"/>',
@@ -1162,11 +1190,30 @@ const MODULES = [
 
 let currentModule = 'dashboard';
 
+/* ---------- Filtrage des destinations ----------
+   Deux tiers des sections déclarées n'ont pas encore d'écran.
+   Par défaut on ne montre que ce qui existe : un menu où chaque
+   clic mène quelque part. L'interrupteur fait réapparaître le reste. */
+let SHOW_SOON = false;
+function sectionVisible(s){ return SHOW_SOON || !!s.kind; }
+function moduleSections(m){ return m.sections.filter(sectionVisible); }
+function moduleVisible(m){ return moduleSections(m).length > 0; }
+function visibleModules(){ return MODULES.filter(moduleVisible); }
+function toggleSoon(){
+  SHOW_SOON = !SHOW_SOON;
+  const mem = currentModule;
+  document.getElementById('sidebar').innerHTML = '';
+  document.getElementById('app').innerHTML = '';
+  buildSidebar(); buildApp(); bindEvents(); refreshAll();
+  const target = visibleModules().some(m=>m.id===mem) ? mem : visibleModules()[0].id;
+  selectModule(target);
+}
+
 /* ---------- Construction du DOM ---------- */
 function buildSidebar(){
   const sb = document.getElementById('sidebar');
   let lastGroup = null;
-  MODULES.forEach((m, idx) => {
+  visibleModules().forEach((m, idx) => {
     if(m.group && m.group !== lastGroup){
       const title = document.createElement('div');
       title.className = 'nav-group-title';
@@ -1182,6 +1229,13 @@ function buildSidebar(){
     sb.appendChild(el);
   });
 
+  const caches = MODULES.reduce((n,m)=>n + m.sections.filter(s=>!s.kind).length, 0);
+  const soon = document.createElement('div');
+  soon.className = 'soon-toggle' + (SHOW_SOON ? ' on' : '');
+  soon.innerHTML = `${ic('ti-eye',14)}<span>${SHOW_SOON ? 'Masquer' : 'Afficher'} les ${caches} sections à venir</span>`;
+  soon.addEventListener('click', toggleSoon);
+  sb.appendChild(soon);
+
   const foot = document.createElement('div');
   foot.className = 'sidebar-foot';
   foot.innerHTML = `
@@ -1196,7 +1250,7 @@ function buildSidebar(){
 
 function buildApp(){
   const app = document.getElementById('app');
-  MODULES.forEach((m, mIdx) => {
+  visibleModules().forEach((m, mIdx) => {
     const view = document.createElement('div');
     view.className = 'module-view' + (mIdx===0 ? ' active' : '');
     view.id = 'view-' + m.id;
@@ -1205,7 +1259,7 @@ function buildApp(){
     submenu.className = 'submenu';
     submenu.innerHTML = `<div class="submenu-title">${m.label}</div>`;
     let lastSubGroup = null;
-    m.sections.forEach((s, sIdx) => {
+    moduleSections(m).forEach((s, sIdx) => {
       if(s.group && s.group !== lastSubGroup){
         const gt = document.createElement('div');
         gt.className = 'sub-group-title';
@@ -1235,7 +1289,7 @@ function buildApp(){
       </div>
     `;
     mainEl.appendChild(topbar);
-    m.sections.forEach((s, sIdx) => {
+    moduleSections(m).forEach((s, sIdx) => {
       const panel = document.createElement('div');
       panel.className = 'panel' + (sIdx===0 ? ' active' : '');
       panel.id = `panel-${m.id}-${s.id}`;
@@ -11605,7 +11659,8 @@ function finCAC(){
   if(!clients) return null;
   const coutTotal = mk.total + com.acquise + com.aPayer + com.payee;
   return { cac: Math.round(coutTotal/clients), coutTotal, clients,
-           partMarketing: mk.total, partCommissions: com.acquise+com.aPayer+com.payee };
+           partMarketing: mk.total, partCash: mk.depense, partTemps: mk.temps,
+           partCommissions: com.acquise+com.aPayer+com.payee };
 }
 /* LTV : MRR moyen × durée de vie estimée (hypothèse 24 mois faute de churn mesuré) */
 function finLTV(){
@@ -11797,7 +11852,8 @@ function renderFinDashboard(){
             <span style="font-size:26px;font-weight:800;color:var(--th-orange)">${eur(c.cac)}</span>
             <span style="font-size:13px;color:var(--th-text-2)">par client acquis</span></div>
           <div style="font-size:12.5px;line-height:2">
-            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Dépenses marketing</span><b>${eur(c.partMarketing)}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Dépenses marketing réelles</span><b>${eur(c.partCash)}</b></div>
+            ${c.partTemps && FIN_SETTINGS.compterTempsMarketing?`<div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Valeur du temps passé</span><b>${eur(c.partTemps)}</b></div>`:''}
             <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Commissions commerciales</span><b>${eur(c.partCommissions)}</b></div>
             <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--th-border)"><span style="color:var(--th-text-2)">Pour ${c.clients} client${c.clients>1?'s':''}</span><b>${eur(c.coutTotal)}</b></div>
             <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Valeur vie client (LTV)</span><b>${eur(ltv.ltv)}</b></div>
@@ -11805,6 +11861,8 @@ function renderFinDashboard(){
           </div>
           ${c.cac===0?`<div class="alert warn" style="margin-top:14px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
             <div class="alert-text">Aucun coût d'acquisition enregistré : les résultats des campagnes ne sont pas encore saisis et aucune commission n'est acquise. <span class="obj-link" onclick="selectSection('marketing','analysis')">Saisir les résultats →</span></div></div>`
+          :c.partCash===0&&c.partCommissions===0?`<div class="alert warn" style="margin-top:14px"><div class="alert-icon">${ic('ti-clock',14)}</div>
+            <div class="alert-text"><b>Ce coût n'est que du temps, pas de l'argent.</b> Aucune dépense publicitaire ni commission n'a encore été enregistrée — ce chiffre valorise vos heures à ${MKTG_SETTINGS.valeurHoraire} ${FIN_SETTINGS.devise}/h.</div></div>`
           :`<div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Ce chiffre n'existe nulle part ailleurs : il combine le <b>Marketing</b>, les <b>Commissions</b> et les <b>Clients gagnés</b>.</span></div>`}`; })()}
       </div>
     </div>
@@ -12402,6 +12460,11 @@ async function init(){
   ]);
   bindEvents();
   await seedDemoCampaignsIfEmpty();
+  refreshAll();
+}
+/* Rend tous les modules. Appelé au démarrage et après une reconstruction
+   du DOM (changement d'affichage des sections à venir). */
+function refreshAll(){
   renderDashboardHome(); renderPlanner(); renderIdeaBox();
   refreshMktgAll();
   renderSalesAll();

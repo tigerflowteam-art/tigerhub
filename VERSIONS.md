@@ -15,8 +15,27 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v50 — 29 décembre 2026
+
+Refonte visuelle et navigation.
+
+**Alignement sur TigerFlow** — tokens relevés dans la landing officielle
+- Orange `#FF5A1F`, noir `#101216`, vert `#12B76A`, bordures `#E7E9EE`
+- Polices Inter (corps) et Sora (titres), comme la landing
+- Navigation : pilule orange pleine, plus aérée
+- Icônes de carte dans un carré teinté, tuiles sur fond pastel
+
+**Menu filtré**
+- 98 des 148 destinations n'avaient pas d'écran : elles sont masquées
+- 21 modules affichés deviennent 15 ; six étaient entièrement vides
+- Un interrupteur en bas du menu les fait réapparaître
+
+**Correction** — le coût d'acquisition confondait les dépenses réelles
+et la valeur du temps passé. Les deux lignes sont désormais distinctes.
 
 ### v49 — 29 décembre 2026
 
