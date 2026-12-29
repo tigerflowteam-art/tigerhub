@@ -531,6 +531,8 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .res-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
 .brand-swatch{width:100%;height:52px;border-radius:10px;border:1px solid var(--th-border)}
 .api-card{border:1px solid var(--th-border);border-radius:13px;padding:14px 15px;margin-bottom:11px}
+.sop-num{width:22px;height:22px;border-radius:7px;background:var(--th-orange-bg);color:var(--th-orange);
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
 .prompt-box{background:var(--th-bg-alt);border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.8;
   color:var(--th-text-2);white-space:pre-wrap;border:1px solid var(--th-border)}
 .home-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:22px}
@@ -993,6 +995,8 @@ const ICONS = {
 'mood-smile':'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="currentColor" stroke="none"/><path d="M8.5 14.5a4.5 4.5 0 007 0"/>',
 'messages':'<path d="M3 5h13v8H9l-3 3v-3H3z"/><path d="M10 9h11v8h-4l-3 3v-3h-4z" opacity="0.5"/>',
 'microphone':'<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><line x1="12" y1="18" x2="12" y2="22"/>',
+'notes':'<rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>',
+'shield':'<path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><polyline points="9,12 11,14 15,10"/>',
 'news':'<rect x="3" y="4" width="18" height="16" rx="1"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/>',
 'note':'<rect x="5" y="3" width="14" height="18" rx="1"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/>',
 'notebook':'<rect x="5" y="3" width="14" height="18" rx="1"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="12" y1="8" x2="17" y2="8"/><line x1="12" y1="12" x2="17" y2="12"/>',
@@ -1066,15 +1070,8 @@ const MODULES = [
     { id:'week', label:'Cette semaine', icon:'ti-calendar', kind:'plannerWeek' },
   ]},
   { id:'ideabox', label:'Boîte à idées', icon:'ti-bulb', sections:[
-    { id:'inbox', label:'Boîte de réception', icon:'ti-inbox', kind:'ideaInbox' },
-    { id:'all', label:'Toutes les idées', icon:'ti-list', desc:"Vue complète sans distinction de statut." },
-    { id:'analyze', label:'À analyser', icon:'ti-search', desc:"Idées qui méritent réflexion." },
-    { id:'validated', label:'Validées', icon:'ti-circle-check', desc:"Idées prêtes à devenir une action." },
-    { id:'rejected', label:'Rejetées', icon:'ti-circle-x', desc:"Idées écartées." },
-    { id:'category', label:'Par catégorie', icon:'ti-category', desc:"Classement par thème." },
-    { id:'links', label:'Liens avec les autres modules', icon:'ti-link', desc:"Ce que chaque idée est devenue ailleurs." },
-    { id:'archives', label:'Archives', icon:'ti-archive', desc:"Idées explorées." },
-    { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Préférences de capture." },
+    { id:'inbox', label:'Toutes les idées', icon:'ti-inbox', kind:'ideaInbox' },
+    { id:'triage', label:'Tri', icon:'ti-list-check', kind:'ideaTriage' },
   ]},
   { id:'marketing', label:'Marketing', group:'🚀 Développement de TigerFlow', icon:'ti-speakerphone', sections:[
     { id:'overview', label:"Vue d'ensemble", icon:'ti-chart-donut-3', kind:'mktgOverview' },
@@ -1167,49 +1164,27 @@ const MODULES = [
     { id:'tracking', label:'Résultats', icon:'ti-chart-line', kind:'launchTracking' },
   ]},
   { id:'contacts', label:'Contacts', group:"🤝 Organisation de l'entreprise", icon:'ti-address-book', sections:[
-    { id:'contacts', label:'Contacts', icon:'ti-address-book', kind:'contactsList' },
-    { id:'clients', label:'Clients', icon:'ti-user-check', desc:"Vue filtrée des contacts Client." },
-    { id:'prospects', label:'Prospects', icon:'ti-user-plus', desc:"Lus depuis Prospection commerciale." },
-    { id:'partners', label:'Partenaires', icon:'ti-handshake', desc:"Vue filtrée, reliée à Partenaires." },
-    { id:'devs', label:'Développeurs', icon:'ti-code', desc:"Vue filtrée des développeurs." },
-    { id:'reps', label:'Commerciaux', icon:'ti-briefcase', desc:"Vue filtrée, reliée à Prospection commerciale." },
-    { id:'suppliers', label:'Fournisseurs', icon:'ti-truck', desc:"Vue filtrée des fournisseurs." },
-    { id:'tags', label:'Tags', icon:'ti-tags', desc:"Organisation libre par tags." },
+    { id:'list', label:'Annuaire', icon:'ti-address-book', kind:'contactsList' },
   ]},
   { id:'partners', label:'Partenaires', icon:'ti-handshake', sections:[
-    { id:'partners', label:'Partenaires', icon:'ti-handshake', kind:'partnersList' },
-    { id:'contracts', label:'Contrats', icon:'ti-file-certificate', desc:"Contrats de partenariat en cours." },
-    { id:'commissions', label:'Commissions', icon:'ti-percentage', desc:"Commissions dues aux partenaires." },
-    { id:'history', label:'Historique', icon:'ti-history', desc:"Échanges et actions menées." },
-    { id:'docs', label:'Documents', icon:'ti-folder', desc:"Documents partagés avec les partenaires." },
+    { id:'list', label:'Partenaires', icon:'ti-handshake', kind:'partnersList' },
   ]},
   { id:'knowledge', label:'Centre de connaissances', icon:'ti-books', sections:[
-    { id:'notes', label:'Notes', icon:'ti-note', kind:'kcNotes' },
-    { id:'documentation', label:'Documentation', icon:'ti-file-text', desc:"Documentation structurée par thème." },
-    { id:'sop', label:'SOP', icon:'ti-checklist', desc:"Procédures standardisées." },
-    { id:'guides', label:'Guides', icon:'ti-book', desc:"Guides pas-à-pas." },
-    { id:'wiki', label:'Wiki', icon:'ti-brand-wikipedia', desc:"Base de connaissance interconnectée." },
-    { id:'resources', label:'Ressources', icon:'ti-link', desc:"Liens et fichiers de référence." },
-    { id:'search', label:'Recherche', icon:'ti-search', desc:"Recherche dédiée dans les connaissances." },
+    { id:'notes', label:'Notes', icon:'ti-notes', kind:'kcNotes' },
+    { id:'sop', label:'Procédures', icon:'ti-list-check', kind:'kcSop' },
   ]},
-  { id:'decision', label:'Journal des décisions', icon:'ti-notebook', sections:[
-    { id:'decisions', label:'Décisions', icon:'ti-notebook', kind:'djDecisions' },
-    { id:'history', label:'Historique', icon:'ti-history', desc:"Vue chronologique complète." },
-    { id:'results', label:'Résultats', icon:'ti-target-arrow', desc:"Ce qui s'est réellement passé." },
-    { id:'lessons', label:'Enseignements', icon:'ti-bulb', desc:"Ce que chaque décision a appris." },
+  { id:'decision', label:'Journal des décisions', icon:'ti-scale', sections:[
+    { id:'decisions', label:'Décisions', icon:'ti-scale', kind:'djDecisions' },
   ]},
   { id:'legal', label:'Juridique', icon:'ti-scale', sections:[
-    { id:'contracts', label:'Contrats', icon:'ti-file-certificate', desc:"Contrats signés, clients et prestataires." },
-    { id:'nda', label:'NDA', icon:'ti-lock', desc:"Accords de confidentialité et échéances." },
-    { id:'trademarks', label:'Marques', icon:'ti-stamp', desc:"Marques déposées et leur statut." },
-    { id:'terms', label:'Conditions générales', icon:'ti-file-description', desc:"CGV et CGU, avec historique des versions." },
-    { id:'official', label:'Documents officiels', icon:'ti-file-invoice', desc:"Statuts, K-bis et documents administratifs." },
+    { id:'docs', label:'Documents', icon:'ti-file-invoice', kind:'legalDocs' },
+    { id:'compliance', label:'Conformité', icon:'ti-shield', kind:'legalCompliance' },
   ]},
 ];
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v57';
+const APP_VERSION = 'v58';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1497,6 +1472,11 @@ function panelTemplate(moduleId, s){
     case 'successHealth': return `<div class="page-head"><div><h1>Santé du portefeuille</h1><p class="subtitle">Lesquels de vos clients risquent de partir</p></div></div><div id="${p}-accountsContent"></div>`;
     case 'successRetention': return `<div class="page-head"><div><h1>Rétention</h1><p class="subtitle">Ce qui se renouvelle, ce qui se perd</p></div></div><div id="${p}-retentionContent"></div>`;
     case 'pmSectors': return `<div class="page-head"><div><h1>Secteurs</h1><p class="subtitle">Un métier à la fois, avec son vocabulaire et ses obligations</p></div></div><div id="${p}-sectorsContent"></div>`;
+    case 'partnersList': return `<div class="page-head"><div><h1>Partenaires</h1><p class="subtitle">Ce qu'ils apportent, ce qu'ils attendent, ce qu'ils touchent</p></div></div><div id="${p}-content"></div>`;
+    case 'kcSop': return `<div class="page-head"><div><h1>Procédures</h1><p class="subtitle">Ce qui se refait souvent, écrit une fois</p></div></div><div id="${p}-sopContent"></div>`;
+    case 'ideaTriage': return `<div class="page-head"><div><h1>Tri</h1><p class="subtitle">Une idée validée doit aller quelque part</p></div></div><div id="${p}-triageContent"></div>`;
+    case 'legalDocs': return `<div class="page-head"><div><h1>Documents</h1><p class="subtitle">Le registre : ce qui existe, où ça en est, ce qui arrive à échéance</p></div></div><div id="${p}-docsContent"></div>`;
+    case 'legalCompliance': return `<div class="page-head"><div><h1>Conformité</h1><p class="subtitle">Les obligations et leurs échéances</p></div></div><div id="${p}-complianceContent"></div>`;
     case 'finDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Combien j'ai, combien je brûle, combien de temps je tiens</p></div></div><div id="${p}-dashboardContent"></div>`;
     case 'finRevenue': return `<div class="page-head"><div><h1>Revenus</h1><p class="subtitle">Abonnements lus depuis les clients gagnés, plus les revenus ponctuels</p></div></div><div id="${p}-revenueContent"></div>`;
     case 'finExpenses': return `<div class="page-head"><div><h1>Dépenses</h1><p class="subtitle">Charges d'exploitation — la seule saisie financière de TigerHub</p></div></div><div id="${p}-expensesContent"></div>`;
@@ -1507,21 +1487,9 @@ function panelTemplate(moduleId, s){
     case 'finKpi': return `<div class="page-head"><div><h1>KPI</h1><p class="subtitle">Les indicateurs qui comptent, et d'où vient chaque chiffre</p></div></div><div id="${p}-kpiContent"></div>`;
     case 'finSettings': return `<div class="page-head"><div><h1>Paramètres</h1><p class="subtitle">Trésorerie de départ, objectifs et tarification</p></div></div><div id="${p}-settingsContent"></div>`;
     case 'cwDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Que font mes concurrents et quelles opportunités puis-je saisir ?</p></div></div>
-      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)" id="${p}-statsGrid"></div><div id="${p}-content"></div>`;
-    case 'cwCompetitors': return `
-      <h1>Concurrents</h1><p class="subtitle">Ceux que tu surveilles activement</p>
-      <div class="capture"><div class="capture-row">
-        <input type="text" id="${p}-compName" placeholder="Nom du concurrent...">
-        <input type="text" id="${p}-compNotes" class="fixed" placeholder="Note rapide...">
-        <button class="add-btn" id="${p}-addBtn">Ajouter</button>
-      </div></div><div id="${p}-content"></div>`;
-    case 'contactsList': return `
-      <h1>Contacts</h1><p class="subtitle">Qui sont tous les acteurs de mon entreprise ?</p>
-      <div class="capture"><div class="capture-row">
-        <input type="text" id="${p}-contactName" placeholder="Nom du contact...">
-        <select id="${p}-contactType"><option>Partenaire</option><option>Développeur</option><option>Commercial</option><option>Fournisseur</option><option>Autre</option></select>
-        <button class="add-btn" id="${p}-addBtn">Ajouter</button>
-      </div></div><div id="${p}-content"></div>`;
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)" id="${p}-statsGrid"></div>`;
+    case 'cwCompetitors': return `<div class="page-head"><div><h1>Concurrents</h1><p class="subtitle">Qui ils sont, leur force, leur faiblesse</p></div></div><div id="${p}-content"></div>`;
+    case 'contactsList': return `<div class="page-head"><div><h1>Annuaire</h1><p class="subtitle">Toutes les personnes, rassemblées depuis les modules</p></div></div><div id="${p}-content"></div>`;
     case 'partnersList': return `
       <h1>Partenaires</h1><p class="subtitle">Avec quels partenaires travailles-tu ?</p>
       <div class="capture"><div class="capture-row">
@@ -2554,6 +2522,386 @@ function renderPmSectors(){
     }).join('')}
 
     <div class="hint-bar">${ic('ti-link',16)}<span>Chaque secteur a son lancement dans <span class="obj-link" onclick="goTo('launch','launches')">Gestion des lancements</span>, avec ses risques et ses étapes.</span></div>`;
+}
+
+/* ================= CONTACTS =================
+   Un annuaire unique. Les personnes ne sont pas ressaisies : elles
+   viennent des modules où elles vivent. On ne saisit ici que celles
+   qui n'ont leur place nulle part ailleurs. */
+
+function annuaire(){
+  const out = [];
+  PEOPLE.filter(p=>p.statut!=='Terminé').forEach(p=>out.push({
+    nom:p.nom, role:p.role, cat:'Équipe', detail:p.lieu, mod:'team', sec:'people' }));
+  SALES_REPS.forEach(r=>out.push({
+    nom:r.nom, role:r.role, cat:'Commercial', detail:r.zone, mod:'sales', sec:'reps' }));
+  WON_CLIENTS.filter(c=>c.statutAbo==='Actif').forEach(c=>{ const p = prospectById(c.prospectId);
+    if(p) out.push({ nom:p.contact||p.entreprise, role:p.entreprise, cat:'Client',
+      detail:`${eur(c.mrr||0)} MRR`, mod:'sales', sec:'clients' }); });
+  scopedProspects().filter(p=>!['Gagné','Perdu'].includes(p.stage)).forEach(p=>out.push({
+    nom:p.contact||p.entreprise, role:p.entreprise, cat:'Prospect', detail:p.stage, mod:'sales', sec:'prospects' }));
+  partners.forEach(p=>out.push({ nom:p.name||'—', role:'Partenaire', cat:'Partenaire', detail:'', mod:'partners', sec:'list' }));
+  contacts.forEach(c=>out.push({ nom:c.name, role:c.type||'—', cat:'Autre', detail:'', mod:'contacts', sec:'list' }));
+  return out;
+}
+const CONTACT_CATS = ['Tous','Équipe','Commercial','Client','Prospect','Partenaire','Autre'];
+let contactCat = 'Tous';
+function setContactCat(v){ contactCat = v; renderContacts(); }
+
+function renderContacts(){
+  const el = document.getElementById('contacts-content'); if(!el) return;
+  const all = annuaire();
+  const list = contactCat==='Tous' ? all : all.filter(c=>c.cat===contactCat);
+  const parCat = {};
+  all.forEach(c=>parCat[c.cat] = (parCat[c.cat]||0)+1);
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Cet annuaire <b>rassemble</b> les personnes des autres modules. Une fiche se modifie là où elle vit : un prospect dans Prospection, un prestataire dans Équipe.</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+      ${['Équipe','Commercial','Client','Prospect','Partenaire'].map(c=>`
+        <div class="stat-card"><div class="stat-card-icon">${ic('ti-users')}</div>
+          <div class="val">${parCat[c]||0}</div><div class="label">${c}${(parCat[c]||0)>1?'s':''}</div></div>`).join('')}
+    </div>
+
+    <div class="filter-bar">
+      ${CONTACT_CATS.map(c=>`<button class="filter-chip${contactCat===c?' active':''}" onclick="setContactCat('${c}')">${c}${c!=='Tous'?` · ${parCat[c]||0}`:` · ${all.length}`}</button>`).join('')}
+    </div>
+
+    ${list.length ? `<table class="data-table"><thead><tr><th>Nom</th><th>Rôle</th><th>Catégorie</th><th>Détail</th><th></th></tr></thead><tbody>
+      ${list.map(c=>`<tr onclick="goTo('${c.mod}','${c.sec}')" style="cursor:pointer">
+        <td class="dt-title">${esc(c.nom)}</td>
+        <td style="font-size:12.5px">${esc(c.role)}</td>
+        <td><span class="badge gray">${esc(c.cat)}</span></td>
+        <td style="font-size:12px;color:var(--th-text-2)">${esc(c.detail||'—')}</td>
+        <td style="width:70px"><span class="obj-link">Ouvrir →</span></td></tr>`).join('')}
+    </tbody></table>` : `<div class="empty">${ic('ti-address-book',24)}Aucun contact dans cette catégorie.</div>`}`;
+}
+
+/* ================= PARTENAIRES ================= */
+const PARTNER_TYPES = ['Apporteur d\'affaires','Revendeur','Intégrateur','Prescripteur','Technique'];
+const PARTNER_STATUSES = ['À approcher','En discussion','Actif','En pause','Terminé'];
+const PARTNERS_DATA = [
+  { id:'pa1', nom:"Fédérations du métier", type:'Prescripteur', statut:'À approcher',
+    apporte:"Accès à leurs adhérents et une caution professionnelle.",
+    attend:"Un outil sérieux, conforme, qui ne les expose pas.",
+    modele:"Pas de commission : recommandation contre crédibilité.", contact:'—' },
+  { id:'pa2', nom:"Comptables des TPE du secteur", type:'Prescripteur', statut:'À approcher',
+    apporte:"Ils voient passer les factures et savent qui galère avec ses outils.",
+    attend:"Des exports propres et une facturation conforme 2027.",
+    modele:"À définir. Commission d'apport possible.", contact:'—' },
+  { id:'pa3', nom:"Distributeurs de produits 3D", type:'Apporteur d\'affaires', statut:'À approcher',
+    apporte:"Ils connaissent toutes les sociétés de dératisation de leur zone.",
+    attend:"Un intérêt pour leurs clients, pas une concurrence.",
+    modele:"Commission d'apport, règle à fixer dans Commissions.", contact:'—' },
+];
+function setPartner(id, champ, val){
+  const p = PARTNERS_DATA.find(x=>x.id===id); if(!p) return; p[champ] = val; renderPartners();
+}
+function renderPartners(){
+  const el = document.getElementById('partners-content'); if(!el) return;
+  const regle = COMMISSION_SETTINGS.regles['Partenaire'];
+  el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:18px;max-width:720px">
+      Un partenaire n'est utile que si l'échange est clair des deux côtés. Ce qu'il apporte, ce qu'il attend, et ce qu'il touche.</p>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${PARTNERS_DATA.filter(p=>p.statut==='Actif').length}</div><div class="label">Actifs</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-messages')}</div>
+        <div class="val">${PARTNERS_DATA.filter(p=>p.statut==='En discussion').length}</div><div class="label">En discussion</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-users')}</div>
+        <div class="val">${PARTNERS_DATA.filter(p=>p.statut==='À approcher').length}</div><div class="label">À approcher</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${regle?(regle.mode==='Montant fixe'?eur(regle.valeur):regle.valeur+'%'):'—'}</div><div class="label">Commission partenaire</div></div>
+    </div>
+
+    ${PARTNERS_DATA.map(p=>`<div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-handshake',17)}<span>${esc(p.nom)}</span></div>
+        <div style="display:flex;gap:9px;align-items:center">
+          <span class="badge gray">${esc(p.type)}</span>
+          <select class="status-select" onchange="setPartner('${p.id}','statut',this.value)">
+            ${PARTNER_STATUSES.map(s=>`<option ${p.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+      <div class="grid-2" style="gap:14px;margin-bottom:12px">
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Ce qu'il apporte</div>
+          <div style="font-size:12.5px;line-height:1.7;color:var(--th-text-2)">${esc(p.apporte)}</div></div>
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Ce qu'il attend</div>
+          <div style="font-size:12.5px;line-height:1.7;color:var(--th-text-2)">${esc(p.attend)}</div></div>
+      </div>
+      <div class="hint-bar">${ic('ti-coin',15)}<span>${esc(p.modele)}</span></div>
+    </div>`).join('')}
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-link',16)}<span>Un prospect apporté par un partenaire se marque « Partenaire » dans <span class="obj-link" onclick="goTo('sales','prospects')">Prospection</span> : la commission se calcule toute seule.</span></div>`;
+}
+
+/* ================= CENTRE DE CONNAISSANCES — PROCÉDURES ================= */
+const SOPS = [
+  { id:'sop1', titre:"Publier un post sur les trois réseaux", domaine:'Marketing', frequence:'Hebdomadaire',
+    etapes:["Écrire la version LinkedIn, la plus longue",
+            "Décliner pour Facebook : accroche plus directe",
+            "Décliner pour Instagram : une seule idée forte",
+            "Créer le visuel au bon format, fond clair, logo du pack",
+            "Publier sur les trois pages le même jour",
+            "Noter la date réelle dans Contenus"],
+    lien:{m:'marketing',s:'contents',l:'Contenus'} },
+  { id:'sop2', titre:"Traiter un lead entrant", domaine:'Commercial', frequence:'À chaque lead',
+    etapes:["Vérifier l'origine et la source du lead",
+            "L'attribuer à un commercial sous 2 heures",
+            "Premier contact dans la journée",
+            "Qualifier : taille, métier, outil actuel",
+            "Planifier la prochaine action, toujours"],
+    lien:{m:'sales',s:'leads',l:'Leads entrants'} },
+  { id:'sop3', titre:"Faire une démonstration", domaine:'Commercial', frequence:'À chaque RDV',
+    etapes:["Préparer un jeu de données proche de leur métier",
+            "Montrer une action à la fois, sans survoler",
+            "Insister sur le paiement sur place et le planning unique",
+            "Faire créer une intervention par le prospect lui-même",
+            "Écrire le compte rendu juste après"],
+    lien:{m:'sales',s:'meetings',l:'Rendez-vous'} },
+  { id:'sop4', titre:"Mettre en ligne une version de TigerFlow", domaine:'Produit', frequence:'À chaque version',
+    etapes:["Recette complète sur l'environnement de test",
+            "Vérifier les documents générés : SIREN, mentions, numérotation",
+            "Valider avec Jonathan auprès de l'agence",
+            "Mise en production hors heures d'intervention",
+            "Vérifier en production : devis, facture, paiement",
+            "Noter la version livrée"],
+    lien:{m:'bugs',s:'versions',l:'Versions livrées'} },
+  { id:'sop5', titre:"Accueillir un nouveau client", domaine:'Client', frequence:'À chaque signature',
+    etapes:["Créer le compte et configurer l'administrateur",
+            "Ajouter les utilisateurs et les techniciens",
+            "Importer les clients existants",
+            "Planifier la formation dans les 7 jours",
+            "Vérifier la première intervention créée",
+            "Reprendre contact à 30 jours"],
+    lien:{m:'sales',s:'clients',l:'Clients gagnés'} },
+];
+const SOP_DOMAINES = ['Tous','Marketing','Commercial','Produit','Client'];
+let sopFilter = 'Tous';
+function setSopFilter(v){ sopFilter = v; renderSops(); }
+function renderSops(){
+  const el = document.getElementById('knowledge-sopContent'); if(!el) return;
+  const list = sopFilter==='Tous' ? SOPS : SOPS.filter(s=>s.domaine===sopFilter);
+  el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:16px;max-width:720px">
+      Ce qui se refait souvent, écrit une fois. C'est aussi ce que vous donnerez aux stagiaires en janvier pour qu'ils travaillent sans vous demander à chaque étape.</p>
+    <div class="filter-bar">
+      ${SOP_DOMAINES.map(d=>`<button class="filter-chip${sopFilter===d?' active':''}" onclick="setSopFilter('${d}')">${d}</button>`).join('')}
+    </div>
+    ${list.map(s=>`<div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-list-check',17)}<span>${esc(s.titre)}</span></div>
+        <div style="display:flex;gap:9px;align-items:center">
+          <span class="badge gray">${esc(s.domaine)}</span>
+          <span class="badge blue">${esc(s.frequence)}</span></div></div>
+      ${s.etapes.map((e,i)=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--th-border)">
+        <span class="sop-num">${i+1}</span>
+        <span style="flex:1;font-size:12.5px;line-height:1.6">${esc(e)}</span></div>`).join('')}
+      <div class="hint-bar" style="margin-top:14px">${ic('ti-link',15)}<span>Se fait dans
+        <span class="obj-link" onclick="goTo('${s.lien.m}','${s.lien.s}')">${esc(s.lien.l)}</span>.</span></div>
+    </div>`).join('')}`;
+}
+
+/* ================= JOURNAL DES DÉCISIONS =================
+   Une décision sans ce qu'on en attendait ne s'évalue pas. */
+const DECISIONS_LOG = [
+  { id:'dc1', date:'2026-11-20', titre:"S'afficher publiquement comme fondatrice de TigerFlow",
+    contexte:"Le projet était tenu discret pour ne pas alerter les concurrents de l'entreprise de dérat de Jo.",
+    choix:"Assumer le lien sur LinkedIn personnel plutôt que de le laisser découvrir.",
+    attendu:"Plus de crédibilité métier, et la maîtrise du récit.",
+    reel:"", statut:'En cours', domaine:'Marketing' },
+  { id:'dc2', date:'2026-12-15', titre:"Abandonner la voix clonée et l'avatar pour les vidéos",
+    contexte:"Les vidéos générées avec avatar et voix synthétique étaient jugées artificielles.",
+    choix:"Revenir à de vraies images et à sa propre voix enregistrée.",
+    attendu:"Des vidéos plus crédibles auprès de professionnels du terrain.",
+    reel:"Le tuto refait en fond clair avec la vraie voix est nettement meilleur.", statut:'Validée', domaine:'Marketing' },
+  { id:'dc3', date:'2026-11-10', titre:"Un seul forfait au lancement",
+    contexte:"Plusieurs grilles tarifaires étaient envisagées.",
+    choix:"49 € par compte opérateur et 19 € par compte technicien, un seul plan.",
+    attendu:"Une offre compréhensible en dix secondes, décision d'achat plus rapide.",
+    reel:"", statut:'En cours', domaine:'Produit' },
+  { id:'dc4', date:'2026-12-01', titre:"Prendre deux stagiaires plutôt qu'une agence",
+    contexte:"Le marketing et la vidéo demandent du temps qui manque.",
+    choix:"Deux stages de six mois, non présentiels, à partir de janvier.",
+    attendu:"Un coût très inférieur à une agence, et une montée en compétence maîtrisée.",
+    reel:"", statut:'En cours', domaine:'Équipe' },
+];
+const DECISION_STATUSES = ['En cours','Validée','Infirmée','Abandonnée'];
+function setDecision(id, champ, val){
+  const d = DECISIONS_LOG.find(x=>x.id===id); if(!d) return; d[champ] = val; renderDecisions();
+}
+function noterResultat(id){
+  const d = DECISIONS_LOG.find(x=>x.id===id); if(!d) return;
+  const r = prompt("Qu'est-ce qui s'est réellement passé ?", d.reel || '');
+  if(r === null) return;
+  d.reel = r.trim();
+  if(d.reel && d.statut === 'En cours') d.statut = 'Validée';
+  renderDecisions();
+}
+function renderDecisions(){
+  const el = document.getElementById('decision-content'); if(!el) return;
+  const evaluees = DECISIONS_LOG.filter(d=>d.reel).length;
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-bulb',14)}</div>
+      <div class="alert-text">Une décision n'a de valeur que si on a noté <b>ce qu'on en attendait</b>. Sans ça, impossible de savoir plus tard si elle était bonne.</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-scale')}</div>
+        <div class="val">${DECISIONS_LOG.length}</div><div class="label">Décisions notées</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${DECISIONS_LOG.filter(d=>d.statut==='Validée').length}</div><div class="label">Validées</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${DECISIONS_LOG.filter(d=>d.statut==='En cours').length}</div><div class="label">Trop tôt pour juger</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-history')}</div>
+        <div class="val">${evaluees}/${DECISIONS_LOG.length}</div><div class="label">Résultat noté</div></div>
+    </div>
+
+    ${DECISIONS_LOG.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(d=>`<div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-scale',17)}<span>${esc(d.titre)}</span></div>
+        <div style="display:flex;gap:9px;align-items:center">
+          <span class="badge gray">${esc(d.domaine)}</span>
+          <span style="font-size:11.5px;color:var(--th-text-3)">${fmtDate(d.date)}</span>
+          <select class="status-select" onchange="setDecision('${d.id}','statut',this.value)">
+            ${DECISION_STATUSES.map(s=>`<option ${d.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+      <div style="font-size:12.5px;line-height:1.8;color:var(--th-text-2);margin-bottom:12px">${esc(d.contexte)}</div>
+      <div style="font-size:12.5px;line-height:1.75;padding:11px 13px;background:var(--th-bg-alt);border-radius:11px;margin-bottom:12px">
+        <b>Décision.</b> ${esc(d.choix)}</div>
+      <div class="grid-2" style="gap:14px">
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Ce qu'on en attendait</div>
+          <div style="font-size:12.5px;line-height:1.7;color:var(--th-text-2)">${esc(d.attendu)}</div></div>
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Ce qui s'est passé</div>
+          ${d.reel?`<div style="font-size:12.5px;line-height:1.7;color:var(--th-green)">${esc(d.reel)}</div>`
+            :`<span class="obj-link" onclick="noterResultat('${d.id}')">Noter le résultat →</span>`}</div>
+      </div>
+    </div>`).join('')}`;
+}
+
+/* ================= JURIDIQUE =================
+   Le registre des documents, et les obligations avec leurs échéances. */
+const LEGAL_DOCS = [
+  { id:'lg1', nom:"Statuts de la société", type:'Société', statut:'À jour', echeance:null,
+    note:"TIGERFLOW Limited, Hong Kong." },
+  { id:'lg2', nom:"Mentions légales", type:'Site', statut:'À jour', echeance:null,
+    note:"En ligne. Mentionnent l'entité de Hong Kong, comme la loi l'exige." },
+  { id:'lg3', nom:"Conditions générales de vente", type:'Site', statut:'À jour', echeance:null,
+    note:"En ligne sur la landing." },
+  { id:'lg4', nom:"Politique de confidentialité", type:'Site', statut:'À jour', echeance:null,
+    note:"En ligne. À revoir quand les connexions aux réseaux sociaux seront faites." },
+  { id:'lg5', nom:"Contrat d'abonnement client", type:'Commercial', statut:'À jour', echeance:null,
+    note:"Modèles gérés dans Prospection → Contrats." },
+  { id:'lg6', nom:"Convention de stage", type:'Équipe', statut:'À faire', echeance:'2027-01-15',
+    note:"Deux conventions à signer avant le début des stages." },
+  { id:'lg7', nom:"Dépôt de la marque TigerFlow", type:'Marque', statut:'À faire', echeance:null,
+    note:"Le logo est vectorisé. Le dépôt protège le nom avant que la marque ne soit visible." },
+  { id:'lg8', nom:"Contrat avec l'agence de développement", type:'Prestataire', statut:'À vérifier', echeance:null,
+    note:"Vérifier la cession de propriété intellectuelle sur le code." },
+];
+const LEGAL_STATUSES = ['À faire','À vérifier','À jour','Expiré'];
+const COMPLIANCE = [
+  { id:'cp1', obligation:"Facturation électronique — réception", echeance:'2026-09-01', statut:'À vérifier',
+    quoi:"Toutes les entreprises françaises doivent pouvoir recevoir des factures électroniques.",
+    impact:"Concerne vos clients, et donc ce que TigerFlow doit savoir produire.", critique:true },
+  { id:'cp2', obligation:"Facturation électronique — émission et e-reporting", echeance:'2027-09-01', statut:'En cours',
+    quoi:"Les factures aux clients professionnels transitent par une plateforme agréée. Pour les particuliers, seuls les totaux de ventes sont transmis.",
+    impact:"TigerFlow doit l'intégrer pour ses clients français. L'entité de Hong Kong n'y est pas soumise elle-même.", critique:true },
+  { id:'cp3', obligation:"Hébergement des données en Europe", echeance:null, statut:'En cours',
+    quoi:"Les données des clients français sont hébergées sur des serveurs européens.",
+    impact:"Argument commercial autant qu'obligation. À vérifier avant la mise en production.", critique:true },
+  { id:'cp4', obligation:"RGPD — registre des traitements", echeance:null, statut:'À faire',
+    quoi:"Documenter quelles données personnelles sont collectées, pourquoi et combien de temps.",
+    impact:"Obligatoire dès le premier client français.", critique:false },
+  { id:'cp5', obligation:"Mentions de l'entité étrangère", echeance:null, statut:'À jour',
+    quoi:"L'entité de Hong Kong doit apparaître dans les mentions légales et les documents contractuels.",
+    impact:"Déjà fait. Ne pas l'effacer des documents générés par TigerFlow.", critique:false },
+];
+const COMPLIANCE_STATUSES = ['À faire','En cours','À vérifier','À jour'];
+function setLegal(id, champ, val){
+  const d = LEGAL_DOCS.find(x=>x.id===id); if(!d) return; d[champ] = val; renderLegalAll();
+}
+function setCompliance(id, champ, val){
+  const c = COMPLIANCE.find(x=>x.id===id); if(!c) return; c[champ] = val; renderLegalAll();
+}
+function renderLegalDocs(){
+  const el = document.getElementById('legal-docsContent'); if(!el) return;
+  const aFaire = LEGAL_DOCS.filter(d=>d.statut!=='À jour');
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${LEGAL_DOCS.filter(d=>d.statut==='À jour').length}</div><div class="label">À jour</div></div>
+      <div class="stat-card ${aFaire.length?'orange':''}"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${aFaire.length}</div><div class="label">À traiter</div></div>
+      <div class="stat-card ${LEGAL_DOCS.filter(d=>d.echeance&&joursAvant(d.echeance)<30).length?'red':''}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${LEGAL_DOCS.filter(d=>d.echeance&&joursAvant(d.echeance)<30).length}</div><div class="label">Échéance proche</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-file-invoice')}</div>
+        <div class="val">${LEGAL_DOCS.length}</div><div class="label">Documents suivis</div></div>
+    </div>
+    <table class="data-table"><thead><tr><th>Document</th><th>Type</th><th>Échéance</th><th>Statut</th><th>Note</th></tr></thead><tbody>
+      ${LEGAL_DOCS.map(d=>{ const j = d.echeance ? joursAvant(d.echeance) : null;
+        return `<tr>
+          <td class="dt-title">${esc(d.nom)}</td>
+          <td><span class="badge gray">${esc(d.type)}</span></td>
+          <td style="font-size:12px;color:${j!==null&&j<30?'var(--th-orange)':'var(--th-text-2)'}">${j!==null?`${fmtDate(d.echeance)} · ${j>=0?`dans ${j} j`:'passée'}`:'—'}</td>
+          <td><select class="status-select" onchange="setLegal('${d.id}','statut',this.value)">
+            ${LEGAL_STATUSES.map(s=>`<option ${d.statut===s?'selected':''}>${s}</option>`).join('')}</select></td>
+          <td style="font-size:12px;color:var(--th-text-2);max-width:340px">${esc(d.note)}</td></tr>`; }).join('')}
+    </tbody></table>
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-alert-triangle',16)}<span>TigerHub n'héberge aucun document : c'est un <b>registre</b>. Il dit ce qui existe, où ça en est, et ce qui arrive à échéance.</span></div>`;
+}
+function renderLegalCompliance(){
+  const el = document.getElementById('legal-complianceContent'); if(!el) return;
+  const critiques = COMPLIANCE.filter(c=>c.critique && c.statut!=='À jour');
+  el.innerHTML = `
+    ${critiques.length?`<div class="alert warn" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>${critiques.length} obligations critiques</b> ne sont pas réglées. Elles touchent ce que TigerFlow doit savoir produire pour ses clients français.</div></div>`:''}
+    ${COMPLIANCE.map(c=>{ const j = c.echeance ? joursAvant(c.echeance) : null;
+      return `<div class="card" style="${c.critique&&c.statut!=='À jour'?'border-left:3px solid var(--th-orange)':''}">
+        <div class="card-header"><div class="card-title">${ic('ti-scale',17)}<span>${esc(c.obligation)}</span></div>
+          <div style="display:flex;gap:9px;align-items:center">
+            ${c.critique?`<span class="badge" style="background:var(--th-orange-bg);color:var(--th-orange)">Critique</span>`:''}
+            ${j!==null?`<span class="badge ${j<0?'red':'gray'}">${j>=0?`dans ${Math.round(j/30)} mois`:'échue'}</span>`:''}
+            <select class="status-select" onchange="setCompliance('${c.id}','statut',this.value)">
+              ${COMPLIANCE_STATUSES.map(s=>`<option ${c.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+        <div style="font-size:12.5px;line-height:1.8;color:var(--th-text-2);margin-bottom:11px">${esc(c.quoi)}</div>
+        <div class="hint-bar">${ic('ti-target',15)}<span>${esc(c.impact)}</span></div>
+      </div>`; }).join('')}
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-alert-triangle',16)}<span>Ce suivi ne remplace pas un conseil juridique ou comptable. Il sert à ne rien oublier, pas à décider seule.</span></div>`;
+}
+function renderLegalAll(){ renderLegalDocs(); renderLegalCompliance(); }
+
+/* ================= BOÎTE À IDÉES — TRI ================= */
+const IDEA_DEST = { marketing:{l:'Campagne marketing',m:'marketing',s:'campaigns'},
+  pm:{l:'Backlog produit',m:'pm',s:'backlog'}, exp:{l:'Expérimentation',m:'marketing',s:'experiments'},
+  sales:{l:'Action commerciale',m:'sales',s:'prospection'}, none:{l:'Nulle part pour l\'instant',m:null,s:null} };
+const IDEA_STATES = ['À analyser','Validée','Rejetée'];
+function setIdeaState(id, val){ const i = ideas.find(x=>x.id===id); if(!i) return; i.state = val; renderIdeaTriage(); }
+function setIdeaDest(id, val){ const i = ideas.find(x=>x.id===id); if(!i) return; i.dest = val; renderIdeaTriage(); }
+function renderIdeaTriage(){
+  const el = document.getElementById('ideabox-triageContent'); if(!el) return;
+  const parEtat = s => ideas.filter(i=>(i.state||'À analyser')===s);
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-bulb',14)}</div>
+      <div class="alert-text">Une idée validée doit <b>aller quelque part</b> : une campagne, le backlog, une expérimentation. Sinon elle reste une idée.</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-bulb')}</div>
+        <div class="val">${ideas.length}</div><div class="label">Idées captées</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${parEtat('À analyser').length}</div><div class="label">À analyser</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${parEtat('Validée').length}</div><div class="label">Validées</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-circle-x')}</div>
+        <div class="val">${parEtat('Rejetée').length}</div><div class="label">Rejetées</div></div>
+    </div>
+
+    ${ideas.length ? `<table class="data-table"><thead><tr><th>Idée</th><th>État</th><th>Où elle va</th><th></th></tr></thead><tbody>
+      ${ideas.map(i=>{ const d = IDEA_DEST[i.dest||'none'];
+        return `<tr style="${(i.state==='Rejetée')?'opacity:.55':''}">
+          <td class="dt-title">${esc(i.text)}</td>
+          <td><select class="status-select" onchange="setIdeaState('${i.id}',this.value)">
+            ${IDEA_STATES.map(s=>`<option ${(i.state||'À analyser')===s?'selected':''}>${s}</option>`).join('')}</select></td>
+          <td><select class="status-select" onchange="setIdeaDest('${i.id}',this.value)">
+            ${Object.entries(IDEA_DEST).map(([k,v])=>`<option value="${k}" ${(i.dest||'none')===k?'selected':''}>${esc(v.l)}</option>`).join('')}</select></td>
+          <td style="width:90px">${d.m?`<span class="obj-link" onclick="goTo('${d.m}','${d.s}')">Ouvrir →</span>`:''}</td></tr>`; }).join('')}
+    </tbody></table>`
+    : `<div class="empty">${ic('ti-bulb',24)}Aucune idée captée. Ajoutez-les dans « Toutes les idées ».</div>`}`;
 }
 
 /* ================= COCKPIT DE LANCEMENT =================
@@ -13946,13 +14294,38 @@ function renderCwStats(){
 }
 function renderCompetitors(){
   const c = document.getElementById('competitor-content'); if(!c) return;
-  if(competitors.length===0){ c.innerHTML = `<div class="empty">${ic('ti-building',24)}Aucun concurrent suivi.</div>`; return; }
-  const rows = competitors.map(cp=>`<tr>
-    <td><div class="dt-title">${esc(cp.name)}</div></td>
-    <td>${cp.notes?esc(cp.notes):'—'}</td>
-    <td class="dt-actions"><button class="delete-btn" style="opacity:1" onclick="deleteCompetitor('${cp.id}')">${ic('ti-trash')}</button></td>
-  </tr>`).join('');
-  c.innerHTML = `<table class="data-table"><thead><tr><th>Concurrent</th><th>Notes</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  /* Les concurrents suivis viennent du comparatif, pas d'une liste à saisir */
+  const fiches = [
+    { nom:'Stann', position:"Seul concurrent vraiment direct en dératisation.",
+      force:"Connaît le métier des nuisibles, présent sur le segment professionnel.",
+      faiblesse:"Pensé pour des clients professionnels récurrents, pas pour les particuliers.",
+      cle:'stann' },
+    { nom:'InterFast', position:"Référence du secteur, c'est la comparaison que vous visez.",
+      force:"Produit complet, multi-métiers, installé depuis longtemps.",
+      faiblesse:"Lourd à prendre en main. Une TPE de trois personnes n'a pas le temps de s'y former.",
+      cle:'interfast' },
+  ];
+  c.innerHTML = fiches.map(f=>{
+    const gagne = CW_FEATURES.filter(x=>x.tf==='oui' && x[f.cle]!=='oui').length;
+    const perdu = CW_FEATURES.filter(x=>x.tf!=='oui' && x[f.cle]==='oui').length;
+    const tarif = CW_PRICING.find(p=>p.nom===f.nom);
+    return `<div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-building',17)}<span>${esc(f.nom)}</span></div>
+        <div style="display:flex;gap:8px">
+          <span class="badge green">${gagne} avantages</span>
+          ${perdu?`<span class="badge red">${perdu} retards</span>`:''}</div></div>
+      <div style="font-size:12.5px;line-height:1.75;margin-bottom:14px">${esc(f.position)}</div>
+      <div class="grid-2" style="gap:14px;margin-bottom:12px">
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Sa force</div>
+          <div style="font-size:12.5px;line-height:1.7;color:var(--th-text-2)">${esc(f.force)}</div></div>
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Sa faiblesse</div>
+          <div style="font-size:12.5px;line-height:1.7;color:var(--th-text-2)">${esc(f.faiblesse)}</div></div>
+      </div>
+      <div class="hint-bar">${ic('ti-tag',15)}<span>Tarifs : ${esc(tarif?tarif.detail:'inconnus')}.
+        <span class="obj-link" onclick="goTo('competitor','features')">Voir le comparatif →</span></span></div>
+    </div>`;
+  }).join('') + (competitors.length ? `<p class="section-label" style="margin-top:24px">Ajoutés à la main</p>
+    <table class="data-table"><tbody>${competitors.map(cp=>`<tr><td class="dt-title">${esc(cp.name)}</td><td>${esc(cp.notes||'')}</td></tr>`).join('')}</tbody></table>` : '');
 }
 function addCompetitor(name, notes){ competitors.unshift({id:'comp_'+Date.now(),name,notes,createdAt:new Date().toISOString()}); saveKey('competitor-watch:competitors',competitors); renderCompetitors(); renderCwStats(); }
 function deleteCompetitor(id){ competitors=competitors.filter(c=>c.id!==id); saveKey('competitor-watch:competitors',competitors); renderCompetitors(); renderCwStats(); }
@@ -14059,24 +14432,6 @@ function bindEvents(){
   });
   document.getElementById('bugs-bugInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('bugs-addBtn').click(); });
 
-  document.getElementById('competitor-addBtn').addEventListener('click', () => {
-    const name = document.getElementById('competitor-compName').value.trim(); if(!name) return;
-    addCompetitor(name, document.getElementById('competitor-compNotes').value.trim());
-    document.getElementById('competitor-compName').value=''; document.getElementById('competitor-compNotes').value='';
-  });
-
-  document.getElementById('contacts-addBtn').addEventListener('click', () => {
-    const name = document.getElementById('contacts-contactName').value.trim(); if(!name) return;
-    addContact(name, document.getElementById('contacts-contactType').value);
-    document.getElementById('contacts-contactName').value='';
-  });
-
-  document.getElementById('partners-addBtn').addEventListener('click', () => {
-    const name = document.getElementById('partners-itemName').value.trim(); if(!name) return;
-    addPartner(name, document.getElementById('partners-itemNotes').value.trim());
-    document.getElementById('partners-itemName').value=''; document.getElementById('partners-itemNotes').value='';
-  });
-
   document.getElementById('knowledge-addBtn').addEventListener('click', () => {
     const title = document.getElementById('knowledge-noteTitle').value.trim(); if(!title) return;
     addNote(title, document.getElementById('knowledge-noteBody').value.trim());
@@ -14116,7 +14471,7 @@ async function init(){
 /* Rend tous les modules. Appelé au démarrage et après une reconstruction
    du DOM (changement d'affichage des sections à venir). */
 function refreshAll(){
-  renderCockpitAll(); renderSuccessAll(); renderFbPriorities(); renderPmSectors(); renderVisibilityAll(); renderCwAll(); renderPlannerWeek(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
+  renderCockpitAll(); renderSops(); renderLegalAll(); renderIdeaTriage(); renderSuccessAll(); renderFbPriorities(); renderPmSectors(); renderVisibilityAll(); renderCwAll(); renderPlannerWeek(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
   refreshMktgAll();
   renderSalesAll();
   renderFbStats(); renderFeedbacks();

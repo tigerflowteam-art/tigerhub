@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v58** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Tout construit — plus aucune section vide |
 | **v57** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Success client, Priorités, Secteurs |
 | **v56** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Visibilité fondatrice, Veille, Semaine |
 | **v55** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Équipe & ressources, Centre IA, Versions livrées |
@@ -25,6 +26,34 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v58 — 29 décembre 2026
+
+**Plus aucune section vide.** Les 21 modules et toutes leurs sections ont
+été parcourus un par un : chacune affiche quelque chose.
+
+**Contacts** (8 → 1 section) — un annuaire unique qui rassemble les
+personnes des autres modules. Rien ne s'y saisit : une fiche se modifie
+là où elle vit.
+
+**Partenaires** (5 → 1) — ce qu'ils apportent, ce qu'ils attendent, ce
+qu'ils touchent. Les commissions restent dans leur module.
+
+**Centre de connaissances** (7 → 2) — cinq procédures écrites : publier
+un post, traiter un lead, faire une démonstration, mettre en ligne une
+version, accueillir un client. C'est ce qui sera donné aux stagiaires.
+
+**Journal des décisions** (4 → 1) — chaque décision avec son contexte,
+ce qu'on en attendait, et ce qui s'est réellement passé.
+
+**Juridique** (5 → 2) — le registre des documents avec leurs échéances,
+et les obligations de conformité, dont la facturation électronique 2027.
+
+**Boîte à idées** (9 → 2) — une idée validée doit aller quelque part.
+
+**Corrections** — la fiche Concurrents et le tableau de bord de la Veille
+partageaient un identifiant HTML : le contenu s'affichait dans le mauvais
+panneau. Les liaisons de boutons des sections supprimées ont été retirées.
 
 ### v57 — 29 décembre 2026
 
