@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v66** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Import de fichiers réel |
 | **v65** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Détail de l'activité par commercial |
 | **v64** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Briefing par commercial |
 | **v63** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Vue commercial allégée : 12 → 9 écrans |
@@ -33,6 +34,32 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v66 — 29 décembre 2026
+
+**L'import de listes devient réel.** Il était entièrement simulé : une
+alerte, aucun fichier. Lire un fichier se fait entièrement dans le
+navigateur, c'est l'une des rares choses qui fonctionnent sans serveur.
+
+Le fichier CSV est vraiment lu : séparateur détecté automatiquement
+(point-virgule, virgule ou tabulation), guillemets et accents gérés, les
+colonnes reconnues par leur intitulé en français comme en anglais.
+
+La vérification écarte trois catégories : les lignes sans nom
+d'entreprise, celles sans téléphone ni email — on ne peut pas les
+appeler — et les doublons, qu'ils soient déjà dans vos prospects ou en
+double dans le fichier lui-même.
+
+La répartition se fait par rotation, par zone géographique, ou pas du
+tout. Les prospects sont **réellement créés**, à l'étape « À contacter »,
+avec « Premier appel » comme prochaine action.
+
+**Les commerciaux peuvent importer** : le bouton est dans Prospects, et
+un commercial ne peut attribuer qu'à lui-même.
+
+Les autres sources sont documentées avec ce qu'elles exigent : un export
+CSV suffit pour SIRENE ou pour quitter un autre outil ; une connexion
+permanente à un CRM demande un serveur.
 
 ### v65 — 29 décembre 2026
 

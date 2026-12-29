@@ -548,6 +548,12 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .res-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
 .brand-swatch{width:100%;height:52px;border-radius:10px;border:1px solid var(--th-border)}
 .api-card{border:1px solid var(--th-border);border-radius:13px;padding:14px 15px;margin-bottom:11px}
+.drop-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2px dashed var(--th-border);border-radius:16px;padding:32px 20px;cursor:pointer;
+  color:var(--th-orange);transition:border-color .15s,background .15s;text-align:center}
+.drop-zone:hover{border-color:var(--th-orange);background:var(--th-orange-bg)}
+.drop-zone div{color:var(--th-text)}
+.src-row{display:flex;align-items:center;gap:13px;padding:12px 14px;border:1px solid var(--th-border);border-radius:12px}
 .act-row{display:flex;align-items:flex-start;gap:13px;padding:12px 0;border-bottom:1px solid var(--th-border)}
 .act-row:last-child{border-bottom:0}
 .act-row:hover .obj-link{text-decoration:underline}
@@ -1218,7 +1224,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v65';
+const APP_VERSION = 'v66';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1472,7 +1478,7 @@ function panelTemplate(moduleId, s){
     case 'salesDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Où en est ma prospection et qu'est-ce qui mérite mon attention ?</p></div></div><div id="${p}-dashboardContent"></div>`;
     case 'salesLeads': return `<div class="page-head"><div><h1>Leads entrants</h1><p class="subtitle">Leads générés par le Marketing, en attente d'attribution</p></div><button class="add-btn" onclick="openImportWizard()">${ic('ti-plus',14)} Importer une liste</button></div><div id="${p}-leadsContent"></div>`;
     case 'salesAudit': return `<div class="page-head"><div><h1>Journal d'audit</h1><p class="subtitle">Qui a fait quoi, quand — historique complet et non modifiable</p></div></div><div id="${p}-auditContent"></div>`;
-    case 'salesProspects': return `<div class="page-head"><div><h1>Prospects</h1><p class="subtitle">Toutes les entreprises à contacter ou déjà contactées</p></div></div><div id="${p}-prospectsContent"></div>`;
+    case 'salesProspects': return `<div class="page-head"><div><h1>Prospects</h1><p class="subtitle">Toutes les entreprises à contacter ou déjà contactées</p></div><button class="add-btn" onclick="openImportWizard()">${ic('ti-upload',14)} Importer une liste</button></div><div id="${p}-prospectsContent"></div>`;
     case 'salesProspection': return `<div class="page-head"><div><h1>Prospection</h1><p class="subtitle">Appels sortants et tournées terrain</p></div></div><div id="${p}-prospectionContent"></div>`;
     case 'salesPipeline': return `<div class="page-head"><div><h1>Pipeline</h1><p class="subtitle">Où se trouve chaque prospect dans le parcours commercial</p></div></div><div id="${p}-pipelineContent"></div>`;
     case 'salesMeetings': return `<div class="page-head"><div><h1>Rendez-vous &amp; démonstrations</h1><p class="subtitle">Rendez-vous obtenus et démonstrations TigerFlow</p></div></div><div id="${p}-meetingsContent"></div>`;
@@ -8986,120 +8992,377 @@ function renderSalesLeads(){
 /* ---------- ASSISTANT D'IMPORT DE LISTES ---------- */
 let impStep = 0;
 let impData = null;
+/* ---------- Import de fichiers ----------
+   Lire un fichier se fait entièrement dans le navigateur : c'est l'une
+   des rares choses qui fonctionnent sans serveur. L'import est donc
+   RÉEL — les prospects sont créés. Ils ne survivent pas au
+   rafraîchissement de la page, faute de base de données. */
+
+/* Séparateur : Excel français écrit des points-virgules */
+function detectSep(ligne){
+  const c = { ';':0, ',':0, '\t':0 };
+  let dansGuillemets = false;
+  for(const ch of ligne){
+    if(ch === '"') dansGuillemets = !dansGuillemets;
+    else if(!dansGuillemets && c[ch] !== undefined) c[ch]++;
+  }
+  return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][1] ? Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0] : ';';
+}
+/* Analyseur CSV : gère les guillemets, les séparateurs dans les champs
+   et les retours à la ligne à l'intérieur d'une cellule. */
+function parseCSV(texte){
+  texte = texte.replace(/^\uFEFF/, '');            // marque d'ordre des octets
+  const sep = detectSep(texte.split(/\r?\n/)[0] || '');
+  const lignes = [];
+  let champ = '', ligne = [], dansGuillemets = false;
+  for(let i=0;i<texte.length;i++){
+    const ch = texte[i], suiv = texte[i+1];
+    if(dansGuillemets){
+      if(ch === '"' && suiv === '"'){ champ += '"'; i++; }
+      else if(ch === '"') dansGuillemets = false;
+      else champ += ch;
+    } else {
+      if(ch === '"') dansGuillemets = true;
+      else if(ch === sep){ ligne.push(champ.trim()); champ = ''; }
+      else if(ch === '\n'){ ligne.push(champ.trim()); lignes.push(ligne); ligne = []; champ = ''; }
+      else if(ch !== '\r') champ += ch;
+    }
+  }
+  if(champ || ligne.length){ ligne.push(champ.trim()); lignes.push(ligne); }
+  return { sep, lignes: lignes.filter(l=>l.some(c=>c !== '')) };
+}
+
+/* Champs que TigerHub sait remplir, et les intitulés qu'on reconnaît */
+const IMPORT_CHAMPS = [
+  { id:'entreprise', label:'Entreprise',   requis:true,  alias:['entreprise','societe','société','raison sociale','nom','company','denomination','dénomination'] },
+  { id:'contact',    label:'Contact',      requis:false, alias:['contact','nom du contact','dirigeant','gerant','gérant','interlocuteur','prenom nom','responsable'] },
+  { id:'fonction',   label:'Fonction',     requis:false, alias:['fonction','poste','titre','role','rôle','qualite','qualité'] },
+  { id:'tel',        label:'Téléphone',    requis:false, alias:['tel','tél','telephone','téléphone','phone','mobile','portable','fixe'] },
+  { id:'email',      label:'Email',        requis:false, alias:['email','e-mail','mail','courriel','adresse email'] },
+  { id:'ville',      label:'Ville',        requis:false, alias:['ville','commune','city','localite','localité'] },
+  { id:'cp',         label:'Code postal',  requis:false, alias:['cp','code postal','postal','zip','code_postal'] },
+  { id:'taille',     label:'Effectif',     requis:false, alias:['effectif','taille','salaries','salariés','employes','employés','size'] },
+  { id:'siret',      label:'SIRET / SIREN',requis:false, alias:['siret','siren','numero siret','n° siret','identifiant'] },
+  { id:'adresse',    label:'Adresse',      requis:false, alias:['adresse','rue','address','voie'] },
+  { id:'site',       label:'Site web',     requis:false, alias:['site','site web','web','url','internet'] },
+];
+/* Reconnaissance automatique des colonnes, accents et casse ignorés */
+function normaliseEntete(s){
+  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+}
+function devineMapping(entetes){
+  const map = {};
+  entetes.forEach((e,i)=>{
+    const n = normaliseEntete(e);
+    for(const c of IMPORT_CHAMPS){
+      if(map[c.id] !== undefined) continue;
+      if(c.alias.some(a=>n === normaliseEntete(a) || n.includes(normaliseEntete(a)))){ map[c.id] = i; break; }
+    }
+  });
+  return map;
+}
+/* Doublons : même SIRET, ou même entreprise dans la même ville */
+function cleDoublon(nom, ville){
+  return normaliseEntete(nom) + '|' + normaliseEntete(ville);
+}
+function analyseLignes(){
+  const d = impData;
+  if(!d.lignes || !d.lignes.length) return;
+  const entetes = d.avecEntete ? d.lignes[0] : d.lignes[0].map((_,i)=>`Colonne ${i+1}`);
+  const corps = d.avecEntete ? d.lignes.slice(1) : d.lignes;
+  const m = d.mapping;
+
+  const existants = new Set(PROSPECTS_DATA.map(p=>cleDoublon(p.entreprise, p.ville)));
+  const sirets = new Set(PROSPECTS_DATA.map(p=>p.siret).filter(Boolean));
+  const vus = new Set();
+  const pret = [], doublons = [], incomplets = [];
+
+  corps.forEach((l,i)=>{
+    const o = { _ligne:i+(d.avecEntete?2:1) };
+    IMPORT_CHAMPS.forEach(c=>{ if(m[c.id] !== undefined) o[c.id] = (l[m[c.id]]||'').trim(); });
+    if(!o.entreprise){ incomplets.push({ ...o, _raison:"Pas de nom d'entreprise" }); return; }
+    const cle = cleDoublon(o.entreprise, o.ville);
+    if(o.siret && sirets.has(o.siret)){ doublons.push({ ...o, _raison:'SIRET déjà au fichier' }); return; }
+    if(existants.has(cle)){ doublons.push({ ...o, _raison:'Déjà dans vos prospects' }); return; }
+    if(vus.has(cle)){ doublons.push({ ...o, _raison:'En double dans le fichier' }); return; }
+    vus.add(cle);
+    if(!o.tel && !o.email){ incomplets.push({ ...o, _raison:'Ni téléphone ni email' }); return; }
+    pret.push(o);
+  });
+  d.entetes = entetes;
+  d.resultats = { total:corps.length, pret, doublons, incomplets };
+}
+
+/* Répartition entre commerciaux */
+function repartir(pret){
+  const d = impData;
+  const cibles = canSeeAllReps()
+    ? (d.reps.length ? SALES_REPS.filter(r=>d.reps.includes(r.id)) : SALES_REPS.filter(r=>!r.isOwner && r.statut==='Actif'))
+    : [CURRENT_USER];
+  if(!cibles.length) return pret.map(p=>({ ...p, _rep:null }));
+  if(d.repartition === 'zone'){
+    return pret.map(p=>{
+      const r = cibles.find(x=>normaliseEntete(x.zone).split(' ').some(mot=>mot.length>3 && normaliseEntete(p.ville||'').includes(mot)));
+      return { ...p, _rep:(r||cibles[0]).id };
+    });
+  }
+  if(d.repartition === 'aucune') return pret.map(p=>({ ...p, _rep:null }));
+  return pret.map((p,i)=>({ ...p, _rep:cibles[i % cibles.length].id }));   // rotation
+}
+
+function doImport(){
+  const d = impData;
+  if(!d.resultats || !d.resultats.pret.length){ alert("Rien à importer."); return; }
+  const repartis = repartir(d.resultats.pret);
+  const now = todayISO();
+  repartis.forEach(o=>{
+    PROSPECTS_DATA.unshift({
+      id:'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+      entreprise:o.entreprise, contact:o.contact||'', fonction:o.fonction||'',
+      tel:o.tel||'', email:o.email||'', ville:o.ville||'', cp:o.cp||'',
+      adresse:o.adresse||'', site:o.site||'', siret:o.siret||'', taille:o.taille||'',
+      sectorId:d.secteur, zone:'', stage:'À contacter',
+      origine:'Prospection sortante', source:d.source==='Fichier CSV'?'Import de liste':d.source,
+      repId:o._rep, valeur:0, listeNom:d.nom || 'Import du '+fmtDate(now),
+      cree:now, prochaineAction:'Premier appel', prochaineActionDate:now,
+      historique:[{ d:now, e:`Importé depuis « ${d.nom || d.fichier || 'fichier'} »`, qui:CURRENT_USER.nom }],
+    });
+  });
+  logAudit(`Import — ${repartis.length} prospects depuis « ${d.nom || d.fichier || 'fichier'} »`, null, 'import');
+  const parRep = {};
+  repartis.forEach(o=>{ const n = o._rep ? repName(o._rep) : 'Non attribué'; parRep[n] = (parRep[n]||0)+1; });
+  d.fait = { nb:repartis.length, parRep };
+  impStep = 4;
+  renderImportWizard();
+  renderSalesAll();
+}
+
+/* ---------- Lecture du fichier ---------- */
+function onImportFile(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const nom = f.name.toLowerCase();
+  if(nom.endsWith('.xlsx') || nom.endsWith('.xls')){
+    impData.erreur = "Les fichiers Excel ne peuvent pas être lus directement. Dans Excel : Fichier → Enregistrer sous → CSV UTF-8, puis réessayez.";
+    renderImportWizard(); return;
+  }
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const { sep, lignes } = parseCSV(e.target.result);
+      if(!lignes.length){ impData.erreur = "Le fichier est vide."; renderImportWizard(); return; }
+      impData.erreur = null;
+      impData.fichier = f.name;
+      impData.poids = f.size;
+      impData.sep = sep;
+      impData.lignes = lignes;
+      impData.avecEntete = true;
+      impData.mapping = devineMapping(lignes[0]);
+      impData.nom = impData.nom || f.name.replace(/\.[^.]+$/, '');
+      impStep = 1;
+      renderImportWizard();
+    } catch(err){
+      impData.erreur = "Le fichier n'a pas pu être lu : " + err.message;
+      renderImportWizard();
+    }
+  };
+  r.onerror = () => { impData.erreur = "Lecture du fichier impossible."; renderImportWizard(); };
+  r.readAsText(f, 'UTF-8');
+}
+function impSetMapping(champId, colIdx){
+  impData.mapping[champId] = colIdx === '' ? undefined : Number(colIdx);
+  if(colIdx === '') delete impData.mapping[champId];
+  analyseLignes();
+  renderImportWizard();
+}
+function impToggleEntete(){
+  impData.avecEntete = !impData.avecEntete;
+  impData.mapping = impData.avecEntete ? devineMapping(impData.lignes[0]) : {};
+  analyseLignes();
+  renderImportWizard();
+}
+function impToggleRep(id){
+  const i = impData.reps.indexOf(id);
+  if(i >= 0) impData.reps.splice(i,1); else impData.reps.push(id);
+  renderImportWizard();
+}
+
 function openImportWizard(){
   impStep = 0;
-  impData = { source:'', secteur:ACTIVE_SECTOR.id, naf:'', region:'', dept:'', ville:'', effectif:'', actives:true,
-              nom:'', repartition:'auto', reps:[], resultats:null };
+  impData = { source:'Fichier CSV', secteur:ACTIVE_SECTOR.id, nom:'', fichier:null, poids:0,
+              lignes:null, entetes:null, avecEntete:true, mapping:{}, sep:';',
+              repartition: canSeeAllReps() ? 'rotation' : 'aucune', reps:[], resultats:null, erreur:null, fait:null };
   document.getElementById('imp-overlay').classList.add('open');
   renderImportWizard();
 }
 function closeImportWizard(){ document.getElementById('imp-overlay').classList.remove('open'); }
 function impNext(){
-  if(impStep===1) computeImportResults();
-  if(impStep<4){ impStep++; renderImportWizard(); }
+  if(impStep === 1){ analyseLignes(); }
+  if(impStep < 3){ impStep++; renderImportWizard(); }
 }
-function impPrev(){ if(impStep>0){ impStep--; renderImportWizard(); } }
-function impSet(f,v){ impData[f]=v; renderImportWizard(); }
-/* Simulation de ciblage — aucune connexion réelle à SIRENE en V1 */
-function computeImportResults(){
-  const base = 327;
-  const dejaPresents = PROSPECTS_DATA.filter(p=>p.sectorId===impData.secteur).length;
-  impData.resultats = { trouvees:base, dejaPresents, doublons:12, nouvelles:base-dejaPresents-12 };
-}
-function doImport(){
-  const n = impData.resultats ? impData.resultats.nouvelles : 0;
-  const repartition = impData.repartition==='auto'
-    ? SALES_REPS.filter(r=>!r.isOwner).map(r=>`${r.nom} : ${Math.floor(n/SALES_REPS.filter(x=>!x.isOwner).length)}`).join(' · ')
-    : 'Attribution manuelle à faire';
-  logAudit(`Import de liste — ${impData.nom || 'sans nom'} (${n} prospects, source ${impData.source})`, null, 'import');
-  alert(`Import simulé — aucune donnée réelle n'est créée.\n\nListe : ${impData.nom||'sans nom'}\nSource : ${impData.source}\nProspects : ${n}\nRépartition : ${repartition}\n\nLa connexion aux bases publiques sera développée dans la version réelle.`);
-  closeImportWizard();
-  renderSalesAll();
-}
+function impPrev(){ if(impStep > 0 && impStep < 4){ impStep--; renderImportWizard(); } }
+function impSet(f,v){ impData[f] = v; renderImportWizard(); }
+
 function renderImportWizard(){
   const el = document.getElementById('imp-body'); if(!el) return;
-  const steps = ['Source','Ciblage','Vérification','Attribution','Import'];
+  const d = impData;
+  const steps = ['Fichier','Colonnes','Vérification','Attribution','Terminé'];
   let body = '';
 
-  if(impStep===0){
-    body = `<p class="wiz-q">D'où vient cette liste ?</p>
-      <div class="wiz-grid">
-        ${['Fichier CSV','Fichier Excel','SIRENE / Annuaire des Entreprises','Autre base autorisée','Liste créée manuellement'].map(s=>`
-          <div class="wiz-opt ${impData.source===s?'sel':''}" onclick="impSet('source','${s}')">${esc(s)}</div>`).join('')}
-      </div>
-      ${impData.source.includes('SIRENE') ? `<div class="alert warn" style="margin-top:16px">
-        <div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
-        <div class="alert-text"><b>Données d'entreprise uniquement.</b> Les bases publiques fournissent raison sociale, SIREN, SIRET, code NAF, adresse et effectif — <b>pas</b> le téléphone ou l'email personnel du dirigeant. Les coordonnées de contact devront être recherchées séparément.</div></div>` : ''}
-      <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',15)}<span>Aucune connexion réelle n'est active en V1. Cet assistant construit le parcours pour l'intégration future.</span></div>`;
-  }
-  else if(impStep===1){
-    body = `<p class="wiz-q">Qui cibler ?</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-        <div><label class="wiz-lab">Secteur TigerFlow</label>
-          <select class="wiz-input" onchange="impSet('secteur',this.value)">
-            ${SECTORS.filter(s=>s.actif).map(s=>`<option value="${s.id}" ${impData.secteur===s.id?'selected':''}>${esc(s.nom)}</option>`).join('')}</select></div>
-        <div><label class="wiz-lab">Code NAF / activité</label>
-          <input type="text" class="wiz-input" placeholder="Ex : 81.29Z" value="${esc(impData.naf)}" oninput="impData.naf=this.value"></div>
-        <div><label class="wiz-lab">Département</label>
-          <input type="text" class="wiz-input" placeholder="Ex : 69" value="${esc(impData.dept)}" oninput="impData.dept=this.value"></div>
-        <div><label class="wiz-lab">Ville</label>
-          <input type="text" class="wiz-input" placeholder="Ex : Lyon" value="${esc(impData.ville)}" oninput="impData.ville=this.value"></div>
-        <div><label class="wiz-lab">Tranche d'effectif</label>
-          <select class="wiz-input" onchange="impData.effectif=this.value">
-            <option>Toutes</option><option>1 à 2 salariés</option><option>3 à 5 salariés</option>
-            <option>6 à 9 salariés</option><option>10 à 19 salariés</option><option>20 salariés et plus</option></select></div>
-        <div><label class="wiz-lab">Statut</label>
-          <div style="display:flex;align-items:center;gap:11px;padding:9px 0">
-            <div class="param-toggle ${impData.actives?'on':''}" onclick="impSet('actives',!impData.actives)" style="cursor:pointer"><div class="param-knob"></div></div>
-            <span style="font-size:12.5px">Entreprises actives uniquement</span></div></div>
-      </div>`;
-  }
-  else if(impStep===2){
-    const r = impData.resultats || {trouvees:0,dejaPresents:0,doublons:0,nouvelles:0};
-    body = `<p class="wiz-q">Vérification avant import</p>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px">
-        <div class="seuil-card"><div style="font-size:22px;font-weight:800">${r.trouvees}</div><div style="font-size:12px;color:var(--th-text-2)">entreprises trouvées</div></div>
-        <div class="seuil-card"><div style="font-size:22px;font-weight:800;color:var(--th-text-3)">${r.dejaPresents}</div><div style="font-size:12px;color:var(--th-text-2)">déjà présentes dans TigerHub</div></div>
-        <div class="seuil-card"><div style="font-size:22px;font-weight:800;color:var(--th-orange)">${r.doublons}</div><div style="font-size:12px;color:var(--th-text-2)">doublons potentiels</div></div>
-        <div class="seuil-card" style="background:var(--th-green-bg)"><div style="font-size:22px;font-weight:800;color:var(--th-green)">${r.nouvelles}</div><div style="font-size:12px;color:var(--th-text-2)">nouvelles entreprises</div></div>
-      </div>
-      <div class="hint-bar">${ic('ti-bulb',15)}<span>Les doublons ne créent <b>jamais</b> une seconde fiche : ils sont rattachés au prospect existant en conservant son origine initiale.</span></div>`;
-  }
-  else if(impStep===3){
-    const n = impData.resultats ? impData.resultats.nouvelles : 0;
-    const actifs = SALES_REPS.filter(r=>!r.isOwner);
-    body = `<p class="wiz-q">Attribuer à qui ?</p>
-      <label class="wiz-lab">Nom de la campagne de prospection</label>
-      <input type="text" class="wiz-input" placeholder="Ex : Dératisation — Lyon — 2 à 10 salariés — Octobre 2026" value="${esc(impData.nom)}" oninput="impData.nom=this.value">
-      <label class="wiz-lab">Répartition</label>
+  /* --- 0. Le fichier --- */
+  if(impStep === 0){
+    body = `
+      <p class="wiz-q">Quel fichier voulez-vous importer ?</p>
+      <label class="drop-zone">
+        <input type="file" accept=".csv,.txt,.tsv" onchange="onImportFile(this)" style="display:none">
+        ${ic('ti-upload',26)}
+        <div style="font-size:13.5px;font-weight:700;margin-top:10px">Choisir un fichier CSV</div>
+        <div style="font-size:12px;color:var(--th-text-2);margin-top:4px">Séparateur point-virgule ou virgule, encodage UTF-8</div>
+      </label>
+      ${d.erreur?`<div class="alert warn" style="margin-top:14px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+        <div class="alert-text">${esc(d.erreur)}</div></div>`:''}
+
+      <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',15)}<span>Depuis Excel : <b>Fichier → Enregistrer sous → CSV UTF-8</b>. Depuis Google Sheets : <b>Fichier → Télécharger → CSV</b>.</span></div>
+
+      <p class="wiz-q" style="margin-top:22px">Autres sources</p>
       <div style="display:flex;flex-direction:column;gap:9px">
-        ${[['auto',`Automatique · règle « ${ATTRIBUTION_SETTINGS.methode} »`],['equal',`Répartition égale entre ${actifs.length} commerciaux`],['manuel','Attribution manuelle après import']].map(x=>`
-          <div class="param-radio ${impData.repartition===x[0]?'sel':''}" onclick="impSet('repartition','${x[0]}')">
-            <div class="param-radio-dot"></div><div style="flex:1;font-size:13px;font-weight:600">${esc(x[1])}</div></div>`).join('')}
+        ${[['Annuaire des Entreprises (SIRENE)', "Constituer des listes d'entreprises à partir des données publiques Sirene. Export CSV depuis leur site, puis import ici.", 'Disponible par export'],
+           ['Un autre logiciel de prospection', "Exportez vos prospects en CSV depuis l'outil que vous quittez.", 'Disponible par export'],
+           ['Connexion directe à un CRM ou une base', "Synchronisation permanente, sans export manuel.", 'Nécessite un serveur']]
+          .map(x=>`<div class="src-row">
+            <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:700">${esc(x[0])}</div>
+              <div style="font-size:11.5px;color:var(--th-text-2);line-height:1.6;margin-top:2px">${esc(x[1])}</div></div>
+            <span class="badge ${x[2].startsWith('Nécessite')?'gray':'green'}" style="flex-shrink:0">${esc(x[2])}</span></div>`).join('')}
       </div>
-      ${impData.repartition==='equal'?`<div class="hint-bar" style="margin-top:14px">${ic('ti-users',15)}<span>${actifs.map(r=>`${esc(r.nom)} : ${Math.floor(n/actifs.length)}`).join(' · ')}</span></div>`:''}`;
-  }
-  else {
-    const n = impData.resultats ? impData.resultats.nouvelles : 0;
-    body = `<p class="wiz-q">Prêt à importer</p>
-      <div style="font-size:13px;line-height:2.1;margin-bottom:16px">
-        <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Source</span><b>${esc(impData.source||'—')}</b></div>
-        <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Secteur</span><b>${esc(sectorName(impData.secteur))}</b></div>
-        <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Campagne</span><b>${esc(impData.nom||'Sans nom')}</b></div>
-        <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Prospects à créer</span><b style="color:var(--th-green)">${n}</b></div>
-      </div>
-      <div class="alert warn"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
-        <div class="alert-text">Chaque prospect conservera : <b>source de la liste, date d'import, campagne de prospection et commercial attribué</b>. L'origine ne se perd jamais.</div></div>`;
+      <div class="alert warn" style="margin-top:14px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+        <div class="alert-text">Les bases publiques donnent les <b>entreprises</b>, pas les coordonnées personnelles des dirigeants. Le téléphone et l'email sont à trouver autrement.</div></div>`;
   }
 
+  /* --- 1. Les colonnes --- */
+  else if(impStep === 1){
+    const entetes = d.avecEntete ? d.lignes[0] : d.lignes[0].map((_,i)=>`Colonne ${i+1}`);
+    const apercu = (d.avecEntete ? d.lignes.slice(1,4) : d.lignes.slice(0,3));
+    const manquants = IMPORT_CHAMPS.filter(c=>c.requis && d.mapping[c.id] === undefined);
+    body = `
+      <p class="wiz-q">À quoi correspond chaque colonne ?</p>
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:16px">
+        <div class="param-toggle ${d.avecEntete?'on':''}" onclick="impToggleEntete()" style="cursor:pointer"><div class="param-knob"></div></div>
+        <span style="font-size:12.5px">La première ligne contient les noms de colonnes</span>
+        <span class="badge gray" style="margin-left:auto">${d.lignes.length} ligne${d.lignes.length>1?'s':''} · séparateur « ${d.sep === '\\t' ? 'tabulation' : d.sep} »</span>
+      </div>
+
+      <table class="data-table" style="margin-bottom:16px"><thead><tr><th>Champ TigerHub</th><th>Colonne du fichier</th><th>Exemple</th></tr></thead><tbody>
+        ${IMPORT_CHAMPS.map(c=>{
+          const idx = d.mapping[c.id];
+          const ex = idx !== undefined && apercu[0] ? (apercu[0][idx]||'') : '';
+          return `<tr>
+            <td class="dt-title">${esc(c.label)}${c.requis?' <span style="color:var(--th-red)">*</span>':''}</td>
+            <td><select class="status-select" onchange="impSetMapping('${c.id}',this.value)">
+              <option value="">— ignorer —</option>
+              ${entetes.map((e,i)=>`<option value="${i}" ${idx===i?'selected':''}>${esc(e||'Colonne '+(i+1))}</option>`).join('')}
+            </select></td>
+            <td style="font-size:12px;color:var(--th-text-2)">${esc(ex) || '<span style="color:var(--th-text-3)">—</span>'}</td></tr>`;
+        }).join('')}
+      </tbody></table>
+
+      ${manquants.length?`<div class="alert warn"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+        <div class="alert-text">Le champ <b>${manquants.map(c=>esc(c.label)).join(', ')}</b> est obligatoire : sans lui, impossible de créer un prospect.</div></div>`
+      :`<div class="alert opp"><div class="alert-icon">${ic('ti-circle-check',14)}</div>
+        <div class="alert-text">${Object.keys(d.mapping).length} colonnes reconnues automatiquement. Corrigez celles qui ne vont pas.</div></div>`}`;
+  }
+
+  /* --- 2. Vérification --- */
+  else if(impStep === 2){
+    const r = d.resultats || { total:0, pret:[], doublons:[], incomplets:[] };
+    body = `
+      <p class="wiz-q">Ce qui va être importé</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px">
+        ${[['Lignes lues',r.total,'var(--th-text)'],['À importer',r.pret.length,'var(--th-green)'],
+           ['Doublons écartés',r.doublons.length,'var(--th-orange)'],['Incomplets écartés',r.incomplets.length,'var(--th-red)']]
+          .map(x=>`<div class="seuil-card" style="text-align:center">
+            <div style="font-size:21px;font-weight:800;color:${x[2]}">${x[1]}</div>
+            <div style="font-size:11.5px;color:var(--th-text-2);margin-top:3px">${x[0]}</div></div>`).join('')}
+      </div>
+
+      ${r.pret.length?`<p class="section-label">Aperçu des 5 premiers</p>
+      <table class="data-table" style="margin-bottom:16px"><thead><tr><th>Entreprise</th><th>Contact</th><th>Téléphone</th><th>Ville</th></tr></thead><tbody>
+        ${r.pret.slice(0,5).map(o=>`<tr><td class="dt-title">${esc(o.entreprise)}</td>
+          <td>${esc(o.contact||'—')}</td><td>${esc(o.tel||'—')}</td><td>${esc(o.ville||'—')}</td></tr>`).join('')}
+      </tbody></table>`:''}
+
+      ${r.doublons.length?`<p class="section-label">Écartés comme doublons</p>
+      <div class="card" style="margin-bottom:14px;max-height:180px;overflow-y:auto">
+        ${r.doublons.slice(0,12).map(o=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12.5px;border-bottom:1px solid var(--th-border)">
+          <span>ligne ${o._ligne} · <b>${esc(o.entreprise)}</b></span>
+          <span style="color:var(--th-text-3)">${esc(o._raison)}</span></div>`).join('')}
+        ${r.doublons.length>12?`<div style="font-size:11.5px;color:var(--th-text-3);padding-top:8px">et ${r.doublons.length-12} autres</div>`:''}
+      </div>`:''}
+
+      ${r.incomplets.length?`<div class="alert warn"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+        <div class="alert-text"><b>${r.incomplets.length} lignes écartées</b> faute de nom d'entreprise, ou sans téléphone ni email — on ne peut pas les appeler.</div></div>`:''}`;
+  }
+
+  /* --- 3. Attribution --- */
+  else if(impStep === 3){
+    const r = d.resultats || { pret:[] };
+    const actifs = SALES_REPS.filter(x=>!x.isOwner && x.statut==='Actif');
+    body = `
+      <p class="wiz-q">À qui attribuer ces ${r.pret.length} prospects ?</p>
+      <label class="wiz-lab" style="margin-top:0">Nom de la liste</label>
+      <input class="wiz-input" value="${esc(d.nom)}" onchange="impSet('nom',this.value)" placeholder="Dératiseurs Rhône — décembre">
+
+      ${canSeeAllReps() ? `
+        <label class="wiz-lab">Répartition</label>
+        <div class="call-results">
+          ${[['rotation','Rotation équilibrée'],['zone','Par zone géographique'],['aucune','Laisser non attribués']]
+            .map(x=>`<div class="call-res ${d.repartition===x[0]?'sel':''}" onclick="impSet('repartition','${x[0]}')">${x[1]}</div>`).join('')}
+        </div>
+        ${d.repartition!=='aucune'?`
+          <label class="wiz-lab">Commerciaux concernés</label>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${actifs.map(x=>`<div class="user-row ${d.reps.includes(x.id)||!d.reps.length?'on':''}" onclick="impToggleRep('${x.id}')">
+              <span class="pc-avatar" style="background:${repColor(x.id)};width:30px;height:30px;font-size:11px">${esc(repInitials(x.id))}</span>
+              <div style="flex:1"><div style="font-size:13px;font-weight:700">${esc(x.nom)}</div>
+                <div style="font-size:11.5px;color:var(--th-text-2)">${esc(x.zone)}</div></div>
+              ${(d.reps.includes(x.id)||!d.reps.length)?ic('ti-circle-check',16):''}</div>`).join('')}
+          </div>
+          <div class="hint-bar" style="margin-top:12px">${ic('ti-bulb',15)}<span>Aucun sélectionné revient à les prendre tous.</span></div>`:''}
+      ` : `<div class="alert opp" style="margin-top:16px"><div class="alert-icon">${ic('ti-user-check',14)}</div>
+        <div class="alert-text">Ces prospects vous seront attribués, à vous seul. Vous ne pouvez pas les donner à un autre commercial.</div></div>`}
+
+      <div class="alert warn" style="margin-top:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+        <div class="alert-text"><b>Les prospects seront créés pour de bon</b> dans TigerHub. Faute de base de données, ils disparaîtront au rafraîchissement de la page — mais tout le traitement est réel.</div></div>`;
+  }
+
+  /* --- 4. Terminé --- */
+  else {
+    const f = d.fait || { nb:0, parRep:{} };
+    body = `
+      <div style="text-align:center;padding:14px 0 6px">
+        <div style="width:54px;height:54px;border-radius:17px;background:var(--th-green-bg);color:var(--th-green);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">${ic('ti-circle-check',26)}</div>
+        <div style="font-size:19px;font-weight:800;font-family:Sora,Inter,sans-serif">${f.nb} prospects importés</div>
+        <div style="font-size:12.5px;color:var(--th-text-2);margin-top:5px">Liste « ${esc(d.nom || d.fichier || 'sans nom')} »</div>
+      </div>
+      <div style="font-size:12.5px;line-height:2.1;padding-top:16px;margin-top:10px;border-top:1px solid var(--th-border)">
+        ${Object.entries(f.parRep).map(([n,c])=>`<div style="display:flex;justify-content:space-between">
+          <span style="color:var(--th-text-2)">${esc(n)}</span><b>${c} prospect${c>1?'s':''}</b></div>`).join('')}
+      </div>
+      <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',15)}<span>Ils sont à l'étape <b>À contacter</b>, avec « Premier appel » comme prochaine action, datée d'aujourd'hui.</span></div>`;
+  }
+
+  const peutAvancer = impStep === 0 ? false
+    : impStep === 1 ? IMPORT_CHAMPS.filter(c=>c.requis).every(c=>d.mapping[c.id] !== undefined)
+    : impStep === 2 ? (d.resultats && d.resultats.pret.length > 0)
+    : true;
+
   el.innerHTML = `
-    <div class="wiz-steps">${steps.map((s,i)=>`<div class="wiz-step ${i===impStep?'cur':i<impStep?'done':''}">
-      <div class="wiz-num">${i<impStep?ic('ti-circle-check',12):i+1}</div><span>${s}</span></div>`).join('')}</div>
-    <div class="wiz-body">${body}</div>
+    <div class="wiz-steps">${steps.map((s,i)=>`<div class="wiz-step ${i===impStep?'on':i<impStep?'done':''}">${i+1}. ${s}</div>`).join('')}</div>
+    ${body}
     <div class="wiz-foot">
-      <button class="btn-ghost" onclick="${impStep===0?'closeImportWizard()':'impPrev()'}">${impStep===0?'Annuler':'← Retour'}</button>
-      ${impStep<4 ? `<button class="add-btn" onclick="impNext()" ${impStep===0&&!impData.source?'disabled style="opacity:.4"':''}>Continuer →</button>`
-                  : `<button class="add-btn" onclick="doImport()">Importer</button>`}
+      ${impStep>0 && impStep<4?`<button class="btn-ghost" onclick="impPrev()">Retour</button>`:'<span></span>'}
+      ${impStep===3?`<button class="add-btn" onclick="doImport()">${ic('ti-upload',14)} Importer ${d.resultats?d.resultats.pret.length:0} prospects</button>`
+        : impStep===4?`<button class="add-btn" onclick="closeImportWizard()">Terminer</button>`
+        : `<button class="add-btn" ${peutAvancer?'':'disabled style="opacity:.45;cursor:not-allowed"'} onclick="${peutAvancer?'impNext()':''}">Continuer</button>`}
     </div>`;
 }
 
