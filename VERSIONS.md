@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v59** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Groupes de navigation repliables |
 | **v58** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Tout construit — plus aucune section vide |
 | **v57** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Success client, Priorités, Secteurs |
 | **v56** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Visibilité fondatrice, Veille, Semaine |
@@ -26,6 +27,21 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v59 — 29 décembre 2026
+
+**Groupes de navigation repliables.** Les 21 modules occupaient 1 434 px
+dans un menu de 900 : seuls 11 étaient visibles, et les cinq modules
+d'« Organisation de l'entreprise » étaient tout en bas, hors champ. Le
+menu paraissait vide alors que les modules existaient.
+
+Chaque groupe se replie maintenant à son titre, avec le nombre de modules
+qu'il contient. Seul le groupe du module ouvert est déployé : tout tient
+à l'écran, sans défilement. Choisir un module ouvre son groupe et le
+ramène dans le champ de vision.
+
+L'interrupteur « sections à venir » disparaît maintenant qu'il n'en
+reste aucune.
 
 ### v58 — 29 décembre 2026
 

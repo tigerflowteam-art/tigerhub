@@ -103,6 +103,23 @@ body{
   background:var(--th-orange-2);flex-shrink:0;
   box-shadow:0 0 0 3px rgba(255,90,31,0.18);
 }
+.nav-group-title{
+  display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+  padding:9px 12px 9px 13px;margin-top:6px;border-radius:11px;
+  font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:rgba(255,255,255,0.42);transition:color .12s,background .12s;
+}
+.nav-group-title:hover{color:rgba(255,255,255,0.85);background:rgba(255,255,255,0.05)}
+.nav-group-title>span:first-child{flex:1;min-width:0}
+.nav-group-title .icon{transition:transform .18s;opacity:.7}
+.nav-group-title.open .icon{transform:rotate(180deg)}
+.nav-group-title.open{color:rgba(255,255,255,0.82)}
+.nav-group-n{
+  font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:7px;
+  background:rgba(255,255,255,0.10);color:rgba(255,255,255,0.55);letter-spacing:0;
+}
+.nav-group-box{display:none}
+.nav-group-box.open{display:block}
 .nav-item{
   display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;
   font-size:14px;color:rgba(255,255,255,0.70);margin-bottom:2px;cursor:pointer;
@@ -1184,7 +1201,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v58';
+const APP_VERSION = 'v59';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1268,31 +1285,63 @@ function toggleSoon(){
 }
 
 /* ---------- Construction du DOM ---------- */
-function buildSidebar(){
-  const sb = document.getElementById('sidebar');
-  let lastGroup = null;
-  visibleModules().forEach((m, idx) => {
+/* Les 21 modules dépassent largement la hauteur d'un écran. Les groupes
+   se replient : seul celui du module ouvert est déployé, les autres se
+   réduisent à leur titre. Tout reste atteignable sans faire défiler. */
+let openGroups = null;
+function groupOf(moduleId){
+  let g = null;
+  for(const m of MODULES){ if(m.group) g = m.group; if(m.id === moduleId) return g; }
+  return null;
+}
+function toggleGroup(g){
+  if(openGroups.has(g)) openGroups.delete(g); else openGroups.add(g);
+  buildSidebarItems();
+}
+function buildSidebarItems(){
+  const host = document.getElementById('sidebar-nav'); if(!host) return;
+  host.innerHTML = '';
+  let lastGroup = null, box = null;
+  visibleModules().forEach(m => {
     if(m.group && m.group !== lastGroup){
-      const title = document.createElement('div');
-      title.className = 'nav-group-title';
-      title.textContent = m.group.replace(/^\S+\s/, '');
-      sb.appendChild(title);
       lastGroup = m.group;
+      const ouvert = openGroups.has(lastGroup);
+      const g = lastGroup;
+      const title = document.createElement('div');
+      title.className = 'nav-group-title' + (ouvert ? ' open' : '');
+      const n = MODULES.filter(x=>moduleVisible(x) && groupOf(x.id)===g).length;
+      title.innerHTML = `<span>${g.replace(/^\S+\s/, '')}</span><span class="nav-group-n">${n}</span>${ic('ti-chevron-down',13)}`;
+      title.addEventListener('click', () => toggleGroup(g));
+      host.appendChild(title);
+      box = document.createElement('div');
+      box.className = 'nav-group-box' + (ouvert ? ' open' : '');
+      host.appendChild(box);
     }
     const el = document.createElement('div');
-    el.className = 'nav-item' + (idx===0 ? ' active' : '');
+    el.className = 'nav-item' + (m.id === currentModule ? ' active' : '');
     el.dataset.module = m.id;
     el.innerHTML = `${ic(m.icon,16)}${m.label}`;
     el.addEventListener('click', () => selectModule(m.id));
-    sb.appendChild(el);
+    (box || host).appendChild(el);
   });
+}
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  if(!openGroups) openGroups = new Set([groupOf(currentModule)].filter(Boolean));
+  const nav = document.createElement('div');
+  nav.id = 'sidebar-nav';
+  sb.appendChild(nav);
+  buildSidebarItems();
 
   const caches = MODULES.reduce((n,m)=>n + m.sections.filter(s=>!s.kind).length, 0);
+  /* Plus rien à révéler : l'interrupteur disparaît */
+  if(caches > 0){
   const soon = document.createElement('div');
   soon.className = 'soon-toggle' + (SHOW_SOON ? ' on' : '');
   soon.innerHTML = `${ic('ti-eye',14)}<span>${SHOW_SOON ? 'Masquer' : 'Afficher'} les ${caches} sections à venir</span>`;
   soon.addEventListener('click', toggleSoon);
   sb.appendChild(soon);
+  }
 
   const foot = document.createElement('div');
   foot.className = 'sidebar-foot';
@@ -1522,7 +1571,19 @@ function panelTemplate(moduleId, s){
 /* ---------- Navigation ---------- */
 function selectModule(moduleId){
   currentModule = moduleId;
-  document.querySelectorAll('#sidebar .nav-item').forEach(el => el.classList.toggle('active', el.dataset.module === moduleId));
+  const g = groupOf(moduleId);
+  if(g && openGroups && !openGroups.has(g)){ openGroups.add(g); buildSidebarItems(); }
+  document.querySelectorAll('#sidebar .nav-item').forEach(el => {
+    const on = el.dataset.module === moduleId;
+    el.classList.toggle('active', on);
+    /* Avec plusieurs groupes déployés le module choisi peut être hors champ */
+    if(on){
+      const sb = document.getElementById('sidebar');
+      const r = el.getBoundingClientRect();
+      if(r.top < 60 || r.bottom > window.innerHeight - 110)
+        sb.scrollTop += r.top - window.innerHeight/2 + r.height/2;
+    }
+  });
   document.querySelectorAll('.module-view').forEach(el => el.classList.toggle('active', el.id === 'view-' + moduleId));
   /* La largeur n'est mesurable qu'une fois la vue affichée */
   updateSubmenuFade(document.getElementById('view-' + moduleId));
