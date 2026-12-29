@@ -548,6 +548,11 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .res-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
 .brand-swatch{width:100%;height:52px;border-radius:10px;border:1px solid var(--th-border)}
 .api-card{border:1px solid var(--th-border);border-radius:13px;padding:14px 15px;margin-bottom:11px}
+.act-row{display:flex;align-items:flex-start;gap:13px;padding:12px 0;border-bottom:1px solid var(--th-border)}
+.act-row:last-child{border-bottom:0}
+.act-row:hover .obj-link{text-decoration:underline}
+.act-note{font-size:12.5px;line-height:1.65;color:var(--th-text-2);background:var(--th-bg-alt);
+  border-radius:9px;padding:9px 12px;margin-top:7px}
 .perim{background:var(--th-card);border:1px solid var(--th-border);border-radius:14px;margin-bottom:16px;box-shadow:var(--th-shadow-sm);overflow:hidden}
 .perim-head{display:flex;align-items:center;gap:12px;padding:13px 17px;cursor:pointer}
 .perim-head:hover{background:var(--th-bg-alt)}
@@ -1213,7 +1218,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v64';
+const APP_VERSION = 'v65';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -13357,13 +13362,167 @@ function CS_setRegle(type, champ, val){
 }
 
 /* ---------- 10. COMMERCIAUX ---------- */
+/* ---------- Détail de l'activité d'un commercial ----------
+   Tout ce qu'il a fait, pièce par pièce, avec ses propres notes.
+   Rien n'est résumé : c'est le relevé brut, daté. */
+
+let briefTab = 0;
+let briefFilter = 'Tout';
+function setBriefTab(i){ briefTab = i; renderSalesReps(); }
+function setBriefFilter(v){ briefFilter = v; renderSalesReps(); }
+
+const ACTIVITE_TYPES = ['Tout','Appels','Visites','Rendez-vous','Devis','Contrats'];
+
+/* Le relevé complet, type par type, trié du plus récent au plus ancien */
+function repActivite(repId){
+  const out = [];
+  const nom = p => p ? p.entreprise : '—';
+
+  CALLS.filter(c=>c.repId===repId).forEach(c=>{
+    const p = prospectById(c.prospectId);
+    out.push({ type:'Appels', date:c.date, titre:nom(p), prospectId:c.prospectId,
+      resultat:c.resultat, note:c.note || '',
+      suite:c.prochaineAction ? `${c.prochaineAction}${c.dateRappel?` le ${fmtDate(c.dateRappel)}`:''}` : '',
+      icon:'ti-phone', bon:['RDV obtenu','Intéressé',"Demande d'informations"].includes(c.resultat),
+      mauvais:['Refus définitif','Pas intéressé','Hors cible','Mauvais numéro'].includes(c.resultat) });
+  });
+
+  TOURS.filter(t=>t.repId===repId).forEach(t=>{
+    (t.stops||[]).forEach(s=>{
+      const p = prospectById(s.prospectId);
+      out.push({ type:'Visites', date:t.date, titre:nom(p), prospectId:s.prospectId,
+        resultat:s.resultat || s.statut, note:s.note || '',
+        suite:`Tournée « ${t.nom} »${s.adresse?` · ${s.adresse}`:''}`,
+        icon:'ti-map', bon:['RDV obtenu','Intéressé','Contact obtenu'].includes(s.resultat),
+        mauvais:['Refus','Hors cible'].includes(s.resultat) });
+    });
+  });
+
+  MEETINGS.filter(m=>m.repId===repId).forEach(m=>{
+    const p = prospectById(m.prospectId);
+    out.push({ type:'Rendez-vous', date:m.date, titre:nom(p), prospectId:m.prospectId,
+      resultat:m.statut, note:m.compteRendu || m.notes || '',
+      suite:`${m.type}${m.heure?` · ${m.heure}`:''}${m.duree?` · ${m.duree} min`:''}`,
+      icon:'ti-calendar', bon:m.statut==='Réalisé', mauvais:['No-show','Annulé'].includes(m.statut) });
+  });
+
+  QUOTES.filter(q=>q.repId===repId).forEach(q=>{
+    const p = prospectById(q.prospectId);
+    out.push({ type:'Devis', date:q.date, titre:nom(p), prospectId:q.prospectId,
+      resultat:q.statut, note:q.remise ? `Remise de ${q.remise}%` : '',
+      suite:`${eur(q.montantAnnuel||0)} / an · ${q.users||0} utilisateurs${q.relances?` · ${q.relances} relance${q.relances>1?'s':''}`:''}`,
+      icon:'ti-file-invoice', bon:['Accepté','Signé'].includes(q.statut), mauvais:['Refusé','Expiré'].includes(q.statut) });
+  });
+
+  CONTRACTS.filter(c=>c.repId===repId).forEach(c=>{
+    const p = prospectById(c.prospectId);
+    out.push({ type:'Contrats', date:c.signe || c.envoye || c.cree, titre:nom(p), prospectId:c.prospectId,
+      resultat:c.statut, note:'',
+      suite:`${esc(c.numero||'')} · ${eur(c.montantAnnuel||0)} / an`,
+      icon:'ti-file-certificate', bon:c.statut==='Signé', mauvais:['Refusé','Annulé','Expiré'].includes(c.statut) });
+  });
+
+  return out.filter(x=>x.date).sort((a,b)=>new Date(b.date)-new Date(a.date));
+}
+
+/* Son portefeuille : où en est chaque dossier */
+function repPortefeuille(repId){
+  return PROSPECTS_DATA.filter(p=>p.repId===repId).map(p=>{
+    const derniers = CALLS.filter(c=>c.prospectId===p.id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+    return { p, dernierAppel: derniers[0] || null,
+      nbAppels: derniers.length,
+      nbRdv: MEETINGS.filter(m=>m.prospectId===p.id).length,
+      nbDevis: QUOTES.filter(q=>q.prospectId===p.id).length,
+      retard: p.prochaineActionDate ? joursAvant(p.prochaineActionDate) : null };
+  }).sort((a,b)=>{
+    const o = { 'Gagné':0, 'Perdu':99 };
+    return (o[a.p.stage] ?? 50) - (o[b.p.stage] ?? 50);
+  });
+}
+
+function renderBriefDetail(repId){
+  const act = repActivite(repId);
+  const list = briefFilter==='Tout' ? act : act.filter(x=>x.type===briefFilter);
+  const parType = {};
+  act.forEach(x=>parType[x.type] = (parType[x.type]||0)+1);
+  const parJour = {};
+  list.forEach(x=>(parJour[x.date] = parJour[x.date] || []).push(x));
+
+  return `
+    <div class="filter-bar">
+      ${ACTIVITE_TYPES.map(t=>`<button class="filter-chip${briefFilter===t?' active':''}" onclick="setBriefFilter('${t}')">${t}${t!=='Tout'?` · ${parType[t]||0}`:` · ${act.length}`}</button>`).join('')}
+    </div>
+
+    ${list.length ? Object.entries(parJour).map(([jour,items])=>`
+      <p class="section-label">${new Date(jour+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+      <div class="card">
+        ${items.map(x=>`<div class="act-row" ${x.prospectId?`onclick="openProspect('${x.prospectId}')" style="cursor:pointer"`:''}>
+          <div class="hist-icon" style="background:${x.bon?'var(--th-green-bg)':x.mauvais?'var(--th-red-bg)':'var(--th-bg-alt)'};color:${x.bon?'var(--th-green)':x.mauvais?'var(--th-red)':'var(--th-text-2)'}">${ic(x.icon,14)}</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap">
+              <span style="font-size:13px;font-weight:700">${esc(x.titre)}</span>
+              <span class="badge ${x.bon?'green':x.mauvais?'red':'gray'}" style="font-size:10px">${esc(x.resultat||'—')}</span>
+              <span style="font-size:11px;color:var(--th-text-3)">${esc(x.type)}</span>
+            </div>
+            ${x.suite?`<div style="font-size:11.5px;color:var(--th-text-2);margin-top:2px">${esc(x.suite)}</div>`:''}
+            ${x.note?`<div class="act-note">${esc(x.note)}</div>`:''}
+          </div>
+          ${x.prospectId?`<span class="obj-link">Ouvrir →</span>`:''}
+        </div>`).join('')}
+      </div>`).join('')
+    : `<div class="empty">${ic('ti-history',24)}Aucune activité de ce type.</div>`}`;
+}
+
+function renderBriefPortefeuille(repId){
+  const pf = repPortefeuille(repId);
+  const enCours = pf.filter(x=>!['Gagné','Perdu'].includes(x.p.stage));
+  const sansSuite = enCours.filter(x=>x.retard === null);
+  const enRetard = enCours.filter(x=>x.retard !== null && x.retard < 0);
+
+  return `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-user-plus')}</div>
+        <div class="val">${pf.length}</div><div class="label">Dossiers au total</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-timeline')}</div>
+        <div class="val">${enCours.length}</div><div class="label">En cours</div></div>
+      <div class="stat-card ${enRetard.length?'red':''}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${enRetard.length}</div><div class="label">Action en retard</div></div>
+      <div class="stat-card ${sansSuite.length?'orange':''}"><div class="stat-card-icon">${ic('ti-circle-x')}</div>
+        <div class="val">${sansSuite.length}</div><div class="label">Sans prochaine action</div></div>
+    </div>
+
+    ${pf.length ? `<table class="data-table"><thead><tr>
+      <th>Entreprise</th><th>Étape</th><th>Appels</th><th>RDV</th><th>Devis</th>
+      <th>Dernier contact</th><th>Prochaine action</th><th>Valeur</th></tr></thead><tbody>
+      ${pf.map(x=>{
+        const st = x.p.stage;
+        const c = st==='Gagné' ? 'green' : st==='Perdu' ? 'red' : 'gray';
+        return `<tr onclick="openProspect('${x.p.id}')" style="cursor:pointer;${st==='Perdu'?'opacity:.55':''}">
+          <td><div class="dt-title">${esc(x.p.entreprise)}</div>
+            <div class="dt-sub">${esc(x.p.ville||'')} · ${esc(x.p.source||'')}</div></td>
+          <td><span class="badge ${c}">${esc(st)}</span>
+            ${st==='Perdu'&&x.p.motifPerte?`<div style="font-size:10.5px;color:var(--th-text-3);margin-top:2px">${esc(x.p.motifPerte)}</div>`:''}</td>
+          <td>${x.nbAppels}</td><td>${x.nbRdv}</td><td>${x.nbDevis}</td>
+          <td style="font-size:12px">${x.dernierAppel?fmtDate(x.dernierAppel.date):'<span style="color:var(--th-text-3)">jamais</span>'}</td>
+          <td style="font-size:12px">${x.p.prochaineAction
+            ? `${esc(x.p.prochaineAction)}${x.retard!==null?`<div style="font-size:10.5px;color:${x.retard<0?'var(--th-red)':'var(--th-text-3)'}">${x.retard<0?`en retard de ${-x.retard} j`:`dans ${x.retard} j`}</div>`:''}`
+            : '<span style="color:var(--th-red)">aucune</span>'}</td>
+          <td><b>${eur(x.p.valeur||0)}</b></td></tr>`;
+      }).join('')}
+    </tbody></table>` : `<div class="empty">${ic('ti-user-plus',24)}Aucun dossier attribué.</div>`}
+
+    ${sansSuite.length?`<div class="alert warn" style="margin-top:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>${sansSuite.length} dossier${sansSuite.length>1?'s':''} sans prochaine action.</b>
+        ${sansSuite.slice(0,4).map(x=>esc(x.p.entreprise)).join(' · ')}. C'est le premier point à lui faire corriger.</div></div>`:''}`;
+}
+
 /* ---------- Briefing commercial ----------
    Tout ce qu'il faut savoir avant de parler à un commercial : ce qui
    marche chez lui, ce qui ne marche pas, et ce qu'il y a à décider.
    Rien ne se saisit : tout est lu dans son activité. */
 
 let openBriefId = null;
-function openBrief(id){ openBriefId = id; renderSalesReps(); }
+function openBrief(id){ openBriefId = id; briefTab = 0; briefFilter = 'Tout'; renderSalesReps(); }
 function closeBrief(){ openBriefId = null; renderSalesReps(); }
 
 function repStats(repId){
@@ -13500,6 +13659,10 @@ function renderBriefing(repId){
         <div class="val">${s.perdus.length}</div><div class="label">Perdus</div></div>
     </div>
 
+    <div class="tabs">${['Synthèse','Son activité en détail','Son portefeuille']
+      .map((t,i)=>`<div class="tab${i===briefTab?' active':''}" onclick="setBriefTab(${i})">${t}</div>`).join('')}</div>
+
+    ${briefTab===1 ? renderBriefDetail(repId) : briefTab===2 ? renderBriefPortefeuille(repId) : `
     <div class="grid-2">
       <div class="card">
         <div class="card-header"><div class="card-title">${ic('ti-circle-check',17)}<span>Ce qui marche</span></div></div>
@@ -13556,7 +13719,7 @@ function renderBriefing(repId){
             <span style="flex:1">${x.t}</span></div>`).join('')}
       </div>
       <div class="hint-bar" style="margin-top:12px">${ic('ti-bulb',15)}<span>Commencer par ce qui marche. Un commercial indépendant qu'on n'appelle que pour les reproches finit par ne plus décrocher.</span></div>
-    </div>`;
+    </div>`}`;
 }
 
 function renderSalesReps(){

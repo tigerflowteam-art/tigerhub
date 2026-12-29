@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v65** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Détail de l'activité par commercial |
 | **v64** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Briefing par commercial |
 | **v63** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Vue commercial allégée : 12 → 9 écrans |
 | **v62** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Périmètre du commercial arrêté |
@@ -32,6 +33,24 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v65 — 29 décembre 2026
+
+**Détail de l'activité par commercial.** Le briefing a trois onglets.
+
+*Son activité en détail* — le relevé brut, jour par jour : chaque appel
+avec son résultat, la note écrite et la suite prévue ; chaque visite avec
+sa tournée et son adresse ; chaque rendez-vous avec son compte rendu ;
+chaque devis avec son montant, sa remise et ses relances ; chaque contrat.
+Filtrable par type. Chaque ligne ouvre le prospect concerné.
+
+*Son portefeuille* — ses dossiers un par un : l'étape, le nombre d'appels,
+de rendez-vous et de devis, la date du dernier contact, la prochaine
+action et son retard éventuel, la valeur. Les dossiers perdus affichent
+leur motif.
+
+Et une alerte sur les dossiers **sans prochaine action** : c'est le
+premier point à faire corriger.
 
 ### v64 — 29 décembre 2026
 
