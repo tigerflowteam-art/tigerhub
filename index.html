@@ -531,6 +531,8 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .res-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
 .brand-swatch{width:100%;height:52px;border-radius:10px;border:1px solid var(--th-border)}
 .api-card{border:1px solid var(--th-border);border-radius:13px;padding:14px 15px;margin-bottom:11px}
+.prompt-box{background:var(--th-bg-alt);border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.8;
+  color:var(--th-text-2);white-space:pre-wrap;border:1px solid var(--th-border)}
 .home-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:22px}
 .home-date{font-size:12.5px;color:var(--th-text-3);text-transform:capitalize;margin-bottom:3px}
 .countdown{display:flex;align-items:center;gap:14px;background:var(--th-card);border:1px solid var(--th-border);
@@ -955,6 +957,7 @@ const ICONS = {
 'circle-check':'<circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/>',
 'circle-x':'<circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/>',
 'code':'<polyline points="9,7 4,12 9,17"/><polyline points="15,7 20,12 15,17"/>',
+'copy':'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/>',
 'coin':'<circle cx="12" cy="12" r="8"/><line x1="8" y1="12" x2="16" y2="12"/>',
 'currency-euro':'<path d="M17 8a6 6 0 100 8"/><line x1="6" y1="10" x2="14" y2="10"/><line x1="6" y1="14" x2="13" y2="14"/>',
 'eye':'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
@@ -1143,11 +1146,8 @@ const MODULES = [
     { id:'sb-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', kind:'bugsDashboard' },
     { id:'open', label:'Bugs ouverts', icon:'ti-bug', kind:'bugsOpen' },
     { id:'critical', label:'Bugs critiques', icon:'ti-alert-triangle', kind:'bugsCritical' },
-    { id:'fixes', label:'Corrections', icon:'ti-circle-check', desc:"Corrections livrées, liées à leur version." },
-    { id:'versions', label:'Versions', icon:'ti-versions', desc:"Bugs corrigés par version." },
-    { id:'incidents', label:'Incidents', icon:'ti-alert-octagon', desc:"Incidents de production plus larges." },
-    { id:'history', label:'Historique', icon:'ti-history', desc:"Historique complet des bugs." },
-    { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Niveaux de gravité, notifications." },
+    { id:'versions', label:'Versions livrées', icon:'ti-versions', kind:'bugsReleases' },
+    { id:'history', label:'Historique', icon:'ti-history', kind:'bugsHistory' },
   ]},
   { id:'finance', label:'Finances', group:"🏢 Pilotage de l'entreprise", icon:'ti-currency-euro', sections:[
     { id:'fin-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', kind:'finDashboard' },
@@ -1161,9 +1161,9 @@ const MODULES = [
     { id:'settings', label:'Paramètres', icon:'ti-settings', kind:'finSettings' },
   ]},
   { id:'team', label:'Équipe & ressources', icon:'ti-users', sections:[
-    { id:'people', label:'Personnes', icon:'ti-users', desc:"Freelances, prestataires et collaborateurs." },
-    { id:'capacity', label:'Capacité', icon:'ti-chart-bar', desc:"Charge de travail et disponibilités." },
-    { id:'tools', label:'Outils & abonnements', icon:'ti-tools', desc:"Logiciels utilisés et coûts associés." },
+    { id:'people', label:'Personnes', icon:'ti-users', kind:'teamPeople' },
+    { id:'capacity', label:'Recrutement', icon:'ti-user-plus', kind:'teamRecrut' },
+    { id:'tools', label:'Outils & abonnements', icon:'ti-tools', kind:'teamTools' },
   ]},
   { id:'competitor', label:'Veille concurrentielle', icon:'ti-eye', sections:[
     { id:'cw-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', kind:'cwDashboard' },
@@ -1176,15 +1176,10 @@ const MODULES = [
     { id:'news', label:'Actualités', icon:'ti-news', desc:"Fil d'annonces et de sorties." },
     { id:'opportunities', label:'Opportunités', icon:'ti-bulb', desc:"Faiblesses à exploiter." },
   ]},
-  { id:'ai', label:'Centre IA', icon:'ti-robot', sections:[
-    { id:'ai-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', desc:"Vue d'ensemble des automatisations actives." },
-    { id:'prompts', label:'Prompts', icon:'ti-message-code', desc:"Bibliothèque de prompts réutilisables." },
-    { id:'agents', label:'Agents IA', icon:'ti-robot', desc:"Agents dédiés à des tâches précises." },
-    { id:'automations', label:'Automatisations', icon:'ti-bolt', desc:"Règles automatiques entre modules." },
-    { id:'content-gen', label:'Génération de contenu', icon:'ti-pencil', desc:"Assistance à la génération de contenu." },
-    { id:'analysis', label:'Analyse', icon:'ti-chart-histogram', desc:"Analyse croisée entre modules." },
-    { id:'library', label:'Bibliothèque', icon:'ti-books', desc:"Ressources IA de référence." },
-    { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Connexions aux modèles IA." },
+  { id:'ai', label:'Centre IA', icon:'ti-brain', sections:[
+    { id:'tools', label:'Outils IA', icon:'ti-tools', kind:'aiTools' },
+    { id:'prompts', label:'Prompts', icon:'ti-bulb', kind:'aiPrompts' },
+    { id:'usages', label:'Usages & limites', icon:'ti-brain', kind:'aiUsages' },
   ]},
   { id:'launch', label:'Gestion des lancements', icon:'ti-rocket', sections:[
     { id:'launches', label:'Lancements', icon:'ti-rocket', kind:'launchList' },
@@ -1235,7 +1230,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v54';
+const APP_VERSION = 'v55';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1504,6 +1499,14 @@ function panelTemplate(moduleId, s){
     case 'launchTracking': return `<div class="page-head"><div><h1>Résultats</h1><p class="subtitle">Ce que le lancement a produit</p></div></div><div id="${p}-trackingContent"></div>`;
     case 'okrObjectives': return `<div class="page-head"><div><h1>Objectifs &amp; résultats clés</h1><p class="subtitle">Ce que vous visez ce trimestre, mesuré sur les vraies données</p></div></div><div id="${p}-objectivesContent"></div>`;
     case 'okrReview': return `<div class="page-head"><div><h1>Revues</h1><p class="subtitle">Figer l'avancement pour pouvoir le comparer plus tard</p></div></div><div id="${p}-reviewContent"></div>`;
+    case 'teamPeople': return `<div class="page-head"><div><h1>Personnes</h1><p class="subtitle">Qui fait quoi, et ce que ça coûte chaque mois</p></div></div><div id="${p}-peopleContent"></div>`;
+    case 'teamRecrut': return `<div class="page-head"><div><h1>Recrutement</h1><p class="subtitle">Les postes à pourvoir avant le lancement</p></div></div><div id="${p}-capacityContent"></div>`;
+    case 'teamTools': return `<div class="page-head"><div><h1>Outils &amp; abonnements</h1><p class="subtitle">Ce que vous payez chaque mois pour faire tourner l'activité</p></div></div><div id="${p}-toolsContent"></div>`;
+    case 'bugsReleases': return `<div class="page-head"><div><h1>Versions livrées</h1><p class="subtitle">Ce que l'agence a livré, et ce qui reste avant la mise en production</p></div></div><div id="${p}-versionsContent"></div>`;
+    case 'bugsHistory': return `<div class="page-head"><div><h1>Historique</h1><p class="subtitle">Les bugs résolus</p></div></div><div id="${p}-historyContent"></div>`;
+    case 'aiTools': return `<div class="page-head"><div><h1>Outils IA</h1><p class="subtitle">Ce que vous utilisez, ce que vous avez écarté, et pourquoi</p></div></div><div id="${p}-toolsContent"></div>`;
+    case 'aiPrompts': return `<div class="page-head"><div><h1>Prompts</h1><p class="subtitle">Ceux qui ont donné un bon résultat, prêts à réutiliser</p></div></div><div id="${p}-promptsContent"></div>`;
+    case 'aiUsages': return `<div class="page-head"><div><h1>Usages &amp; limites</h1><p class="subtitle">Où l'IA est dans votre travail, et où elle ne doit pas être</p></div></div><div id="${p}-usagesContent"></div>`;
     case 'finDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Combien j'ai, combien je brûle, combien de temps je tiens</p></div></div><div id="${p}-dashboardContent"></div>`;
     case 'finRevenue': return `<div class="page-head"><div><h1>Revenus</h1><p class="subtitle">Abonnements lus depuis les clients gagnés, plus les revenus ponctuels</p></div></div><div id="${p}-revenueContent"></div>`;
     case 'finExpenses': return `<div class="page-head"><div><h1>Dépenses</h1><p class="subtitle">Charges d'exploitation — la seule saisie financière de TigerHub</p></div></div><div id="${p}-expensesContent"></div>`;
@@ -1591,6 +1594,421 @@ function closeModal(){ document.getElementById('modalOverlay').classList.remove(
 document.getElementById('modalClose').addEventListener('click', closeModal);
 
 /* ================= DASHBOARD ================= */
+/* ================= ÉQUIPE & RESSOURCES =================
+   Qui fait quoi, ce que ça coûte, et ce qu'il reste à recruter.
+   Les commerciaux ne sont pas ressaisis : ils viennent de Prospection. */
+
+const PERSON_TYPES = ['Fondatrice','Prestataire','Freelance','Stagiaire','Partenaire'];
+const PERSON_STATUSES = ['Actif','En pause','À recruter','Terminé'];
+const PEOPLE = [
+  { id:'pp1', nom:'Sophie', role:'Fondatrice', type:'Fondatrice', statut:'Actif',
+    depuis:'2026-01-01', cout:0, frequence:null, lieu:'Hô Chi Minh-Ville',
+    fait:"Produit, marketing, commercial, finances — tout ce qui n'est pas délégué.",
+    contact:'—' },
+  { id:'pp2', nom:'Jonathan', role:'Relais projet', type:'Partenaire', statut:'Actif',
+    depuis:'2026-09-01', cout:0, frequence:null, lieu:'France',
+    fait:"Suit les échanges avec l'agence de développement : questions, validations, points d'avancement.",
+    contact:'—' },
+  { id:'pp3', nom:'Agence de développement', role:'Développement TigerFlow', type:'Prestataire', statut:'Actif',
+    depuis:'2026-01-01', cout:2800, frequence:'Mensuelle', lieu:'Vietnam',
+    fait:"Développe et maintient TigerFlow. Corrections de conformité et recette avant la mise en production.",
+    contact:'—' },
+  { id:'pp4', nom:'Graphiste', role:'Identité visuelle', type:'Prestataire', statut:'Terminé',
+    depuis:'2026-11-01', cout:450, frequence:'Ponctuelle', lieu:'—',
+    fait:"Vectorisation du logo et déclinaisons du pack de marque.", contact:'—' },
+];
+/* Postes à pourvoir — ce qui doit être fait avant janvier */
+const RECRUTEMENTS = [
+  { id:'rc1', poste:'Stagiaire vidéo', statut:'À lancer', debut:'2027-01-15', duree:'6 mois',
+    gratification:650, lieu:'France — non présentiel, tournages à Paris et en Île-de-France',
+    mission:"Filmer et monter les vidéos : techniciens sur le terrain, démonstrations du logiciel, témoignages.",
+    attendu:"Des vraies images, pas d'illustrations génériques. Fond clair, action lisible.",
+    etapes:[{e:"Rédiger l'offre",f:false},{e:"Publier sur les plateformes de stage",f:false},
+            {e:"Trier les candidatures",f:false},{e:"Entretiens",f:false},{e:"Convention de stage",f:false}] },
+  { id:'rc2', poste:'Stagiaire marketing', statut:'À lancer', debut:'2027-01-15', duree:'6 mois',
+    gratification:650, lieu:'France — non présentiel',
+    mission:"Animer les trois pages sociales : calendrier éditorial, rédaction, publication, réponses aux commentaires.",
+    attendu:"Ne gère pas les budgets publicitaires. Ne lance rien sans validation.",
+    etapes:[{e:"Rédiger l'offre",f:false},{e:"Publier sur les plateformes de stage",f:false},
+            {e:"Trier les candidatures",f:false},{e:"Entretiens",f:false},{e:"Convention de stage",f:false}] },
+];
+const RECRUT_STATUSES = ['À lancer','Offre publiée','Candidatures reçues','Entretiens','Choisi','Abandonné'];
+
+/* Outils payants — alimentent la catégorie « Outils & abonnements » des Finances */
+const TOOLS = [
+  { id:'tl1', nom:'Hébergement & base de données', usage:"Faire tourner TigerFlow", cout:180, frequence:'Mensuelle', categorie:'infra', statut:'Actif', critique:true },
+  { id:'tl2', nom:'Envoi d\'emails', usage:"Campagnes et emails transactionnels", cout:40, frequence:'Mensuelle', categorie:'outils', statut:'Actif', critique:false },
+  { id:'tl3', nom:'Design & visuels', usage:"Visuels des posts et de la landing", cout:35, frequence:'Mensuelle', categorie:'outils', statut:'Actif', critique:false },
+  { id:'tl4', nom:'Assistants IA', usage:"Rédaction, analyse, code", cout:45, frequence:'Mensuelle', categorie:'outils', statut:'Actif', critique:true },
+  { id:'tl5', nom:'Nom de domaine', usage:"tigerflow.io", cout:20, frequence:'Annuelle', categorie:'outils', statut:'Actif', critique:true },
+  { id:'tl6', nom:'Génération de voix', usage:"Voix off des vidéos", cout:25, frequence:'Mensuelle', categorie:'outils', statut:'Abandonné', critique:false },
+];
+const TOOL_STATUSES = ['Actif','À tester','Abandonné'];
+
+function peopleActives(){ return PEOPLE.filter(p=>p.statut==='Actif'); }
+function coutMensuelEquipe(){
+  return PEOPLE.filter(p=>p.statut==='Actif' && p.frequence==='Mensuelle').reduce((s,p)=>s+p.cout,0)
+       + RECRUTEMENTS.reduce((s,r)=>s+(r.gratification||0),0);
+}
+function coutMensuelOutils(){
+  return TOOLS.filter(t=>t.statut==='Actif').reduce((s,t)=>s+(t.frequence==='Annuelle'?t.cout/12:t.cout),0);
+}
+/* Écart entre les outils listés ici et ce qui est saisi dans Finances */
+function ecartOutilsFinances(){
+  const ici = TOOLS.filter(t=>t.statut==='Actif' && t.categorie==='outils')
+    .reduce((s,t)=>s+(t.frequence==='Annuelle'?t.cout/12:t.cout),0);
+  const fin = EXPENSES.filter(e=>e.categorie==='outils' && e.type==='Récurrente' && expenseActiveAt(e,0))
+    .reduce((s,e)=>s+chargeMensuelle(e),0);
+  return { ici:Math.round(ici), finances:Math.round(fin), ecart:Math.round(ici-fin) };
+}
+function setPerson(id, champ, val){
+  const p = PEOPLE.find(x=>x.id===id); if(!p) return;
+  p[champ] = (champ==='cout') ? Number(val)||0 : val;
+  renderTeamAll(); renderFinanceAll();
+}
+function setTool(id, champ, val){
+  const t = TOOLS.find(x=>x.id===id); if(!t) return;
+  t[champ] = (champ==='cout') ? Number(val)||0 : val;
+  renderTeamAll();
+}
+function setRecrut(id, champ, val){
+  const r = RECRUTEMENTS.find(x=>x.id===id); if(!r) return;
+  r[champ] = (champ==='gratification') ? Number(val)||0 : val;
+  renderTeamAll();
+}
+function toggleRecrutEtape(id, i){
+  const r = RECRUTEMENTS.find(x=>x.id===id); if(!r || !r.etapes[i]) return;
+  r.etapes[i].f = !r.etapes[i].f;
+  const faites = r.etapes.filter(e=>e.f).length;
+  if(faites === r.etapes.length) r.statut = 'Choisi';
+  else if(faites >= 3) r.statut = 'Entretiens';
+  else if(faites >= 1 && r.statut === 'À lancer') r.statut = 'Offre publiée';
+  renderTeamAll();
+}
+
+function renderTeamPeople(){
+  const el = document.getElementById('team-peopleContent'); if(!el) return;
+  const actifs = peopleActives();
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-users')}</div>
+        <div class="val">${actifs.length}</div><div class="label">Personnes actives</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-briefcase')}</div>
+        <div class="val">${SALES_REPS.length}</div><div class="label">Commerciaux · Prospection</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(coutMensuelEquipe())}</div><div class="label">Coût mensuel</div></div>
+      <div class="stat-card ${RECRUTEMENTS.filter(r=>r.statut!=='Choisi').length?'orange':'green'}"><div class="stat-card-icon">${ic('ti-user-plus')}</div>
+        <div class="val">${RECRUTEMENTS.filter(r=>r.statut!=='Choisi').length}</div><div class="label">Postes à pourvoir</div></div>
+    </div>
+
+    <p class="section-label">L'équipe</p>
+    <table class="data-table"><thead><tr><th>Personne</th><th>Rôle</th><th>Type</th><th>Lieu</th><th>Coût</th><th>Statut</th></tr></thead><tbody>
+      ${PEOPLE.map(p=>`<tr style="${p.statut==='Terminé'?'opacity:.55':''}">
+        <td><div class="dt-title">${esc(p.nom)}</div><div class="dt-sub">${esc(p.fait)}</div></td>
+        <td>${esc(p.role)}</td>
+        <td><span class="badge gray">${esc(p.type)}</span></td>
+        <td style="font-size:12px;color:var(--th-text-2)">${esc(p.lieu)}</td>
+        <td>${p.cout?`<b>${eur(p.cout)}</b><div style="font-size:11px;color:var(--th-text-3)">${esc(p.frequence||'')}</div>`:'<span style="color:var(--th-text-3)">—</span>'}</td>
+        <td><select class="status-select" onchange="setPerson('${p.id}','statut',this.value)">
+          ${PERSON_STATUSES.map(s=>`<option ${p.statut===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}
+    </tbody></table>
+
+    <p class="section-label" style="margin-top:26px">Commerciaux</p>
+    <div class="alert opp" style="margin-bottom:14px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Les commerciaux sont <b>gérés dans Prospection commerciale</b>, avec leurs zones, leurs portefeuilles et leurs commissions. Ils ne se saisissent pas ici.
+        <span class="obj-link" onclick="goTo('sales','reps')">Les ouvrir →</span></div></div>
+    <table class="data-table"><thead><tr><th>Commercial</th><th>Rôle</th><th>Zone</th><th>Clients gagnés</th><th>Commissions dues</th></tr></thead><tbody>
+      ${SALES_REPS.map(r=>{ const dues = COMMISSIONS.filter(c=>c.repId===r.id && ['Acquise','À payer'].includes(c.statut)).reduce((s,c)=>s+c.montant,0);
+        return `<tr onclick="goTo('sales','reps')" style="cursor:pointer">
+          <td><div style="display:flex;align-items:center;gap:9px">
+            <span class="pc-avatar" style="background:${repColor(r.id)};width:26px;height:26px;font-size:10px">${esc(repInitials(r.id))}</span>
+            <span class="dt-title">${esc(r.nom)}</span></div></td>
+          <td>${esc(r.role)}</td><td>${esc(r.zone)}</td>
+          <td>${WON_CLIENTS.filter(c=>c.repId===r.id).length}</td>
+          <td style="font-weight:700;color:${dues?'var(--th-purple)':'inherit'}">${eur(dues)}</td></tr>`; }).join('')}
+    </tbody></table>
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',16)}<span>Vous ne voulez plus gérer de salariés : tout le monde est <b>prestataire, freelance ou stagiaire</b>. Le coût mensuel reflète ce choix.</span></div>`;
+}
+
+function renderTeamRecrut(){
+  const el = document.getElementById('team-capacityContent'); if(!el) return;
+  const l = prochainLancement();
+  el.innerHTML = `
+    ${RECRUTEMENTS.some(r=>r.statut==='À lancer') && l ? `<div class="alert warn" style="margin-bottom:16px">
+      <div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>Les stages démarrent le 15 janvier</b> et aucune offre n'est encore publiée. Le recrutement prend trois à quatre semaines : c'est à lancer maintenant.</div></div>`:''}
+
+    ${RECRUTEMENTS.map(r=>{
+      const faites = r.etapes.filter(e=>e.f).length;
+      const j = joursAvant(r.debut);
+      return `<div class="card">
+        <div class="card-header">
+          <div class="card-title">${ic('ti-user-plus',17)}<span>${esc(r.poste)}</span></div>
+          <div style="display:flex;gap:9px;align-items:center">
+            <span class="badge ${j<30?'red':'gray'}">${j>=0?`dans ${j} jours`:'date passée'}</span>
+            <select class="status-select" onchange="setRecrut('${r.id}','statut',this.value)">
+              ${RECRUT_STATUSES.map(s=>`<option ${r.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+
+        <div style="display:flex;gap:26px;flex-wrap:wrap;margin-bottom:16px;font-size:12.5px">
+          <div><div style="color:var(--th-text-3);font-size:11px;font-weight:800;text-transform:uppercase">Début</div>
+            <b>${new Date(r.debut+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b></div>
+          <div><div style="color:var(--th-text-3);font-size:11px;font-weight:800;text-transform:uppercase">Durée</div><b>${esc(r.duree)}</b></div>
+          <div><div style="color:var(--th-text-3);font-size:11px;font-weight:800;text-transform:uppercase">Gratification</div>
+            <div style="display:flex;align-items:center;gap:5px"><input class="stat-input" type="number" value="${r.gratification}" style="width:74px" onchange="setRecrut('${r.id}','gratification',this.value)"><span>€/mois</span></div></div>
+        </div>
+
+        <div style="font-size:12.5px;line-height:1.75;margin-bottom:10px"><b>Mission.</b> ${esc(r.mission)}</div>
+        <div style="font-size:12.5px;line-height:1.75;color:var(--th-text-2);padding:11px 13px;background:var(--th-bg-alt);border-radius:11px;margin-bottom:16px">
+          ${ic('ti-alert-triangle',14)} ${esc(r.attendu)}</div>
+
+        <div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:9px">Étapes · ${faites}/${r.etapes.length}</div>
+        ${r.etapes.map((e,i)=>`<div style="display:flex;align-items:center;gap:11px;padding:7px 0;cursor:pointer" onclick="toggleRecrutEtape('${r.id}',${i})">
+          <div class="check-dot" style="${e.f?'background:var(--th-green);border-color:var(--th-green);color:#fff':''}">${e.f?ic('ti-circle-check',11):''}</div>
+          <span style="font-size:12.5px;${e.f?'color:var(--th-text-3);text-decoration:line-through':''}">${esc(e.e)}</span></div>`).join('')}
+      </div>`;
+    }).join('')}
+
+    <div class="hint-bar">${ic('ti-link',16)}<span>La gratification des deux stages apparaît déjà dans <b>Finances</b> comme charge à venir à partir de janvier.
+      <span class="obj-link" onclick="goTo('finance','expenses')">Voir les charges →</span></span></div>`;
+}
+
+function renderTeamTools(){
+  const el = document.getElementById('team-toolsContent'); if(!el) return;
+  const ec = ecartOutilsFinances();
+  const actifs = TOOLS.filter(t=>t.statut==='Actif');
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-tools')}</div>
+        <div class="val">${actifs.length}</div><div class="label">Outils actifs</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(coutMensuelOutils())}</div><div class="label">Coût mensuel</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-chart-line')}</div>
+        <div class="val">${eur(coutMensuelOutils()*12)}</div><div class="label">Coût annuel</div></div>
+      <div class="stat-card ${actifs.filter(t=>t.critique).length?'orange':''}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${actifs.filter(t=>t.critique).length}</div><div class="label">Critiques</div></div>
+    </div>
+
+    ${ec.ecart !== 0 ? `<div class="alert warn" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>Écart de ${eur(Math.abs(ec.ecart))} avec Finances.</b> Vos outils listés ici coûtent ${eur(ec.ici)} par mois, mais la ligne « Outils & abonnements » des dépenses en déclare ${eur(ec.finances)}.
+        <span class="obj-link" onclick="goTo('finance','expenses')">Vérifier les charges →</span></div></div>`
+    : `<div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-circle-check',14)}</div>
+      <div class="alert-text">Les outils listés ici correspondent exactement à la ligne « Outils & abonnements » des dépenses.</div></div>`}
+
+    <table class="data-table"><thead><tr><th>Outil</th><th>À quoi il sert</th><th>Coût</th><th>Fréquence</th><th>Critique</th><th>Statut</th></tr></thead><tbody>
+      ${TOOLS.map(t=>`<tr style="${t.statut==='Abandonné'?'opacity:.55':''}">
+        <td class="dt-title">${esc(t.nom)}</td>
+        <td style="font-size:12px;color:var(--th-text-2)">${esc(t.usage)}</td>
+        <td><div style="display:flex;align-items:center;gap:5px">
+          <input class="stat-input" type="number" value="${t.cout}" style="width:70px" onchange="setTool('${t.id}','cout',this.value)"><span>€</span></div></td>
+        <td style="font-size:12px">${esc(t.frequence)}</td>
+        <td>${t.critique?`<span class="badge" style="background:var(--th-orange-bg);color:var(--th-orange)">Critique</span>`:'<span style="color:var(--th-text-3)">—</span>'}</td>
+        <td><select class="status-select" onchange="setTool('${t.id}','statut',this.value)">
+          ${TOOL_STATUSES.map(s=>`<option ${t.statut===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}
+      <tr style="background:var(--th-bg-alt);font-weight:800"><td colspan="2">Total mensuel des outils actifs</td>
+        <td colspan="4">${eur(coutMensuelOutils())}</td></tr>
+    </tbody></table>
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',16)}<span>Un outil <b>critique</b> arrête quelque chose s'il tombe. C'est la liste à surveiller avant de résilier quoi que ce soit pour économiser.</span></div>`;
+}
+
+function renderTeamAll(){ renderTeamPeople(); renderTeamRecrut(); renderTeamTools(); }
+
+/* ================= SUPPORT & BUGS — versions et historique ================= */
+const RELEASES = [
+  { id:'rl1', version:'MVP 1.0', date:'2026-09-15', statut:'Livrée', par:'Agence',
+    contenu:"Première version complète : interventions, planning, clients, devis, factures.", bugsCorriges:0 },
+  { id:'rl2', version:'1.1 — Conformité', date:'2027-01-10', statut:'En cours', par:'Agence',
+    contenu:"SIREN sur les PDF, remplacement du terme « proforma », mentions obligatoires.", bugsCorriges:0 },
+  { id:'rl3', version:'1.2 — Mise en production', date:'2027-01-28', statut:'Prévue', par:'Agence',
+    contenu:"Corrections de recette, paiement en ligne testé, sauvegardes actives.", bugsCorriges:0 },
+];
+const RELEASE_STATUSES = ['Prévue','En cours','En recette','Livrée','Reportée'];
+function setRelease(id, champ, val){
+  const r = RELEASES.find(x=>x.id===id); if(!r) return;
+  r[champ] = val; renderBugsReleases();
+}
+function renderBugsReleases(){
+  const el = document.getElementById('bugs-versionsContent'); if(!el) return;
+  const l = prochainLancement();
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Les versions sont livrées par <b>l'agence de développement</b>. C'est la liste à passer en revue avec Jonathan.
+        <span class="obj-link" onclick="goTo('team','people')">Voir l'équipe →</span></div></div>
+    ${RELEASES.map(r=>{
+      const j = joursAvant(r.date);
+      const avantLancement = l && new Date(r.date) <= new Date(l.date);
+      return `<div class="card" style="${r.statut==='En cours'?'border-left:3px solid var(--th-orange)':''}">
+        <div class="card-header"><div class="card-title">${ic('ti-versions',17)}<span>${esc(r.version)}</span></div>
+          <div style="display:flex;gap:9px;align-items:center">
+            ${avantLancement && r.statut!=='Livrée'?`<span class="badge" style="background:var(--th-orange-bg);color:var(--th-orange)">Avant le lancement</span>`:''}
+            <select class="status-select" onchange="setRelease('${r.id}','statut',this.value)">
+              ${RELEASE_STATUSES.map(s=>`<option ${r.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:12.5px;margin-bottom:12px">
+          <span>${ic('ti-calendar',13)} ${new Date(r.date+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</span>
+          <span style="color:${j<0?'var(--th-text-3)':j<15?'var(--th-orange)':'var(--th-text-2)'}">${j>=0?`dans ${j} jours`:`il y a ${-j} jours`}</span>
+          <span>${ic('ti-users',13)} ${esc(r.par)}</span></div>
+        <div style="font-size:12.5px;line-height:1.75;color:var(--th-text-2)">${esc(r.contenu)}</div>
+      </div>`;
+    }).join('')}`;
+}
+function renderBugsHistory(){
+  const el = document.getElementById('bugs-historyContent'); if(!el) return;
+  const fermes = bugs.filter(b=>b.status!=='Ouvert');
+  el.innerHTML = fermes.length ? `
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card green"><div class="val">${fermes.length}</div><div class="label">Bugs résolus</div></div>
+      <div class="stat-card"><div class="val">${bugs.filter(b=>b.status==='Ouvert').length}</div><div class="label">Encore ouverts</div></div>
+      <div class="stat-card blue"><div class="val">${RELEASES.filter(r=>r.statut==='Livrée').length}</div><div class="label">Versions livrées</div></div>
+    </div>
+    <table class="data-table"><thead><tr><th>Bug</th><th>Gravité</th><th>Statut</th></tr></thead><tbody>
+      ${fermes.map(b=>`<tr><td class="dt-title">${esc(b.title)}</td>
+        <td><span class="badge ${b.severity==='Critique'?'red':'gray'}">${esc(b.severity)}</span></td>
+        <td><span class="badge green">${esc(b.status)}</span></td></tr>`).join('')}
+    </tbody></table>`
+  : `<div class="empty">${ic('ti-history',24)}Aucun bug résolu pour l'instant. L'historique se remplira à mesure des corrections.</div>`;
+}
+
+/* ================= CENTRE IA =================
+   Ce que l'IA fait réellement pour vous, ce qu'elle coûte, et surtout
+   ce que vous avez essayé puis écarté — pour ne pas le refaire. */
+const AI_TOOLS = [
+  { id:'ai1', nom:'Assistant de rédaction et d\'analyse', usage:"Rédaction des posts, analyse, code du prototype",
+    cout:45, frequence:'Mensuelle', verdict:'Gardé', note:"Usage quotidien, sur tous les sujets." },
+  { id:'ai2', nom:'Génération de vidéo avec avatar', usage:"Vidéo de présentation avec mon image",
+    cout:0, frequence:'Ponctuelle', verdict:'Écarté', note:"La vidéo de présentation sera refaite en vraie vidéo, sans IA." },
+  { id:'ai3', nom:'Clonage de voix', usage:"Voix off des vidéos de démonstration",
+    cout:25, frequence:'Mensuelle', verdict:'Écarté', note:"Rendu trop robotique. Ma vraie voix enregistrée est meilleure." },
+  { id:'ai4', nom:'Génération d\'images', usage:"Visuels des posts et illustrations",
+    cout:0, frequence:'Ponctuelle', verdict:'À l\'essai', note:"Fait « fake » sur les sujets métier. De vraies photos marchent mieux." },
+];
+const AI_VERDICTS = ['À l\'essai','Gardé','Écarté'];
+const AI_PROMPTS = [
+  { id:'pr1', titre:"Post réseau social — conseil métier", usage:'Marketing', fois:3,
+    texte:"Rédige un post pour des entreprises de dépannage d'urgence sur [SUJET]. Trois conseils concrets, tirés du terrain, pas de généralités. Termine par une question ouverte aux professionnels. Trois versions : LinkedIn long, Facebook avec une accroche, Instagram court.",
+    note:"Celui qui a servi pour le post « facture impayée » et le post « planning »." },
+  { id:'pr2', titre:"Adapter un post aux trois réseaux", usage:'Marketing', fois:2,
+    texte:"Voici un texte LinkedIn : [TEXTE]. Décline-le pour Facebook (accroche plus directe, ton conversationnel) et Instagram (court, une seule idée forte). Garde le même fond, change le rythme.",
+    note:"Évite de réécrire trois fois la même chose." },
+  { id:'pr3', titre:"Analyser un concurrent", usage:'Veille', fois:1,
+    texte:"Analyse [CONCURRENT] pour un logiciel de gestion d'interventions destiné aux TPE du dépannage. Positionnement, tarifs affichés, fonctionnalités mises en avant, ce qui manque. Conclus sur ce que je peux faire différemment.",
+    note:"Utilisé pour Stann et InterFast." },
+  { id:'pr4', titre:"Rédiger une offre de stage", usage:'Recrutement', fois:0,
+    texte:"Rédige une offre de stage de 6 mois en [DOMAINE] pour une jeune société de logiciel, en télétravail depuis la France. Mission concrète, ce qu'on attend, ce qu'on n'attend pas. Ton direct, sans jargon RH.",
+    note:"Pour les deux stages de janvier." },
+];
+const AI_USAGES = [
+  { id:'us1', domaine:'Marketing', quoi:"Rédaction des posts des trois réseaux", etat:'En place',
+    gain:"Trois textes adaptés au lieu d'un seul recopié.", limite:"Le fond vient toujours du terrain, pas de l'IA." },
+  { id:'us2', domaine:'Produit', quoi:"Prototype TigerHub construit avec l'IA", etat:'En place',
+    gain:"Un outil complet sans développeur.", limite:"Ne remplace pas le développement de TigerFlow lui-même." },
+  { id:'us3', domaine:'Vidéo', quoi:"Voix off et avatar générés", etat:'Abandonné',
+    gain:"—", limite:"Rendu trop artificiel. Repassé à de vraies images et ma vraie voix." },
+  { id:'us4', domaine:'Veille', quoi:"Analyse des concurrents", etat:'Ponctuel',
+    gain:"Une lecture structurée en quelques minutes.", limite:"À recouper : l'IA ne connaît pas les tarifs réels." },
+  { id:'us5', domaine:'Commercial', quoi:"Scripts d'appel et réponses aux objections", etat:'À tester',
+    gain:"—", limite:"À confronter au terrain avant de le donner aux commerciaux." },
+];
+const AI_USAGE_STATES = ['À tester','Ponctuel','En place','Abandonné'];
+
+function coutIA(){ return AI_TOOLS.filter(t=>t.verdict==='Gardé').reduce((s,t)=>s+(t.frequence==='Mensuelle'?t.cout:0),0); }
+function setAiTool(id, champ, val){
+  const t = AI_TOOLS.find(x=>x.id===id); if(!t) return;
+  t[champ] = (champ==='cout') ? Number(val)||0 : val; renderAiAll();
+}
+function setAiUsage(id, champ, val){
+  const u = AI_USAGES.find(x=>x.id===id); if(!u) return;
+  u[champ] = val; renderAiAll();
+}
+function copyPrompt(id){
+  const p = AI_PROMPTS.find(x=>x.id===id); if(!p) return;
+  p.fois = (p.fois||0) + 1;
+  if(navigator.clipboard) navigator.clipboard.writeText(p.texte).catch(()=>{});
+  renderAiAll();
+}
+function addPrompt(){
+  const titre = prompt("Titre du prompt :"); if(!titre || !titre.trim()) return;
+  const texte = prompt("Le prompt lui-même :"); if(!texte || !texte.trim()) return;
+  AI_PROMPTS.unshift({ id:'pr_'+Date.now(), titre:titre.trim(), usage:'Autre', fois:0, texte:texte.trim(), note:'' });
+  renderAiAll();
+}
+
+function renderAiTools(){
+  const el = document.getElementById('ai-toolsContent'); if(!el) return;
+  const gardes = AI_TOOLS.filter(t=>t.verdict==='Gardé');
+  const ecartes = AI_TOOLS.filter(t=>t.verdict==='Écarté');
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${gardes.length}</div><div class="label">Outils gardés</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-flask')}</div>
+        <div class="val">${AI_TOOLS.filter(t=>t.verdict==="À l'essai").length}</div><div class="label">À l'essai</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-circle-x')}</div>
+        <div class="val">${ecartes.length}</div><div class="label">Écartés</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(coutIA())}</div><div class="label">Coût mensuel</div></div>
+    </div>
+
+    <table class="data-table"><thead><tr><th>Outil</th><th>À quoi il sert</th><th>Coût</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody>
+      ${AI_TOOLS.map(t=>`<tr style="${t.verdict==='Écarté'?'opacity:.6':''}">
+        <td class="dt-title">${esc(t.nom)}</td>
+        <td style="font-size:12px;color:var(--th-text-2)">${esc(t.usage)}</td>
+        <td><div style="display:flex;align-items:center;gap:5px">
+          <input class="stat-input" type="number" value="${t.cout}" style="width:66px" onchange="setAiTool('${t.id}','cout',this.value)"><span>€</span></div></td>
+        <td><select class="status-select" onchange="setAiTool('${t.id}','verdict',this.value)">
+          ${AI_VERDICTS.map(v=>`<option ${t.verdict===v?'selected':''}>${v}</option>`).join('')}</select></td>
+        <td style="font-size:12px;color:var(--th-text-2);max-width:320px">${esc(t.note)}</td></tr>`).join('')}
+    </tbody></table>
+
+    ${ecartes.length?`<div class="alert warn" style="margin-top:16px"><div class="alert-icon">${ic('ti-circle-x',14)}</div>
+      <div class="alert-text"><b>${ecartes.length} outils écartés, et la raison est notée.</b> C'est ce qui évite de les retester dans trois mois en ayant oublié pourquoi ils ne convenaient pas.</div></div>`:''}`;
+}
+
+function renderAiPrompts(){
+  const el = document.getElementById('ai-promptsContent'); if(!el) return;
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin:0;max-width:680px">
+        Les prompts qui ont donné un bon résultat. Les réécrire de mémoire fait perdre du temps et donne des sorties moins bonnes.</p>
+      <button class="add-btn" onclick="addPrompt()">${ic('ti-plus',14)} Ajouter</button></div>
+    ${AI_PROMPTS.map(p=>`<div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-bulb',17)}<span>${esc(p.titre)}</span></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="badge gray">${esc(p.usage)}</span>
+          ${p.fois?`<span class="badge blue">utilisé ${p.fois}×</span>`:''}
+          <button class="qa-btn" style="padding:5px 11px;font-size:11.5px" onclick="copyPrompt('${p.id}')">${ic('ti-copy',13)} Copier</button></div></div>
+      <div class="prompt-box">${esc(p.texte)}</div>
+      ${p.note?`<div style="font-size:12px;color:var(--th-text-3);margin-top:10px">${ic('ti-bulb',13)} ${esc(p.note)}</div>`:''}
+    </div>`).join('')}`;
+}
+
+function renderAiUsages(){
+  const el = document.getElementById('ai-usagesContent'); if(!el) return;
+  const enPlace = AI_USAGES.filter(u=>u.etat==='En place');
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="val">${enPlace.length}</div><div class="label">En place</div></div>
+      <div class="stat-card blue"><div class="val">${AI_USAGES.filter(u=>u.etat==='Ponctuel').length}</div><div class="label">Ponctuels</div></div>
+      <div class="stat-card orange"><div class="val">${AI_USAGES.filter(u=>u.etat==='À tester').length}</div><div class="label">À tester</div></div>
+      <div class="stat-card red"><div class="val">${AI_USAGES.filter(u=>u.etat==='Abandonné').length}</div><div class="label">Abandonnés</div></div>
+    </div>
+    ${AI_USAGES.map(u=>`<div class="card" style="${u.etat==='Abandonné'?'opacity:.7':''}">
+      <div class="card-header"><div class="card-title">${ic('ti-brain',17)}<span>${esc(u.quoi)}</span></div>
+        <div style="display:flex;gap:9px;align-items:center">
+          <span class="badge gray">${esc(u.domaine)}</span>
+          <select class="status-select" onchange="setAiUsage('${u.id}','etat',this.value)">
+            ${AI_USAGE_STATES.map(s=>`<option ${u.etat===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+      <div class="grid-2" style="gap:14px">
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Ce que ça apporte</div>
+          <div style="font-size:12.5px;line-height:1.7;color:var(--th-text-2)">${esc(u.gain)}</div></div>
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">La limite</div>
+          <div style="font-size:12.5px;line-height:1.7;color:var(--th-text-2)">${esc(u.limite)}</div></div>
+      </div></div>`).join('')}
+    <div class="hint-bar">${ic('ti-bulb',16)}<span>Noter la <b>limite</b> autant que le gain : c'est ce qui empêche de confier à l'IA ce qu'elle fait mal.</span></div>`;
+}
+
+function renderAiAll(){ renderAiTools(); renderAiPrompts(); renderAiUsages(); }
+
 /* ================= COCKPIT DE LANCEMENT =================
    Accueil, Gestion des lancements, Objectifs & OKR.
    Ces trois modules ne saisissent presque rien : ils lisent Marketing,
@@ -13137,7 +13555,7 @@ async function init(){
 /* Rend tous les modules. Appelé au démarrage et après une reconstruction
    du DOM (changement d'affichage des sections à venir). */
 function refreshAll(){
-  renderCockpitAll(); renderPlanner(); renderIdeaBox();
+  renderCockpitAll(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
   refreshMktgAll();
   renderSalesAll();
   renderFbStats(); renderFeedbacks();
