@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v57** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Success client, Priorités, Secteurs |
 | **v56** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Visibilité fondatrice, Veille, Semaine |
 | **v55** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Équipe & ressources, Centre IA, Versions livrées |
 | **v54** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Cockpit de lancement : Accueil, Lancements, OKR |
@@ -24,6 +25,29 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v57 — 29 décembre 2026
+
+**Success client** (3 → 2 sections) — la frontière avec Prospection est
+posée : « Clients gagnés » répond à « est-ce qu'il démarre bien ? », ici
+on répond à « est-ce qu'il reste ? ». Un score de risque calculé sur six
+règles d'usage, le MRR menacé, et les échéances de renouvellement. La
+section Onboarding a été retirée : elle existait déjà dans Clients gagnés.
+
+**Retours clients** (8 → 3 sections) — une section Priorités qui classe
+les demandes par nombre de votes divisé par l'effort estimé. Sections
+retirées : Votes, Tendances, Suggestions validées, Liens avec Gestion
+produit et Paramètres.
+
+**Évolution du produit** (9 → 3 sections) — une section Secteurs avec la
+vraie feuille de route : dératisation, assainissement, hottes
+professionnelles, nettoyage extrême, chacun avec son périmètre et ce
+qu'il reste à faire. Section Versions retirée : elle doublonnait avec
+Support & Bugs.
+
+**Correction** — la liste des secteurs annonçait encore Plomberie,
+Électricité et Chauffage. Elle correspond maintenant à la feuille de
+route réelle.
 
 ### v56 — 29 décembre 2026
 

@@ -990,6 +990,7 @@ const ICONS = {
 'map':'<polygon points="3,6 9,4 15,6 21,4 21,18 15,20 9,18 3,20"/><line x1="9" y1="4" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="20"/>',
 'message-2':'<path d="M4 5h16v11H8l-4 4z"/>',
 'message-code':'<path d="M4 5h16v11H8l-4 4z"/><polyline points="10,9 8,11 10,13"/><polyline points="14,9 16,11 14,13"/>',
+'mood-smile':'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="currentColor" stroke="none"/><path d="M8.5 14.5a4.5 4.5 0 007 0"/>',
 'messages':'<path d="M3 5h13v8H9l-3 3v-3H3z"/><path d="M10 9h11v8h-4l-3 3v-3h-4z" opacity="0.5"/>',
 'microphone':'<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><line x1="12" y1="18" x2="12" y2="22"/>',
 'news':'<rect x="3" y="4" width="18" height="16" rx="1"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/>',
@@ -1113,28 +1114,16 @@ const MODULES = [
   { id:'pm', label:'Évolution du produit', icon:'ti-tools', sections:[
     { id:'roadmap', label:'Roadmap', icon:'ti-map', kind:'pmRoadmap' },
     { id:'backlog', label:'Backlog', icon:'ti-list-check', kind:'pmBacklog' },
-    { id:'versions', label:'Versions', icon:'ti-versions', desc:"Regrouper par version de TigerFlow." },
-    { id:'features', label:'Fonctionnalités', icon:'ti-puzzle', desc:"Fiches détaillées par fonctionnalité." },
-    { id:'priorities', label:'Priorités', icon:'ti-flag', desc:"Votes clients, effort, impact." },
-    { id:'mockups', label:'Maquettes', icon:'ti-layout-grid', desc:"Maquettes associées à chaque fonctionnalité." },
-    { id:'docs', label:'Documentation', icon:'ti-file-text', desc:"Documentation liée à chaque livraison." },
-    { id:'history', label:'Historique', icon:'ti-history', desc:"Historique des décisions produit." },
-    { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Statuts personnalisés, accès." },
+    { id:'sectors', label:'Secteurs', icon:'ti-building', kind:'pmSectors' },
   ]},
   { id:'feedback', label:'Retours clients', icon:'ti-heart', sections:[
     { id:'fb-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', kind:'fbDashboard' },
     { id:'requests', label:'Toutes les demandes', icon:'ti-messages', kind:'fbRequests' },
-    { id:'votes', label:'Votes', icon:'ti-thumb-up', desc:"Vue triée par nombre de votes." },
-    { id:'trends', label:'Tendances', icon:'ti-trending-up', desc:"Sujets récurrents dans le temps." },
-    { id:'priorities', label:'Priorités', icon:'ti-flag', desc:"Croisement votes / impact." },
-    { id:'validated', label:'Suggestions validées', icon:'ti-circle-check', desc:"Demandes transformées en fonctionnalités." },
-    { id:'pm-link', label:'Liens avec Gestion produit', icon:'ti-link', desc:"Statut roadmap de chaque demande validée." },
-    { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Sources de feedback, seuils d'alerte." },
+    { id:'priorities', label:'Priorités', icon:'ti-list-check', kind:'fbPriorities' },
   ]},
-  { id:'success', label:'Success client', icon:'ti-heart', sections:[
-    { id:'accounts', label:'Comptes clients', icon:'ti-address-book', desc:"Suivi de chaque client actif et de sa santé." },
-    { id:'onboarding', label:'Onboarding', icon:'ti-checklist', desc:"Parcours de démarrage des nouveaux clients." },
-    { id:'retention', label:'Rétention', icon:'ti-trending-up', desc:"Signaux de risque de départ et actions de fidélisation." },
+  { id:'success', label:'Success client', icon:'ti-mood-smile', sections:[
+    { id:'accounts', label:'Santé du portefeuille', icon:'ti-heart', kind:'successHealth' },
+    { id:'retention', label:'Rétention', icon:'ti-repeat', kind:'successRetention' },
   ]},
   { id:'bugs', label:'Support & Bugs', icon:'ti-bug', sections:[
     { id:'sb-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', kind:'bugsDashboard' },
@@ -1220,7 +1209,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v56';
+const APP_VERSION = 'v57';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1504,6 +1493,10 @@ function panelTemplate(moduleId, s){
     case 'cwNews': return `<div class="page-head"><div><h1>Observations</h1><p class="subtitle">Ce que vous relevez chez eux, daté</p></div></div><div id="${p}-newsContent"></div>`;
     case 'cwOpps': return `<div class="page-head"><div><h1>Opportunités</h1><p class="subtitle">Ce qu'ils ne font pas, et ce que vous en faites</p></div></div><div id="${p}-opportunitiesContent"></div>`;
     case 'plannerWeek': return `<div class="page-head"><div><h1>Cette semaine</h1><p class="subtitle">Toutes les échéances des modules, au même endroit</p></div></div><div id="${p}-weekContent"></div>`;
+    case 'fbPriorities': return `<div class="page-head"><div><h1>Priorités</h1><p class="subtitle">Ce qu'il faut construire d'abord : demande contre effort</p></div></div><div id="${p}-prioritiesContent"></div>`;
+    case 'successHealth': return `<div class="page-head"><div><h1>Santé du portefeuille</h1><p class="subtitle">Lesquels de vos clients risquent de partir</p></div></div><div id="${p}-accountsContent"></div>`;
+    case 'successRetention': return `<div class="page-head"><div><h1>Rétention</h1><p class="subtitle">Ce qui se renouvelle, ce qui se perd</p></div></div><div id="${p}-retentionContent"></div>`;
+    case 'pmSectors': return `<div class="page-head"><div><h1>Secteurs</h1><p class="subtitle">Un métier à la fois, avec son vocabulaire et ses obligations</p></div></div><div id="${p}-sectorsContent"></div>`;
     case 'finDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Combien j'ai, combien je brûle, combien de temps je tiens</p></div></div><div id="${p}-dashboardContent"></div>`;
     case 'finRevenue': return `<div class="page-head"><div><h1>Revenus</h1><p class="subtitle">Abonnements lus depuis les clients gagnés, plus les revenus ponctuels</p></div></div><div id="${p}-revenueContent"></div>`;
     case 'finExpenses': return `<div class="page-head"><div><h1>Dépenses</h1><p class="subtitle">Charges d'exploitation — la seule saisie financière de TigerHub</p></div></div><div id="${p}-expensesContent"></div>`;
@@ -2322,6 +2315,247 @@ function renderPlannerWeek(){
 }
 function renderPlannerAll2(){ renderPlannerWeek(); }
 
+/* ================= SUCCESS CLIENT =================
+   Frontière avec Prospection : « Clients gagnés » répond à « est-ce qu'il
+   démarre bien ? ». Ici on répond à « est-ce qu'il reste ? ».
+   Aucun client n'est ressaisi : tout est lu depuis WON_CLIENTS. */
+
+const RISK_RULES = [
+  { id:'r1', libelle:"Aucune connexion depuis plus de 14 jours", poids:30,
+    test:c=>c.derniereConnexion && joursAvant(c.derniereConnexion) < -14 },
+  { id:'r2', libelle:"Onboarding incomplet après le premier mois", poids:25,
+    test:c=>(c.moisPayes||0) >= 1 && c.onboarding && Object.values(c.onboarding).filter(v=>!v).length > 2 },
+  { id:'r3', libelle:"Aucune intervention créée", poids:20,
+    test:c=>c.onboarding && !c.onboarding.intervention },
+  { id:'r4', libelle:"Compte TigerFlow pas encore actif", poids:25,
+    test:c=>c.tigerflow !== 'Actif' },
+  { id:'r5', libelle:"Formation prévue mais non faite", poids:15,
+    test:c=>c.onboarding && c.onboarding.form_plan && !c.onboarding.form_faite },
+  { id:'r6', libelle:"Moins de 3 mois d'ancienneté", poids:10,
+    test:c=>(c.moisPayes||0) < 3 },
+];
+function clientRisques(c){ return RISK_RULES.filter(r=>{ try{ return r.test(c); }catch(e){ return false; } }); }
+function clientScore(c){
+  const total = clientRisques(c).reduce((s,r)=>s+r.poids,0);
+  return Math.min(100, total);
+}
+function clientNiveau(c){
+  const s = clientScore(c);
+  return s >= 60 ? { l:'Élevé', c:'var(--th-red)', b:'var(--th-red-bg)' }
+       : s >= 30 ? { l:'Moyen', c:'var(--th-orange)', b:'var(--th-orange-bg)' }
+       : { l:'Faible', c:'var(--th-green)', b:'var(--th-green-bg)' };
+}
+/* Un abonnement engagé 12 mois arrive à échéance : quand faut-il s'en occuper ? */
+function clientRenouvellement(c){
+  if(!c.debutAbo) return null;
+  const d = new Date(c.debutAbo + 'T00:00:00');
+  d.setFullYear(d.getFullYear() + 1);
+  return { date: d.toISOString().slice(0,10), jours: joursAvant(d.toISOString().slice(0,10)) };
+}
+
+function renderSuccessHealth(){
+  const el = document.getElementById('success-accountsContent'); if(!el) return;
+  const cl = WON_CLIENTS.filter(c=>c.statutAbo==='Actif');
+  const eleves = cl.filter(c=>clientScore(c)>=60).length;
+  const mrrRisque = cl.filter(c=>clientScore(c)>=60).reduce((s,c)=>s+(c.mrr||0),0);
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Les clients et leur onboarding sont gérés dans <span class="obj-link" onclick="goTo('sales','clients')">Prospection → Clients gagnés</span>.
+        Ici on ne regarde qu'une chose : <b>lesquels risquent de partir</b>.</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-users')}</div>
+        <div class="val">${cl.length}</div><div class="label">Clients actifs</div></div>
+      <div class="stat-card ${eleves?'red':''}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${eleves}</div><div class="label">Risque élevé</div></div>
+      <div class="stat-card ${mrrRisque?'orange':''}"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(mrrRisque)}</div><div class="label">MRR menacé</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-repeat')}</div>
+        <div class="val">${eur(cl.reduce((s,c)=>s+(c.mrr||0),0))}</div><div class="label">MRR total</div></div>
+    </div>
+
+    ${cl.length ? cl.sort((a,b)=>clientScore(b)-clientScore(a)).map(c=>{
+      const p = prospectById(c.prospectId); const n = clientNiveau(c); const risques = clientRisques(c);
+      const ren = clientRenouvellement(c);
+      return `<div class="card" style="${clientScore(c)>=60?'border-left:3px solid var(--th-red)':''}">
+        <div class="card-header"><div class="card-title">${ic('ti-trophy',17)}<span>${esc(p?p.entreprise:'—')}</span></div>
+          <div style="display:flex;gap:9px;align-items:center">
+            <span class="badge" style="background:${n.b};color:${n.c}">Risque ${n.l.toLowerCase()} · ${clientScore(c)}</span>
+            <span class="badge gray">${eur(c.mrr||0)} MRR</span></div></div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:12.5px;margin-bottom:14px;color:var(--th-text-2)">
+          <span>${ic('ti-calendar',13)} Client depuis ${c.moisPayes||0} mois</span>
+          <span>${ic('ti-clock',13)} Dernière connexion ${c.derniereConnexion?fmtDate(c.derniereConnexion):'jamais'}</span>
+          ${ren?`<span>${ic('ti-repeat',13)} Renouvellement ${ren.jours>0?`dans ${ren.jours} j`:'dépassé'}</span>`:''}
+        </div>
+        ${risques.length ? `
+          <div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:8px">Ce qui inquiète</div>
+          ${risques.map(r=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+            <span class="dec-dot" style="background:${r.poids>=25?'var(--th-red)':'var(--th-orange)'}"></span>
+            <span style="flex:1;font-size:12.5px">${esc(r.libelle)}</span>
+            <span style="font-size:11px;color:var(--th-text-3)">+${r.poids}</span></div>`).join('')}
+          <div class="hint-bar" style="margin-top:12px">${ic('ti-target',15)}<span>${esc(c.prochaineAction || 'Reprendre contact')}${c.prochaineActionDate?` · prévu le ${fmtDate(c.prochaineActionDate)}`:''}</span></div>`
+        : `<div class="alert opp"><div class="alert-icon">${ic('ti-circle-check',14)}</div>
+            <div class="alert-text">Aucun signal préoccupant. Le client utilise le logiciel.</div></div>`}
+      </div>`;
+    }).join('')
+    : `<div class="empty">${ic('ti-users',24)}Aucun client actif. Cette page se remplira dès la première signature.</div>`}
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',16)}<span>Le score est calculé sur <b>${RISK_RULES.length} règles</b> appliquées aux données d'usage. Il ne remplace pas un appel : il dit par qui commencer.</span></div>`;
+}
+
+function renderSuccessRetention(){
+  const el = document.getElementById('success-retentionContent'); if(!el) return;
+  const cl = WON_CLIENTS;
+  const actifs = cl.filter(c=>c.statutAbo==='Actif');
+  const perdus = cl.filter(c=>c.statutAbo==='Résilié').length;
+  const taux = cl.length ? Math.round(actifs.length / cl.length * 100) : null;
+  const ltv = finLTV();
+  const renouvellements = actifs.map(c=>({ c, r:clientRenouvellement(c) })).filter(x=>x.r).sort((a,b)=>a.r.jours-b.r.jours);
+
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${taux===null?'—':taux+'%'}</div><div class="label">Clients conservés</div></div>
+      <div class="stat-card ${perdus?'red':''}"><div class="stat-card-icon">${ic('ti-circle-x')}</div>
+        <div class="val">${perdus}</div><div class="label">Résiliations</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(ltv.ltv)}</div><div class="label">Valeur vie client</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-repeat')}</div>
+        <div class="val">${renouvellements.filter(x=>x.r.jours<=90).length}</div><div class="label">Renouvellements à 90 j</div></div>
+    </div>
+
+    <div class="alert warn" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>Le churn n'est pas encore mesurable.</b> Avec ${cl.length} client${cl.length>1?'s':''} et ${actifs.reduce((m,c)=>Math.max(m,c.moisPayes||0),0)} mois d'historique au maximum,
+      le taux affiché ne veut rien dire statistiquement. La valeur vie client repose sur une hypothèse de ${ltv.dureeVie} mois, pas sur une mesure.</div></div>
+
+    <p class="section-label">Échéances de renouvellement</p>
+    ${renouvellements.length ? `<table class="data-table"><thead><tr><th>Client</th><th>Début</th><th>Échéance</th><th>Dans</th><th>MRR en jeu</th><th>Risque</th></tr></thead><tbody>
+      ${renouvellements.map(x=>{ const p = prospectById(x.c.prospectId); const n = clientNiveau(x.c);
+        return `<tr onclick="goTo('sales','clients')" style="cursor:pointer">
+          <td class="dt-title">${esc(p?p.entreprise:'—')}</td>
+          <td style="font-size:12px">${fmtDate(x.c.debutAbo)}</td>
+          <td style="font-size:12px">${fmtDate(x.r.date)}</td>
+          <td style="font-weight:700;color:${x.r.jours<=60?'var(--th-orange)':'inherit'}">${x.r.jours>0?`${x.r.jours} j`:'dépassée'}</td>
+          <td><b>${eur(x.c.mrr||0)}</b></td>
+          <td><span class="badge" style="background:${n.b};color:${n.c}">${n.l}</span></td></tr>`; }).join('')}
+    </tbody></table>` : `<div class="empty">${ic('ti-repeat',24)}Aucun abonnement en cours.</div>`}
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-header"><div class="card-title">${ic('ti-bulb',17)}<span>Ce qui fera rester vos clients</span></div></div>
+      <div style="font-size:12.5px;line-height:1.95;color:var(--th-text-2)">
+        ${[["La première intervention créée","Tant qu'un client n'a pas fait passer une vraie intervention dans le logiciel, il n'a rien changé à ses habitudes."],
+           ["Les techniciens qui l'utilisent","Si seul le gérant se connecte, l'outil n'est pas entré dans l'entreprise."],
+           ["Le premier devis signé en ligne","C'est le moment où le logiciel rapporte de l'argent au lieu d'en coûter."],
+           ["Un interlocuteur qui répond","Avec peu de clients, c'est votre avantage sur les concurrents. Il disparaîtra en grandissant."]]
+          .map(x=>`<div style="display:flex;gap:10px;margin-bottom:11px">${ic('ti-circle-check',15)}
+            <span><b>${x[0]}.</b> ${x[1]}</span></div>`).join('')}
+      </div>
+    </div>`;
+}
+function renderSuccessAll(){ renderSuccessHealth(); renderSuccessRetention(); }
+
+/* ================= RETOURS CLIENTS — PRIORITÉS =================
+   Ce qu'il faut construire d'abord : demande × effort, pas à l'intuition. */
+const FB_EFFORTS = { 'Faible':1, 'Moyen':3, 'Élevé':8 };
+function fbEffort(f){ return f.effort || 'Moyen'; }
+function fbScore(f){ return Math.round(((f.votes||0) + 1) / FB_EFFORTS[fbEffort(f)] * 10) / 10; }
+function setFbEffort(id, val){
+  const f = feedbacks.find(x=>x.id===id); if(!f) return;
+  f.effort = val; renderFbPriorities();
+}
+function renderFbPriorities(){
+  const el = document.getElementById('feedback-prioritiesContent'); if(!el) return;
+  const ouverts = feedbacks.filter(f=>!f.done);
+  const classe = [...ouverts].sort((a,b)=>fbScore(b)-fbScore(a));
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-bulb',14)}</div>
+      <div class="alert-text">Le classement combine <b>le nombre de demandes</b> et <b>l'effort estimé</b>. Une demande très réclamée mais lourde passe derrière une petite demande fréquente.</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-messages')}</div>
+        <div class="val">${ouverts.length}</div><div class="label">Demandes ouvertes</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-thumb-up')}</div>
+        <div class="val">${ouverts.reduce((s,f)=>s+(f.votes||0),0)}</div><div class="label">Votes cumulés</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${ouverts.filter(f=>fbEffort(f)==='Faible').length}</div><div class="label">Effort faible</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-list-check')}</div>
+        <div class="val">${features.length}</div><div class="label">Au backlog</div></div>
+    </div>
+
+    ${classe.length ? `<table class="data-table"><thead><tr><th>#</th><th>Demande</th><th>Votes</th><th>Effort</th><th>Score</th><th></th></tr></thead><tbody>
+      ${classe.map((f,i)=>`<tr>
+        <td style="font-weight:800;color:${i<3?'var(--th-orange)':'var(--th-text-3)'}">${i+1}</td>
+        <td class="dt-title">${esc(f.text)}</td>
+        <td>${f.votes||0}</td>
+        <td><select class="status-select" style="font-size:11.5px" onchange="setFbEffort('${f.id}',this.value)">
+          ${Object.keys(FB_EFFORTS).map(e=>`<option ${fbEffort(f)===e?'selected':''}>${e}</option>`).join('')}</select></td>
+        <td style="font-weight:700">${fbScore(f)}</td>
+        <td><button class="qa-btn" style="padding:4px 10px;font-size:11.5px" onclick="goTo('pm','backlog')">Au backlog →</button></td></tr>`).join('')}
+    </tbody></table>`
+    : `<div class="empty">${ic('ti-messages',24)}Aucune demande client pour l'instant. Elles arriveront après le lancement.</div>`}
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-alert-triangle',16)}<span>Avec peu de clients, <b>une seule demande ne fait pas une tendance</b>. Attendez qu'un besoin revienne avant de le construire.</span></div>`;
+}
+
+/* ================= ÉVOLUTION DU PRODUIT — SECTEURS =================
+   La vraie feuille de route : un métier tous les trois mois. */
+const SECTOR_PLAN = [
+  { id:'derat', nom:'Dératisation · 3D', statut:'En cours', cible:'2027-01-31',
+    perimetre:"Dératisation, désinsectisation, désinfection. Dépigeonnage et termites dans le même univers.",
+    aFaire:["Mise en production", "Premiers clients payants"], pret:85 },
+  { id:'assain', nom:'Assainissement', statut:'Planifié', cible:'2027-04-15',
+    perimetre:"Curage, pompage, débouchage, vidange, entretien des réseaux. Pas de terrassement.",
+    aFaire:["Vocabulaire métier", "Types d'intervention", "Module gestion des déchets"], pret:10 },
+  { id:'hottes', nom:'Hottes professionnelles', statut:'Planifié', cible:'2027-07-01',
+    perimetre:"Nettoyage et dégraissage des hottes de cuisine professionnelle.",
+    aFaire:["Certificat de passage", "Obligations réglementaires du métier"], pret:0 },
+  { id:'extreme', nom:'Nettoyage extrême', statut:'Envisagé', cible:'2027-10-01',
+    perimetre:"Syndrome de Diogène, après décès, débarras. Interventions longues et sensibles.",
+    aFaire:["Devis sur plusieurs jours", "Gestion des déchets", "Confidentialité renforcée"], pret:0 },
+];
+const SECTOR_PLAN_STATUSES = ['Envisagé','Planifié','En cours','Lancé','Abandonné'];
+function setSectorPlan(id, champ, val){
+  const s = SECTOR_PLAN.find(x=>x.id===id); if(!s) return;
+  s[champ] = (champ==='pret') ? Number(val)||0 : val; renderPmSectors();
+}
+function renderPmSectors(){
+  const el = document.getElementById('pm-sectorsContent'); if(!el) return;
+  el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:18px;max-width:720px">
+      Un métier ouvert à la fois, avec son vocabulaire et ses obligations. C'est ce qui vous distingue d'un logiciel généraliste : un dératiseur ne parle pas comme un vidangeur.</p>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${SECTOR_PLAN.filter(s=>s.statut==='Lancé').length}</div><div class="label">Secteurs lancés</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-rocket')}</div>
+        <div class="val">${SECTOR_PLAN.filter(s=>s.statut==='En cours').length}</div><div class="label">En cours</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-calendar')}</div>
+        <div class="val">${SECTOR_PLAN.filter(s=>s.statut==='Planifié').length}</div><div class="label">Planifiés</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-target')}</div>
+        <div class="val">${SECTOR_PLAN.length}</div><div class="label">Au total</div></div>
+    </div>
+
+    ${SECTOR_PLAN.map(s=>{
+      const j = joursAvant(s.cible);
+      return `<div class="card" style="${s.statut==='En cours'?'border-left:3px solid var(--th-orange)':''}">
+        <div class="card-header"><div class="card-title">${ic('ti-building',17)}<span>${esc(s.nom)}</span></div>
+          <div style="display:flex;gap:9px;align-items:center">
+            <span class="badge ${j<60&&j>=0?'orange':'gray'}" style="${j<60&&j>=0?'color:var(--th-orange);background:var(--th-orange-bg)':''}">${j>=0?`dans ${j} j`:'date passée'}</span>
+            <select class="status-select" onchange="setSectorPlan('${s.id}','statut',this.value)">
+              ${SECTOR_PLAN_STATUSES.map(x=>`<option ${s.statut===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+        <div style="font-size:12.5px;line-height:1.75;color:var(--th-text-2);margin-bottom:14px">${esc(s.perimetre)}</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div class="fin-bar-track" style="flex:1;height:7px"><div class="fin-bar-fill" style="width:${s.pret}%;background:${s.pret>=70?'var(--th-green)':'var(--th-orange)'}"></div></div>
+          <span style="font-size:12.5px;font-weight:700;white-space:nowrap">${s.pret}% prêt</span></div>
+        <div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:7px">Ce qu'il reste à faire</div>
+        ${s.aFaire.map(a=>`<div style="display:flex;gap:9px;align-items:center;padding:4px 0;font-size:12.5px">
+          <span class="dec-dot" style="background:var(--th-text-3)"></span>${esc(a)}</div>`).join('')}
+      </div>`;
+    }).join('')}
+
+    <div class="hint-bar">${ic('ti-link',16)}<span>Chaque secteur a son lancement dans <span class="obj-link" onclick="goTo('launch','launches')">Gestion des lancements</span>, avec ses risques et ses étapes.</span></div>`;
+}
+
 /* ================= COCKPIT DE LANCEMENT =================
    Accueil, Gestion des lancements, Objectifs & OKR.
    Ces trois modules ne saisissent presque rien : ils lisent Marketing,
@@ -2999,10 +3233,10 @@ const CONTENT_STATUSES = ['À créer','À préparer','Prêt','Programmé','Publi
    déclarés pour que l'architecture les accepte sans refonte,
    mais restent inactifs : aucune campagne, aucune donnée. */
 const SECTORS = [
-  { id:'derat', nom:'Dératisation', libelle:'Destruction des nuisibles', actif:true, lancement:'2026-10-01' },
-  { id:'plomb', nom:'Plomberie', libelle:'Plomberie / sanitaire', actif:false, lancement:null },
-  { id:'elec', nom:'Électricité', libelle:'Installation électrique', actif:false, lancement:null },
-  { id:'chauf', nom:'Chauffage', libelle:'Chauffage / climatisation', actif:false, lancement:null },
+  { id:'derat', nom:'Dératisation', libelle:'Destruction des nuisibles', actif:true, lancement:'2027-01-31' },
+  { id:'assain', nom:'Assainissement', libelle:'Curage, pompage, débouchage, vidange', actif:false, lancement:null },
+  { id:'hottes', nom:'Hottes professionnelles', libelle:'Nettoyage et dégraissage de hottes', actif:false, lancement:null },
+  { id:'extreme', nom:'Nettoyage extrême', libelle:'Diogène, après décès, débarras', actif:false, lancement:null },
 ];
 const ACTIVE_SECTOR = SECTORS.find(s=>s.actif);
 function sectorName(id){ if(id==='all') return 'Multi-secteurs'; const s = SECTORS.find(x=>x.id===id); return s ? s.nom : '—'; }
@@ -13882,7 +14116,7 @@ async function init(){
 /* Rend tous les modules. Appelé au démarrage et après une reconstruction
    du DOM (changement d'affichage des sections à venir). */
 function refreshAll(){
-  renderCockpitAll(); renderVisibilityAll(); renderCwAll(); renderPlannerWeek(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
+  renderCockpitAll(); renderSuccessAll(); renderFbPriorities(); renderPmSectors(); renderVisibilityAll(); renderCwAll(); renderPlannerWeek(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
   refreshMktgAll();
   renderSalesAll();
   renderFbStats(); renderFeedbacks();
