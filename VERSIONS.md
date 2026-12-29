@@ -15,12 +15,36 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v54** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Cockpit de lancement : Accueil, Lancements, OKR |
 | **v53** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Numéro de version visible, anti-cache |
 | **v52** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 921 228 o | Plein écran, palette nettoyée |
 | **v51** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 921 183 o | Navigation à une colonne, dates recalées |
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v54 — 29 décembre 2026
+
+**Cockpit de lancement.** Trois modules construits, et des sections
+supprimées parce qu'elles faisaient doublon.
+
+**Tableau de bord** (8 → 4 sections) — compte à rebours sur le lancement,
+trésorerie, runway, MRR, pipeline, clients manquants. Les décisions de
+tous les modules remontées à un seul endroit, les objectifs du trimestre
+avec un repère d'avancement du temps, les étapes de mise en production,
+le fil d'activité. Sections retirées : Focus du jour, Objectifs & KPI,
+Vue personnalisée, Paramètres du Dashboard.
+
+**Gestion des lancements** (6 → 4 sections) — trois lancements planifiés
+avec leurs risques, huit étapes de mise en production dont les bloquantes,
+la checklist et les résultats. Sections retirées : Marketing et
+Communication, qui dupliquaient le module Marketing.
+
+**Objectifs & OKR** (3 → 2 sections) — trois objectifs trimestriels dont
+l'avancement est **lu dans les modules** : clients et MRR depuis Finances,
+leads depuis Marketing, rendez-vous depuis Prospection. Seules les cibles
+se saisissent. Un repère marque l'avancement du temps : une barre derrière
+le repère est en retard.
 
 ### v53 — 29 décembre 2026
 

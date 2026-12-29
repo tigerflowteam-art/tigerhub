@@ -531,6 +531,25 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .res-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
 .brand-swatch{width:100%;height:52px;border-radius:10px;border:1px solid var(--th-border)}
 .api-card{border:1px solid var(--th-border);border-radius:13px;padding:14px 15px;margin-bottom:11px}
+.home-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.home-date{font-size:12.5px;color:var(--th-text-3);text-transform:capitalize;margin-bottom:3px}
+.countdown{display:flex;align-items:center;gap:14px;background:var(--th-card);border:1px solid var(--th-border);
+  border-radius:16px;padding:14px 20px;cursor:pointer;box-shadow:var(--th-shadow-sm);transition:transform .15s}
+.countdown:hover{transform:translateY(-2px)}
+.countdown.proche{border-color:rgba(255,90,31,0.35);background:var(--th-orange-bg)}
+.countdown.urgent{border-color:rgba(239,68,68,0.35);background:var(--th-red-bg)}
+.cd-num{font-size:34px;font-weight:800;line-height:1;font-family:Sora,Inter,sans-serif}
+.countdown.proche .cd-num{color:var(--th-orange)}
+.countdown.urgent .cd-num{color:var(--th-red)}
+.cd-lab{font-size:11.5px;color:var(--th-text-2);line-height:1.5}
+.dec-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--th-border);cursor:pointer}
+.dec-row:last-child{border-bottom:0}
+.dec-row:hover .obj-link{text-decoration:underline}
+.dec-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.obj-row{padding:10px 0;border-bottom:1px solid var(--th-border);cursor:pointer}
+.obj-row:last-child{border-bottom:0}
+.obj-marker{position:absolute;top:-3px;width:2px;height:calc(100% + 6px);background:var(--th-text-3);border-radius:2px}
+.fin-bar-track{position:relative}
 .fin-bar-row{display:flex;align-items:center;gap:12px;padding:7px 0}
 .fin-bar-lab{font-size:12.5px;font-weight:600;width:150px;flex-shrink:0;color:var(--th-text-2)}
 .fin-bar-track{flex:1;background:var(--th-bg-alt);border-radius:6px;height:7px;overflow:hidden;min-width:40px}
@@ -1029,18 +1048,13 @@ let tasks=[], ideas=[], campaigns=[], prospects=[], feedbacks=[], features=[], b
 const MODULES = [
   { id:'dashboard', label:'Tableau de bord', group:'🏠 Accueil', icon:'ti-layout-dashboard', sections:[
     { id:'home', label:'Vue générale', icon:'ti-home', kind:'dashboardHome' },
-    { id:'focus', label:'Focus du jour', icon:'ti-target', desc:"Vue dédiée et approfondie du focus du jour." },
-    { id:'decisions', label:'Décisions à prendre', icon:'ti-scale', desc:"Toutes les décisions en attente, remontées de l'ensemble des modules." },
-    { id:'watch', label:'À surveiller', icon:'ti-alert-triangle', desc:"Signaux critiques consolidés : bugs, objectifs en retard, alertes financières." },
-    { id:'activity', label:'Activité récente', icon:'ti-history', desc:"Fil chronologique de tout ce qui a bougé récemment." },
-    { id:'kpi', label:'Objectifs & KPI', icon:'ti-chart-bar', desc:"Suivi des objectifs d'entreprise dans le temps." },
-    { id:'custom', label:'Vue personnalisée', icon:'ti-layout-grid-add', desc:"Composer une vue sur-mesure." },
-    { id:'settings', label:'Paramètres du Dashboard', icon:'ti-settings', desc:"Choisir ce qui apparaît sur la Vue générale." },
+    { id:'decisions', label:'Décisions à prendre', icon:'ti-scale', kind:'dashDecisions' },
+    { id:'watch', label:'À surveiller', icon:'ti-alert-triangle', kind:'dashWatch' },
+    { id:'activity', label:'Activité récente', icon:'ti-history', kind:'dashActivity' },
   ]},
   { id:'okr', label:'Objectifs & OKR', icon:'ti-target', sections:[
-    { id:'objectives', label:'Objectifs', icon:'ti-target', desc:"Objectifs trimestriels et annuels de l'entreprise." },
-    { id:'keyresults', label:'Résultats clés', icon:'ti-chart-line', desc:"Indicateurs mesurables rattachés à chaque objectif." },
-    { id:'review', label:'Revue', icon:'ti-history', desc:"Point d'avancement périodique sur les objectifs en cours." },
+    { id:'objectives', label:'Objectifs & résultats clés', icon:'ti-target', kind:'okrObjectives' },
+    { id:'review', label:'Revues', icon:'ti-history', kind:'okrReview' },
   ]},
   { id:'planner', label:'Planificateur quotidien', group:'🧠 Organisation personnelle', icon:'ti-calendar-event', sections:[
     { id:'today', label:"Aujourd'hui", icon:'ti-sun', kind:'plannerToday' },
@@ -1173,12 +1187,10 @@ const MODULES = [
     { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Connexions aux modèles IA." },
   ]},
   { id:'launch', label:'Gestion des lancements', icon:'ti-rocket', sections:[
-    { id:'launches', label:'Lancements', icon:'ti-rocket', desc:"Tous les lancements passés et à venir." },
+    { id:'launches', label:'Lancements', icon:'ti-rocket', kind:'launchList' },
+    { id:'deployment', label:'Mise en production', icon:'ti-server', kind:'launchDeploy' },
     { id:'checklist', label:'Checklist', icon:'ti-checklist', kind:'launchChecklist' },
-    { id:'marketing', label:'Marketing', icon:'ti-speakerphone', desc:"Actions marketing dédiées au lancement." },
-    { id:'comms', label:'Communication', icon:'ti-message-2', desc:"Messages et annonces prévus." },
-    { id:'deployment', label:'Déploiement', icon:'ti-server', desc:"Étapes techniques de déploiement." },
-    { id:'tracking', label:'Suivi', icon:'ti-chart-line', desc:"Résultats du lancement." },
+    { id:'tracking', label:'Résultats', icon:'ti-chart-line', kind:'launchTracking' },
   ]},
   { id:'contacts', label:'Contacts', group:"🤝 Organisation de l'entreprise", icon:'ti-address-book', sections:[
     { id:'contacts', label:'Contacts', icon:'ti-address-book', kind:'contactsList' },
@@ -1223,7 +1235,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v53';
+const APP_VERSION = 'v54';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1419,13 +1431,7 @@ function placeholderTemplate(s){
 function panelTemplate(moduleId, s){
   const p = moduleId; // prefix
   switch(s.kind){
-    case 'dashboardHome': return `
-      <p class="subtitle" id="${p}-dateLabel"></p><h1>Salut Sophie</h1><p class="tone" id="${p}-tone"></p>
-      <div class="stats-grid" id="${p}-statsGrid"></div>
-      <div class="grid-2">
-        <div class="card"><div class="card-header"><div class="card-title">${ic('ti-target',17)}<span id="${p}-focusTitle">Focus du jour</span></div></div><div id="${p}-focusContent"></div></div>
-        <div class="card"><div class="card-header"><div class="card-title">${ic('ti-bulb',17)}<span>Dernières idées captées</span></div></div><div id="${p}-ideasContent"></div></div>
-      </div>`;
+    case 'dashboardHome': return `<div id="${p}-homeContent"></div>`;
     case 'plannerToday': return `
       <h1>Ta journée</h1><p class="subtitle" id="${p}-subtitle"></p>
       <div class="capture"><div class="capture-row">
@@ -1490,6 +1496,14 @@ function panelTemplate(moduleId, s){
         <button class="add-btn" id="${p}-addBtn">Ajouter</button>
       </div></div><div id="${p}-content"></div>`;
     case 'bugsCritical': return `<h1>Bugs critiques</h1><p class="subtitle">Vue filtrée des bugs ouverts marqués critiques</p><div id="${p}-criticalContent"></div>`;
+    case 'dashDecisions': return `<div class="page-head"><div><h1>Décisions à prendre</h1><p class="subtitle">Tout ce qui attend votre arbitrage, remonté de l'ensemble des modules</p></div></div><div id="${p}-decisionsContent"></div>`;
+    case 'dashWatch': return `<div class="page-head"><div><h1>À surveiller</h1><p class="subtitle">Ce qui se dégrade si rien ne change</p></div></div><div id="${p}-watchContent"></div>`;
+    case 'dashActivity': return `<div class="page-head"><div><h1>Activité récente</h1><p class="subtitle">Tout ce qui a bougé, toutes origines confondues</p></div></div><div id="${p}-activityContent"></div>`;
+    case 'launchList': return `<div class="page-head"><div><h1>Lancements</h1><p class="subtitle">Ce qui sort, quand, et ce qui peut l'empêcher</p></div></div><div id="${p}-launchesContent"></div>`;
+    case 'launchDeploy': return `<div class="page-head"><div><h1>Mise en production</h1><p class="subtitle">Les étapes techniques avant d'ouvrir aux clients</p></div></div><div id="${p}-deploymentContent"></div>`;
+    case 'launchTracking': return `<div class="page-head"><div><h1>Résultats</h1><p class="subtitle">Ce que le lancement a produit</p></div></div><div id="${p}-trackingContent"></div>`;
+    case 'okrObjectives': return `<div class="page-head"><div><h1>Objectifs &amp; résultats clés</h1><p class="subtitle">Ce que vous visez ce trimestre, mesuré sur les vraies données</p></div></div><div id="${p}-objectivesContent"></div>`;
+    case 'okrReview': return `<div class="page-head"><div><h1>Revues</h1><p class="subtitle">Figer l'avancement pour pouvoir le comparer plus tard</p></div></div><div id="${p}-reviewContent"></div>`;
     case 'finDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Combien j'ai, combien je brûle, combien de temps je tiens</p></div></div><div id="${p}-dashboardContent"></div>`;
     case 'finRevenue': return `<div class="page-head"><div><h1>Revenus</h1><p class="subtitle">Abonnements lus depuis les clients gagnés, plus les revenus ponctuels</p></div></div><div id="${p}-revenueContent"></div>`;
     case 'finExpenses': return `<div class="page-head"><div><h1>Dépenses</h1><p class="subtitle">Charges d'exploitation — la seule saisie financière de TigerHub</p></div></div><div id="${p}-expensesContent"></div>`;
@@ -1577,45 +1591,589 @@ function closeModal(){ document.getElementById('modalOverlay').classList.remove(
 document.getElementById('modalClose').addEventListener('click', closeModal);
 
 /* ================= DASHBOARD ================= */
-function renderDashboardHome(){
-  const p = 'dashboard';
-  const focusTitleEl = document.getElementById(`${p}-focusTitle`);
-  if(!focusTitleEl) return;
+/* ================= COCKPIT DE LANCEMENT =================
+   Accueil, Gestion des lancements, Objectifs & OKR.
+   Ces trois modules ne saisissent presque rien : ils lisent Marketing,
+   Prospection commerciale et Finances. Un chiffre n'existe qu'à un seul
+   endroit, celui où il est produit. */
 
-  const statsGrid = document.getElementById(`${p}-statsGrid`);
-  if(statsGrid){
-    const activeTasksCount = tasks.filter(t=>!t.done).length;
-    const unexploredIdeasCount = ideas.filter(i=>!i.explored).length;
-    const activeCampaignsCount = campaigns.filter(c=>c.status==='Active' || c.status==='Planifiée').length;
-    const openProspectsCount = prospects.filter(p=>p.stage!=='Gagné').length;
-    statsGrid.innerHTML = `
-      <div class="stat-card"><div class="stat-card-icon">${ic('ti-calendar-event',15)}</div><div class="val">${activeTasksCount}</div><div class="label">Tâches actives</div></div>
-      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-bulb',15)}</div><div class="val">${unexploredIdeasCount}</div><div class="label">Idées à explorer</div></div>
-      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-target-arrow',15)}</div><div class="val">${activeCampaignsCount}</div><div class="label">Campagnes en cours</div></div>
-      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-user-plus',15)}</div><div class="val">${openProspectsCount}</div><div class="label">Prospects en cours</div></div>`;
-  }
+/* ---------- Lancements ---------- */
+const LAUNCH_STATUSES = ['À préparer','En préparation','Prêt','Lancé','Reporté','Annulé'];
+const LAUNCHES = [
+  { id:'lc1', nom:'TigerFlow V1 — Dératisation', secteurId:'derat', date:'2027-01-31',
+    statut:'En préparation', responsable:'Sophie',
+    objectif:"Mettre TigerFlow en production pour les entreprises de dératisation et signer les premiers abonnements payants.",
+    perimetre:"Interventions, planning, devis, factures, contrats, application technicien.",
+    risques:[
+      { r:"Les concurrents de l'entreprise de dérat de Jo pourraient refuser par crainte d'un accès à leur agenda", niveau:'Moyen' },
+      { r:"Trésorerie courte : le lancement doit générer des abonnements rapidement", niveau:'Élevé' },
+      { r:"Facturation électronique 2027 à intégrer pour les clients professionnels", niveau:'Moyen' },
+    ] },
+  { id:'lc2', nom:'Secteur Assainissement', secteurId:null, date:'2027-04-15',
+    statut:'À préparer', responsable:'Sophie',
+    objectif:"Ouvrir le deuxième secteur : curage, pompage, débouchage, vidange, entretien des réseaux.",
+    perimetre:"Mêmes modules, vocabulaire et types d'intervention adaptés au métier.", risques:[] },
+  { id:'lc3', nom:'Secteur Hottes professionnelles', secteurId:null, date:'2027-07-01',
+    statut:'À préparer', responsable:'Sophie',
+    objectif:"Nettoyage et dégraissage des hottes de cuisine professionnelle.",
+    perimetre:"Certificat de passage et obligations réglementaires propres au métier.", risques:[] },
+];
+/* Étapes techniques de mise en production — ce que l'agence doit livrer */
+const DEPLOY_STEPS = [
+  { id:'d1', etape:"Corrections de conformité (SIREN sur les PDF, terme « proforma »)", statut:'En cours', qui:'Agence', bloquant:true },
+  { id:'d2', etape:"Recette complète sur l'environnement de test", statut:'En cours', qui:'Sophie', bloquant:true },
+  { id:'d3', etape:"Logo vectorisé intégré dans l'application et les PDF", statut:'À faire', qui:'Agence', bloquant:false },
+  { id:'d4', etape:"Hébergement européen vérifié et sauvegardes actives", statut:'À faire', qui:'Agence', bloquant:true },
+  { id:'d5', etape:"Mentions légales, CGV et politique de confidentialité en ligne", statut:'Fait', qui:'Sophie', bloquant:true },
+  { id:'d6', etape:"Site et landing page définitifs sur le domaine", statut:'À faire', qui:'Sophie', bloquant:false },
+  { id:'d7', etape:"Paiement en ligne testé de bout en bout", statut:'À faire', qui:'Agence', bloquant:true },
+  { id:'d8', etape:"e-reporting : transmission des totaux de ventes aux particuliers", statut:'À faire', qui:'Agence', bloquant:false },
+];
+const DEPLOY_STATUSES = ['À faire','En cours','Bloqué','Fait'];
 
-  const activeTasks = tasks.filter(t => !t.done);
-  const priorityTasks = activeTasks.filter(t => t.impact);
-  const focusTasks = priorityTasks.length ? priorityTasks : activeTasks.slice(0,2);
-  const toneEl = document.getElementById(`${p}-tone`);
-  const focusContent = document.getElementById(`${p}-focusContent`);
-  if(focusTasks.length === 0){
-    focusTitleEl.textContent = `Focus du jour`;
-    focusContent.innerHTML = `<p class="empty-hint">Rien de prioritaire pour l'instant. Ajoute une tâche dans le Planificateur quotidien pour la voir apparaître ici.</p>`;
-    toneEl.textContent = `Une journée calme, pour l'instant.`;
-  }else{
-    const count = focusTasks.length;
-    focusTitleEl.textContent = count === 1 ? `Une chose mérite ton énergie aujourd'hui` : `${count} choses méritent ton énergie aujourd'hui`;
-    focusContent.innerHTML = focusTasks.map(t => `<div class="task-line"><input type="checkbox" disabled>${esc(t.title)}</div>`).join('');
-    toneEl.textContent = count <= 2 ? `${count} sujet${count>1?'s':''} à traiter, rien qui déborde.` : `${count} sujets t'attendent aujourd'hui, mieux vaut commencer tôt.`;
-  }
-  const ideasContent = document.getElementById(`${p}-ideasContent`);
-  ideasContent.innerHTML = ideas.length === 0
-    ? `<p class="empty-hint">Aucune idée capturée pour l'instant.</p>`
-    : ideas.slice(0,3).map(i => `<div class="idea-row"><span>${esc(i.text)}</span><span class="idea-date">${fmtDate(i.createdAt)}</span></div>`).join('');
-  document.getElementById(`${p}-dateLabel`).textContent = new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+function launchById(id){ return LAUNCHES.find(l=>l.id===id); }
+function prochainLancement(){
+  return LAUNCHES.filter(l=>!['Lancé','Annulé'].includes(l.statut))
+    .sort((a,b)=>new Date(a.date)-new Date(b.date))[0] || null;
 }
+function joursAvant(iso){
+  const d = new Date(iso + 'T00:00:00'); const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((d - t) / 86400000);
+}
+function deployBloquants(){ return DEPLOY_STEPS.filter(s=>s.bloquant && s.statut!=='Fait'); }
+function setDeploy(id, statut){
+  const s = DEPLOY_STEPS.find(x=>x.id===id); if(!s) return;
+  s.statut = statut; renderLaunchAll(); renderDashboardHome();
+}
+function setLaunchField(id, champ, val){
+  const l = launchById(id); if(!l) return;
+  l[champ] = val; renderLaunchAll(); renderDashboardHome();
+}
+
+/* ---------- Objectifs & OKR ----------
+   L'avancement d'un résultat clé est LU dans les modules.
+   Seuls les objectifs et les cibles se saisissent. */
+const KR_SOURCES = {
+  clients:   { label:'Clients payants',        lire:()=>finClientsActifs(),                                unite:'' },
+  mrr:       { label:'MRR',                    lire:()=>finMRR(),                                          unite:'€' },
+  leads:     { label:'Leads générés',          lire:()=>campaigns.reduce((s,c)=>s+campTotals(c).leads,0),  unite:'' },
+  prospects: { label:'Prospects au pipeline',  lire:()=>scopedProspects().filter(p=>!['Gagné','Perdu'].includes(p.stage)).length, unite:'' },
+  rdv:       { label:'Rendez-vous obtenus',    lire:()=>MEETINGS.filter(m=>m.statut==='Réalisé').length,   unite:'' },
+  posts:     { label:'Publications en ligne',  lire:()=>CONTENTS.filter(c=>c.statut==='Publié' && c.type==='Post').length, unite:'' },
+  tresorerie:{ label:'Trésorerie',             lire:()=>finTresorerie(),                                   unite:'€' },
+  manuel:    { label:'Saisie manuelle',        lire:null,                                                  unite:'' },
+};
+const OBJECTIVES = [
+  { id:'ob1', periode:'T1 2027', titre:"Réussir le lancement de TigerFlow", statut:'En cours', responsable:'Sophie',
+    pourquoi:"Sans premiers clients payants, la trésorerie ne tient pas. C'est l'objectif qui conditionne tous les autres.",
+    kr:[
+      { id:'k1', titre:"Signer 10 clients payants", source:'clients',    cible:10,   depart:0 },
+      { id:'k2', titre:"Atteindre 1 000 € de MRR",  source:'mrr',        cible:1000, depart:0 },
+      { id:'k3', titre:"Obtenir 20 rendez-vous",    source:'rdv',        cible:20,   depart:0 },
+    ] },
+  { id:'ob2', periode:'T1 2027', titre:"Installer TigerFlow dans le paysage", statut:'En cours', responsable:'Sophie',
+    pourquoi:"Personne ne connaît la marque. Il faut un historique de publications avant d'investir en publicité payante.",
+    kr:[
+      { id:'k4', titre:"Publier 24 posts sur les 3 réseaux", source:'posts', cible:24, depart:0 },
+      { id:'k5', titre:"Générer 300 leads",                  source:'leads', cible:300, depart:0 },
+      { id:'k6', titre:"Recruter 2 stagiaires",              source:'manuel', cible:2, depart:0, valeur:0 },
+    ] },
+  { id:'ob3', periode:'T1 2027', titre:"Tenir financièrement jusqu'à l'équilibre", statut:'À risque', responsable:'Sophie',
+    pourquoi:"Un mois de trésorerie au rythme actuel. Chaque mois gagné compte.",
+    kr:[
+      { id:'k7', titre:"Garder 10 000 € de trésorerie", source:'tresorerie', cible:10000, depart:0 },
+      { id:'k8', titre:"Remplir le pipeline : 40 prospects", source:'prospects', cible:40, depart:0 },
+    ] },
+];
+const OBJ_STATUSES = ['À démarrer','En cours','À risque','Atteint','Abandonné'];
+const OKR_REVIEWS = [];
+
+function krValeur(kr){
+  const src = KR_SOURCES[kr.source];
+  if(!src || !src.lire) return kr.valeur || 0;
+  return src.lire();
+}
+function krPct(kr){
+  const v = krValeur(kr), d = kr.depart || 0;
+  if(kr.cible === d) return 100;
+  return Math.max(0, Math.min(100, Math.round((v - d) / (kr.cible - d) * 100)));
+}
+function objPct(o){
+  if(!o.kr.length) return 0;
+  return Math.round(o.kr.reduce((s,k)=>s+krPct(k),0) / o.kr.length);
+}
+/* Un objectif est en retard si le temps écoulé dépasse l'avancement */
+function tempsEcoulePct(){
+  const l = prochainLancement();
+  if(!l) return 0;
+  const fin = new Date(l.date + 'T00:00:00');
+  const debut = new Date(fin); debut.setMonth(debut.getMonth() - 3);
+  const t = new Date();
+  return Math.max(0, Math.min(100, Math.round((t - debut) / (fin - debut) * 100)));
+}
+function setObjField(id, champ, val){
+  const o = OBJECTIVES.find(x=>x.id===id); if(!o) return;
+  o[champ] = val; renderOkrAll(); renderDashboardHome();
+}
+function setKrCible(objId, krId, val){
+  const o = OBJECTIVES.find(x=>x.id===objId); if(!o) return;
+  const k = o.kr.find(x=>x.id===krId); if(!k) return;
+  k.cible = Number(val) || 0; renderOkrAll(); renderDashboardHome();
+}
+function setKrValeur(objId, krId, val){
+  const o = OBJECTIVES.find(x=>x.id===objId); if(!o) return;
+  const k = o.kr.find(x=>x.id===krId); if(!k) return;
+  k.valeur = Number(val) || 0; renderOkrAll(); renderDashboardHome();
+}
+function addReview(){
+  const note = prompt("Revue d'avancement — qu'est-ce qui a bougé, qu'est-ce qui bloque ?");
+  if(!note || !note.trim()) return;
+  OKR_REVIEWS.unshift({ id:'rv_'+Date.now(), date:todayISO(), note:note.trim(), qui:CURRENT_USER.nom,
+    photo: OBJECTIVES.map(o=>({ titre:o.titre, pct:objPct(o) })) });
+  renderOkrAll();
+}
+
+/* ---------- Ce qui demande une décision ----------
+   Une seule fonction interroge chaque domaine. L'accueil et la section
+   « Décisions à prendre » lisent la même source. */
+function collectDecisions(){
+  const out = [];
+  const add = (urgence, domaine, texte, mod, sec) => out.push({ urgence, domaine, texte, mod, sec });
+
+  /* Lancement */
+  const l = prochainLancement();
+  if(l){
+    const j = joursAvant(l.date);
+    const bloq = deployBloquants();
+    if(j >= 0 && j <= 45 && bloq.length)
+      add(j <= 21 ? 'haute' : 'moyenne', 'Lancement',
+        `<b>${bloq.length} étape${bloq.length>1?'s':''} bloquante${bloq.length>1?'s':''}</b> avant « ${esc(l.nom)} », dans ${j} jour${j>1?'s':''}.`, 'launch', 'deployment');
+    if(j < 0 && l.statut !== 'Lancé')
+      add('haute', 'Lancement', `La date de « ${esc(l.nom)} » est passée de ${-j} jour${-j>1?'s':''} et le statut est toujours « ${esc(l.statut)} ».`, 'launch', 'launches');
+  }
+
+  /* Finances */
+  const runway = finRunway();
+  if(runway !== null && runway < FIN_SETTINGS.seuilRunway)
+    add(runway <= 2 ? 'haute' : 'moyenne', 'Finances',
+      `<b>${runway} mois de trésorerie</b> au rythme actuel, pour un seuil de ${FIN_SETTINGS.seuilRunway} mois.`, 'finance', 'fin-dashboard');
+  const com = finCommissions();
+  if(com.aPayer > 0)
+    add('moyenne', 'Finances', `<b>${eur(com.aPayer)} de commissions à payer.</b>`, 'sales', 'commissions');
+
+  /* Prospection */
+  const enRetard = scopedProspects().filter(p=>p.prochaineActionDate && new Date(p.prochaineActionDate) < new Date()
+    && !['Gagné','Perdu'].includes(p.stage));
+  if(enRetard.length)
+    add(enRetard.length > 5 ? 'haute' : 'moyenne', 'Prospection',
+      `<b>${enRetard.length} relance${enRetard.length>1?'s':''} en retard</b> dans le pipeline.`, 'sales', 'prospects');
+  const aSigner = CONTRACTS.filter(c=>['Envoyé','Consulté','Signature en attente'].includes(c.statut));
+  if(aSigner.length)
+    add('moyenne', 'Prospection', `<b>${aSigner.length} contrat${aSigner.length>1?'s':''}</b> en attente de signature.`, 'sales', 'contracts');
+
+  /* Marketing */
+  const retards = postsEnRetard();
+  if(retards.length)
+    add('moyenne', 'Marketing', `<b>${retards.length} publication${retards.length>1?'s':''}</b> dont la date prévue est passée.`, 'marketing', 'contents');
+  campaigns.forEach(c=>{
+    const t = campTotals(c);
+    if(t.cost > 0 && t.leads === 0)
+      add('haute', 'Marketing', `<b>${esc(c.title)}</b> a coûté ${eur(t.cost)} sans générer un seul lead.`, 'marketing', 'analysis');
+  });
+
+  /* Objectifs */
+  const ecoule = tempsEcoulePct();
+  OBJECTIVES.filter(o=>o.statut==='En cours' || o.statut==='À risque').forEach(o=>{
+    const p = objPct(o);
+    if(ecoule - p > 25)
+      add(ecoule - p > 45 ? 'haute' : 'moyenne', 'Objectifs',
+        `<b>${esc(o.titre)}</b> : ${p}% atteint alors que ${ecoule}% du trimestre est écoulé.`, 'okr', 'objectives');
+  });
+
+  const ordre = { haute:0, moyenne:1, basse:2 };
+  return out.sort((a,b)=>ordre[a.urgence]-ordre[b.urgence]);
+}
+/* Signaux à surveiller : pas encore des décisions, mais ça se dégrade */
+function collectWatch(){
+  const out = [];
+  const be = finBreakeven();
+  if(be && be.manquants > 0)
+    out.push({ domaine:'Finances', texte:`Il manque <b>${be.manquants} clients</b> pour couvrir les charges (${be.total} au total).`, mod:'finance', sec:'forecast' });
+  const sansSuite = scopedProspects().filter(p=>p.stage!=='Gagné' && p.stage!=='Perdu' && !p.prochaineActionDate);
+  if(sansSuite.length)
+    out.push({ domaine:'Prospection', texte:`<b>${sansSuite.length} prospect${sansSuite.length>1?'s':''}</b> sans prochaine action planifiée.`, mod:'sales', sec:'prospects' });
+  const sansResultat = campaigns.filter(c=>c.status==='En ligne' && campTotals(c).leads===0);
+  if(sansResultat.length)
+    out.push({ domaine:'Marketing', texte:`<b>${sansResultat.length} campagne${sansResultat.length>1?'s':''} en ligne</b> sans résultat saisi — impossible de mesurer.`, mod:'marketing', sec:'analysis' });
+  const bugsOuverts = bugs.filter(b=>b.status==='Ouvert');
+  if(bugsOuverts.length)
+    out.push({ domaine:'Produit', texte:`<b>${bugsOuverts.length} bug${bugsOuverts.length>1?'s':''} ouvert${bugsOuverts.length>1?'s':''}</b> avant la mise en production.`, mod:'bugs', sec:'open' });
+  const sansConnexion = Object.entries(SOCIAL_ACCOUNTS).filter(([,a])=>!a.connecte).length;
+  if(sansConnexion)
+    out.push({ domaine:'Marketing', texte:`<b>${sansConnexion} réseaux non connectés</b> : les chiffres se relèvent encore à la main.`, mod:'marketing', sec:'settings' });
+  return out;
+}
+/* Fil d'activité : tout ce qui a bougé, toutes origines confondues */
+function collectActivity(limite){
+  const out = [];
+  AUDIT_LOG.forEach(a=>out.push({ d:a.date.slice(0,10), t:a.quoi, qui:a.qui, dom:'Prospection' }));
+  WON_CLIENTS.forEach(c=>(c.historique||[]).forEach(h=>out.push({ d:h.d, t:h.e, qui:h.qui, dom:'Clients' })));
+  COMMISSIONS.forEach(c=>(c.historique||[]).forEach(h=>out.push({ d:h.d, t:h.e, qui:h.qui, dom:'Commissions' })));
+  CONTENTS.filter(c=>c.reseaux).forEach(c=>Object.entries(c.reseaux).forEach(([res,r])=>
+    (r.historique||[]).forEach(h=>out.push({ d:h.d, t:`${c.titre} — ${h.e}`, qui:h.qui, dom:'Marketing' }))));
+  return out.filter(x=>x.d).sort((a,b)=>new Date(b.d)-new Date(a.d)).slice(0, limite || 40);
+}
+
+const URG_STYLE = { haute:{c:'var(--th-red)',bg:'var(--th-red-bg)',l:'Urgent'},
+  moyenne:{c:'var(--th-orange)',bg:'var(--th-orange-bg)',l:'À traiter'},
+  basse:{c:'var(--th-text-2)',bg:'var(--th-bg-alt)',l:'Plus tard'} };
+
+/* ================= RENDUS ================= */
+
+function renderDashboardHome(){
+  const el = document.getElementById('dashboard-homeContent'); if(!el) return;
+  const l = prochainLancement();
+  const j = l ? joursAvant(l.date) : null;
+  const dec = collectDecisions();
+  const hautes = dec.filter(d=>d.urgence==='haute');
+  const treso = finTresorerie(), runway = finRunway(), mrr = finMRR();
+  const be = finBreakeven();
+  const pipeline = scopedProspects().filter(p=>!['Gagné','Perdu'].includes(p.stage));
+  const pipeMRR = pipeline.reduce((s,p)=>s+prospectMRR(p),0);
+  const ecoule = tempsEcoulePct();
+  const heure = new Date().getHours();
+  const salut = heure < 12 ? 'Bonjour' : heure < 18 ? 'Bon après-midi' : 'Bonsoir';
+
+  el.innerHTML = `
+    <div class="home-head">
+      <div>
+        <div class="home-date">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</div>
+        <h1 style="margin-bottom:4px">${salut} Sophie</h1>
+        <p class="subtitle">${hautes.length
+          ? `${hautes.length} chose${hautes.length>1?'s':''} demande${hautes.length>1?'nt':''} une décision aujourd'hui.`
+          : dec.length ? `${dec.length} point${dec.length>1?'s':''} à traiter, rien d'urgent.`
+          : "Rien d'urgent. Bonne journée pour avancer sur le fond."}</p>
+      </div>
+      ${l ? `<div class="countdown ${j<=14?'urgent':j<=30?'proche':''}" onclick="selectModule('launch')">
+        <div class="cd-num">${j >= 0 ? j : '—'}</div>
+        <div class="cd-lab">${j >= 0 ? `jour${j>1?'s':''} avant` : 'date passée'}<br><b>${esc(l.nom.split('—')[0].trim())}</b></div>
+      </div>` : ''}
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="stat-card ${treso<0?'red':'green'}"><div class="stat-card-icon">${ic('ti-building-bank')}</div>
+        <div class="val">${eur(treso)}</div><div class="label">Trésorerie</div></div>
+      <div class="stat-card ${runway!==null&&runway<=2?'red':'purple'}"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${runway===null?'∞':runway+' mois'}</div><div class="label">Runway</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-repeat')}</div>
+        <div class="val">${eur(mrr)}</div><div class="label">MRR · ${finClientsActifs()} client${finClientsActifs()>1?'s':''}</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-timeline')}</div>
+        <div class="val">${eur(pipeMRR)}</div><div class="label">Pipeline · ${pipeline.length} prospects</div></div>
+      <div class="stat-card ${be&&be.manquants>0?'orange':''}"><div class="stat-card-icon">${ic('ti-target')}</div>
+        <div class="val">${be?be.manquants:'—'}</div><div class="label">Clients manquants</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-scale',17)}<span>Ce qui demande une décision</span></div>
+          ${dec.length?`<span class="badge" style="background:var(--th-red-bg);color:var(--th-red)">${dec.length}</span>`:'<span class="badge green">Rien</span>'}</div>
+        ${dec.length ? dec.slice(0,6).map(d=>{ const u = URG_STYLE[d.urgence];
+          return `<div class="dec-row" onclick="goTo('${d.mod}','${d.sec}')">
+            <span class="dec-dot" style="background:${u.c}"></span>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12.5px;line-height:1.6">${d.texte}</div>
+              <div style="font-size:11px;color:var(--th-text-3);margin-top:2px">${esc(d.domaine)} · ${u.l}</div></div>
+            <span class="obj-link">→</span></div>`; }).join('')
+          + (dec.length>6?`<div style="text-align:center;padding-top:12px"><span class="obj-link" onclick="selectSection('dashboard','decisions')">Voir les ${dec.length} →</span></div>`:'')
+        : `<div class="empty">${ic('ti-circle-check',24)}Rien ne demande votre arbitrage.</div>`}
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-target',17)}<span>Objectifs du trimestre</span></div>
+          <span class="badge gray">${ecoule}% du temps écoulé</span></div>
+        ${OBJECTIVES.filter(o=>!['Abandonné'].includes(o.statut)).map(o=>{
+          const p = objPct(o); const retard = ecoule - p > 25;
+          return `<div class="obj-row" onclick="goTo('okr','objectives')">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+                <span style="font-size:12.5px;font-weight:600">${esc(o.titre)}</span>
+                <b style="font-size:12.5px;color:${retard?'var(--th-orange)':'var(--th-text)'}">${p}%</b></div>
+              <div class="fin-bar-track" style="margin-top:6px">
+                <div class="fin-bar-fill" style="width:${p}%;background:${retard?'var(--th-orange)':'var(--th-green)'}"></div>
+                <div class="obj-marker" style="left:${ecoule}%"></div></div>
+            </div></div>`; }).join('')}
+        <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Le repère vertical marque l'avancement du temps. Une barre derrière le repère est en retard.</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-rocket',17)}<span>Mise en production</span></div>
+          <span class="badge ${deployBloquants().length?'red':'green'}">${DEPLOY_STEPS.filter(s=>s.statut==='Fait').length}/${DEPLOY_STEPS.length}</span></div>
+        ${DEPLOY_STEPS.filter(s=>s.statut!=='Fait').slice(0,5).map(s=>`<div class="dec-row" onclick="goTo('launch','deployment')">
+          <span class="dec-dot" style="background:${s.bloquant?'var(--th-red)':'var(--th-text-3)'}"></span>
+          <div style="flex:1;min-width:0"><div style="font-size:12.5px">${esc(s.etape)}</div>
+            <div style="font-size:11px;color:var(--th-text-3)">${esc(s.qui)} · ${esc(s.statut)}${s.bloquant?' · bloquant':''}</div></div>
+          <span class="obj-link">→</span></div>`).join('')
+          || `<div class="empty">${ic('ti-circle-check',24)}Toutes les étapes sont faites.</div>`}
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-history',17)}<span>Dernière activité</span></div></div>
+        ${collectActivity(6).map(a=>`<div class="hist-row">
+          <div class="hist-icon">${ic('ti-circle-check',13)}</div>
+          <div style="flex:1;min-width:0"><div style="font-size:12.5px">${esc(a.t)}</div>
+            <div style="font-size:11px;color:var(--th-text-3)">${esc(a.dom)} · ${esc(a.qui||'—')}</div></div>
+          <span style="font-size:11.5px;color:var(--th-text-3);white-space:nowrap">${fmtDate(a.d)}</span></div>`).join('')
+          || `<div class="empty">${ic('ti-history',24)}Aucune activité enregistrée.</div>`}
+      </div>
+    </div>
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-link',16)}<span>Cette page ne saisit rien : tout est lu depuis <b>Finances</b>, <b>Prospection commerciale</b>, <b>Marketing</b>, <b>Objectifs</b> et <b>Gestion des lancements</b>.</span></div>`;
+}
+
+function goTo(mod, sec){
+  selectModule(mod);
+  setTimeout(()=>{ const it = document.querySelector(`#view-${mod} .sub-item[data-section="${sec}"]`); if(it) it.click(); }, 60);
+}
+
+function renderDashDecisions(){
+  const el = document.getElementById('dashboard-decisionsContent'); if(!el) return;
+  const dec = collectDecisions();
+  const parDom = {};
+  dec.forEach(d=>(parDom[d.domaine] = parDom[d.domaine] || []).push(d));
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card ${dec.filter(d=>d.urgence==='haute').length?'red':''}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${dec.filter(d=>d.urgence==='haute').length}</div><div class="label">Urgent</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-scale')}</div>
+        <div class="val">${dec.filter(d=>d.urgence==='moyenne').length}</div><div class="label">À traiter</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-layout-dashboard')}</div>
+        <div class="val">${Object.keys(parDom).length}</div><div class="label">Modules concernés</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${dec.length}</div><div class="label">Total</div></div>
+    </div>
+    ${dec.length ? Object.entries(parDom).map(([dom,items])=>`
+      <p class="section-label">${esc(dom)}</p>
+      <div class="card">
+        ${items.map(d=>{ const u = URG_STYLE[d.urgence];
+          return `<div class="dec-row" onclick="goTo('${d.mod}','${d.sec}')">
+            <span class="badge" style="background:${u.bg};color:${u.c};flex-shrink:0">${u.l}</span>
+            <div style="flex:1;min-width:0;font-size:12.5px;line-height:1.6">${d.texte}</div>
+            <span class="obj-link">Ouvrir →</span></div>`; }).join('')}
+      </div>`).join('')
+    : `<div class="empty">${ic('ti-circle-check',24)}Rien ne demande votre arbitrage pour l'instant.</div>`}
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-link',16)}<span>Chaque ligne vient d'un module et y renvoie. Traiter la décision se fait là où la donnée vit, jamais ici.</span></div>`;
+}
+
+function renderDashWatch(){
+  const el = document.getElementById('dashboard-watchContent'); if(!el) return;
+  const w = collectWatch();
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-eye',14)}</div>
+      <div class="alert-text">Ces signaux n'appellent pas de décision immédiate. Ils indiquent ce qui se dégrade si rien ne change.</div></div>
+    ${w.length ? w.map(x=>`<div class="card" style="margin-bottom:12px;padding:18px 20px">
+      <div style="display:flex;align-items:center;gap:13px">
+        <div class="hist-icon" style="background:var(--th-orange-bg);color:var(--th-orange)">${ic('ti-alert-triangle',14)}</div>
+        <div style="flex:1;min-width:0"><div style="font-size:13px;line-height:1.6">${x.texte}</div>
+          <div style="font-size:11px;color:var(--th-text-3);margin-top:2px">${esc(x.domaine)}</div></div>
+        <span class="obj-link" onclick="goTo('${x.mod}','${x.sec}')">Ouvrir →</span></div>
+    </div>`).join('')
+    : `<div class="empty">${ic('ti-eye',24)}Aucun signal préoccupant.</div>`}`;
+}
+
+function renderDashActivity(){
+  const el = document.getElementById('dashboard-activityContent'); if(!el) return;
+  const act = collectActivity(60);
+  const parJour = {};
+  act.forEach(a=>(parJour[a.d] = parJour[a.d] || []).push(a));
+  el.innerHTML = act.length ? Object.entries(parJour).map(([jour,items])=>`
+      <p class="section-label">${new Date(jour+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p>
+      <div class="card">
+        ${items.map(a=>`<div class="hist-row">
+          <div class="hist-icon">${ic('ti-circle-check',13)}</div>
+          <div style="flex:1;min-width:0"><div style="font-size:12.5px">${esc(a.t)}</div>
+            <div style="font-size:11px;color:var(--th-text-3)">${esc(a.qui||'—')}</div></div>
+          <span class="badge gray">${esc(a.dom)}</span></div>`).join('')}
+      </div>`).join('')
+    : `<div class="empty">${ic('ti-history',24)}Aucune activité enregistrée.</div>`;
+}
+
+/* ---------- Gestion des lancements ---------- */
+function renderLaunchList(){
+  const el = document.getElementById('launch-launchesContent'); if(!el) return;
+  el.innerHTML = LAUNCHES.map(l=>{
+    const j = joursAvant(l.date);
+    const proche = j >= 0 && j <= 45;
+    const bloq = l.id === 'lc1' ? deployBloquants().length : 0;
+    return `<div class="card" style="${proche?'border-left:3px solid var(--th-orange)':''}">
+      <div class="card-header"><div class="card-title">${ic('ti-rocket',17)}<span>${esc(l.nom)}</span></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          ${l.secteurId?sectorBadge(l.secteurId):''}
+          <select class="status-select" onchange="setLaunchField('${l.id}','statut',this.value)">
+            ${LAUNCH_STATUSES.map(s=>`<option ${l.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+      <div style="display:flex;gap:26px;flex-wrap:wrap;margin-bottom:16px">
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase">Date visée</div>
+          <div style="font-size:15px;font-weight:700">${new Date(l.date+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</div></div>
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase">Échéance</div>
+          <div style="font-size:15px;font-weight:700;color:${proche?'var(--th-orange)':'inherit'}">${j>=0?`dans ${j} jours`:`passée de ${-j} jours`}</div></div>
+        ${bloq?`<div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase">Bloquants</div>
+          <div style="font-size:15px;font-weight:700;color:var(--th-red)">${bloq} étape${bloq>1?'s':''}</div></div>`:''}
+      </div>
+      <div style="font-size:12.5px;line-height:1.75;color:var(--th-text-2);margin-bottom:12px">${esc(l.objectif)}</div>
+      <div style="font-size:12px;color:var(--th-text-3);padding-top:12px;border-top:1px solid var(--th-border)">
+        <b>Périmètre :</b> ${esc(l.perimetre)}</div>
+      ${l.risques && l.risques.length?`<div style="margin-top:14px">
+        <div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:7px">Risques identifiés</div>
+        ${l.risques.map(r=>`<div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px">
+          <span class="badge" style="background:${r.niveau==='Élevé'?'var(--th-red-bg)':'var(--th-orange-bg)'};color:${r.niveau==='Élevé'?'var(--th-red)':'var(--th-orange)'};flex-shrink:0">${esc(r.niveau)}</span>
+          <span style="font-size:12.5px;line-height:1.6;color:var(--th-text-2)">${esc(r.r)}</span></div>`).join('')}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderLaunchDeploy(){
+  const el = document.getElementById('launch-deploymentContent'); if(!el) return;
+  const faits = DEPLOY_STEPS.filter(s=>s.statut==='Fait').length;
+  const bloq = deployBloquants();
+  const l = prochainLancement();
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${faits}/${DEPLOY_STEPS.length}</div><div class="label">Étapes faites</div></div>
+      <div class="stat-card ${bloq.length?'red':''}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${bloq.length}</div><div class="label">Bloquantes restantes</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-users')}</div>
+        <div class="val">${DEPLOY_STEPS.filter(s=>s.qui==='Agence'&&s.statut!=='Fait').length}</div><div class="label">Côté agence</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${l?joursAvant(l.date):'—'}</div><div class="label">Jours restants</div></div>
+    </div>
+    ${bloq.length?`<div class="alert warn" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>${bloq.length} étape${bloq.length>1?'s':''} bloquante${bloq.length>1?'s':''}</b> empêche${bloq.length>1?'nt':''} la mise en production : ${bloq.map(s=>esc(s.etape.split('(')[0].trim())).join(' · ')}.</div></div>`
+    :`<div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-circle-check',14)}</div>
+      <div class="alert-text">Aucune étape bloquante. La mise en production peut avoir lieu.</div></div>`}
+    <table class="data-table"><thead><tr><th>Étape</th><th>Responsable</th><th>Bloquant</th><th>Statut</th></tr></thead><tbody>
+      ${DEPLOY_STEPS.map(s=>`<tr style="${s.statut==='Fait'?'opacity:.6':''}">
+        <td class="dt-title">${esc(s.etape)}</td>
+        <td><span class="badge ${s.qui==='Agence'?'blue':'gray'}">${esc(s.qui)}</span></td>
+        <td>${s.bloquant?`<span class="badge" style="background:var(--th-red-bg);color:var(--th-red)">Bloquant</span>`:'<span style="color:var(--th-text-3)">—</span>'}</td>
+        <td><select class="status-select" onchange="setDeploy('${s.id}',this.value)">
+          ${DEPLOY_STATUSES.map(x=>`<option ${s.statut===x?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}
+    </tbody></table>
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',16)}<span>Les étapes marquées <b>côté agence</b> ne dépendent pas de vous : c'est la liste à passer en revue avec Jonathan.</span></div>`;
+}
+
+function renderLaunchTracking(){
+  const el = document.getElementById('launch-trackingContent'); if(!el) return;
+  const l = prochainLancement();
+  const j = l ? joursAvant(l.date) : null;
+  if(l && j > 0){
+    el.innerHTML = `<div class="waiting-block">${ic('ti-chart-line',22)}
+      <p><b>Le lancement n'a pas encore eu lieu.</b><br>
+      <span style="font-size:11.5px">Les résultats apparaîtront ici après le ${new Date(l.date+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} :
+      clients signés, MRR généré, coût d'acquisition, origine des premiers clients. Tout sera lu depuis Prospection, Marketing et Finances.</span></p></div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-header"><div class="card-title">${ic('ti-target',17)}<span>Ce qui sera mesuré</span></div></div>
+        <div style="font-size:12.5px;line-height:2.1">
+          ${[['Clients signés les 30 premiers jours','Prospection commerciale'],
+             ['MRR généré par le lancement','Clients gagnés'],
+             ["Coût d'acquisition réel du premier client",'Marketing + Commissions'],
+             ['Origine des premiers clients','Analyse & résultats'],
+             ['Écart entre objectif et réalisé','Objectifs & OKR']]
+            .map(x=>`<div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">${x[0]}</span><b style="font-size:11.5px">${x[1]}</b></div>`).join('')}
+        </div></div>`;
+    return;
+  }
+  const clients30 = WON_CLIENTS.filter(c=>l && joursAvant(c.signature) > -31);
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green"><div class="val">${clients30.length}</div><div class="label">Clients depuis le lancement</div></div>
+      <div class="stat-card blue"><div class="val">${eur(clients30.reduce((s,c)=>s+c.mrr,0))}</div><div class="label">MRR généré</div></div>
+      <div class="stat-card"><div class="val">${finCAC()?eur(finCAC().cac):'—'}</div><div class="label">Coût d'acquisition</div></div>
+      <div class="stat-card purple"><div class="val">${scopedProspects().filter(p=>!['Gagné','Perdu'].includes(p.stage)).length}</div><div class="label">Pipeline restant</div></div>
+    </div>
+    <div class="hint-bar">${ic('ti-link',16)}<span>Tout est lu depuis <b>Clients gagnés</b>, <b>Finances</b> et <b>Prospection</b>.</span></div>`;
+}
+
+function renderLaunchAll(){ renderLaunchList(); renderLaunchDeploy(); renderLaunchTracking(); renderLaunch(); }
+
+/* ---------- Objectifs & OKR ---------- */
+function renderOkrObjectives(){
+  const el = document.getElementById('okr-objectivesContent'); if(!el) return;
+  const ecoule = tempsEcoulePct();
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">L'avancement des résultats clés est <b>lu dans les modules</b>, jamais saisi. Vous ne réglez que la cible.</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-target')}</div>
+        <div class="val">${OBJECTIVES.length}</div><div class="label">Objectifs du trimestre</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-chart-line')}</div>
+        <div class="val">${Math.round(OBJECTIVES.reduce((s,o)=>s+objPct(o),0)/(OBJECTIVES.length||1))}%</div><div class="label">Avancement moyen</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${ecoule}%</div><div class="label">Temps écoulé</div></div>
+      <div class="stat-card ${OBJECTIVES.filter(o=>ecoule-objPct(o)>25).length?'red':'green'}"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${OBJECTIVES.filter(o=>ecoule-objPct(o)>25).length}</div><div class="label">En retard sur le temps</div></div>
+    </div>
+
+    ${OBJECTIVES.map(o=>{
+      const p = objPct(o); const retard = ecoule - p > 25;
+      return `<div class="card" style="${retard?'border-left:3px solid var(--th-orange)':''}">
+        <div class="card-header">
+          <div class="card-title">${ic('ti-target',17)}<span>${esc(o.titre)}</span></div>
+          <div style="display:flex;gap:9px;align-items:center">
+            <span class="badge gray">${esc(o.periode)}</span>
+            <select class="status-select" onchange="setObjField('${o.id}','statut',this.value)">
+              ${OBJ_STATUSES.map(s=>`<option ${o.statut===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+
+        <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:12px">
+          <span style="font-size:30px;font-weight:800;color:${retard?'var(--th-orange)':'var(--th-green)'};line-height:1">${p}%</span>
+          <span style="font-size:12.5px;color:var(--th-text-2)">${retard?`en retard — ${ecoule}% du trimestre est écoulé`:`en bonne voie — ${ecoule}% du trimestre est écoulé`}</span></div>
+        <div class="fin-bar-track" style="height:9px;margin-bottom:16px">
+          <div class="fin-bar-fill" style="width:${p}%;background:${retard?'var(--th-orange)':'var(--th-green)'}"></div>
+          <div class="obj-marker" style="left:${ecoule}%"></div></div>
+
+        <div style="font-size:12.5px;line-height:1.75;color:var(--th-text-2);padding:12px 14px;background:var(--th-bg-alt);border-radius:11px;margin-bottom:16px">
+          ${ic('ti-bulb',14)} ${esc(o.pourquoi)}</div>
+
+        <table class="data-table" style="margin:0"><thead><tr><th>Résultat clé</th><th>Source</th><th>Actuel</th><th>Cible</th><th style="width:150px">Avancement</th></tr></thead><tbody>
+          ${o.kr.map(k=>{ const src = KR_SOURCES[k.source]; const v = krValeur(k); const pc = krPct(k);
+            return `<tr>
+              <td class="dt-title">${esc(k.titre)}</td>
+              <td>${src&&src.lire?`<span class="badge blue" style="font-size:10px">${ic('ti-link',10)} ${esc(src.label)}</span>`
+                :'<span class="badge gray" style="font-size:10px">Manuel</span>'}</td>
+              <td style="font-weight:700">${src&&src.lire?`${v}${src.unite}`
+                :`<input class="stat-input" type="number" value="${k.valeur||0}" style="width:74px" onchange="setKrValeur('${o.id}','${k.id}',this.value)">`}</td>
+              <td><input class="stat-input" type="number" value="${k.cible}" style="width:84px" onchange="setKrCible('${o.id}','${k.id}',this.value)"></td>
+              <td><div style="display:flex;align-items:center;gap:8px">
+                <div class="fin-bar-track" style="flex:1"><div class="fin-bar-fill" style="width:${pc}%;background:${pc>=100?'var(--th-green)':'var(--th-orange)'}"></div></div>
+                <span style="font-size:11.5px;font-weight:700;white-space:nowrap">${pc}%</span></div></td></tr>`;
+          }).join('')}
+        </tbody></table>
+      </div>`;
+    }).join('')}`;
+}
+
+function renderOkrReview(){
+  const el = document.getElementById('okr-reviewContent'); if(!el) return;
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin:0;max-width:640px">
+        Une revue fige l'avancement du jour et ce que vous en pensez. C'est ce qui permet de voir, dans deux mois, si une décision a produit un effet.</p>
+      <button class="add-btn" onclick="addReview()">${ic('ti-plus',14)} Nouvelle revue</button></div>
+    ${OKR_REVIEWS.length ? OKR_REVIEWS.map(r=>`<div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-history',17)}<span>${fmtDate(r.date)}</span></div>
+        <span class="badge gray">${esc(r.qui)}</span></div>
+      <div style="font-size:13px;line-height:1.75;margin-bottom:16px">${esc(r.note)}</div>
+      <div style="font-size:12.5px;line-height:2;padding-top:12px;border-top:1px solid var(--th-border)">
+        ${r.photo.map(p=>`<div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">${esc(p.titre)}</span><b>${p.pct}%</b></div>`).join('')}
+      </div></div>`).join('')
+    : `<div class="empty">${ic('ti-history',24)}Aucune revue enregistrée. La première donnera un point de comparaison.</div>`}`;
+}
+
+function renderOkrAll(){ renderOkrObjectives(); renderOkrReview(); }
+function renderCockpitAll(){ renderDashboardHome(); renderDashDecisions(); renderDashWatch(); renderDashActivity(); renderLaunchAll(); renderOkrAll(); }
+
 
 /* ================= DAILY PLANNER ================= */
 let pendingImpact = false;
@@ -12579,7 +13137,7 @@ async function init(){
 /* Rend tous les modules. Appelé au démarrage et après une reconstruction
    du DOM (changement d'affichage des sections à venir). */
 function refreshAll(){
-  renderDashboardHome(); renderPlanner(); renderIdeaBox();
+  renderCockpitAll(); renderPlanner(); renderIdeaBox();
   refreshMktgAll();
   renderSalesAll();
   renderFbStats(); renderFeedbacks();
