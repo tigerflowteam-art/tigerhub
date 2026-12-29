@@ -461,6 +461,38 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .mp-link:hover{border-color:var(--th-orange);color:var(--th-orange)}
 .mp-block{border-top:1px solid var(--th-border);padding-top:14px;margin-top:14px}
 .mp-lab{font-size:10.5px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
+.res-block{border:1px solid var(--th-border);border-radius:13px;padding:13px 14px;margin-bottom:11px;background:var(--th-bg-alt)}
+.res-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.res-texte{font-size:12.5px;line-height:1.65;color:var(--th-text-2);background:var(--th-card);border-radius:9px;padding:10px 12px;margin-bottom:9px}
+.res-dates{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--th-text-2);align-items:center}
+.res-dates span{display:inline-flex;align-items:center;gap:4px}
+.res-hist{margin-top:9px;padding-top:9px;border-top:1px dashed var(--th-border);font-size:11px;color:var(--th-text-3);line-height:1.8}
+.res-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
+.brand-swatch{width:100%;height:52px;border-radius:10px;border:1px solid var(--th-border)}
+.api-card{border:1px solid var(--th-border);border-radius:13px;padding:14px 15px;margin-bottom:11px}
+.fin-bar-row{display:flex;align-items:center;gap:12px;padding:7px 0}
+.fin-bar-lab{font-size:12.5px;font-weight:600;width:150px;flex-shrink:0;color:var(--th-text-2)}
+.fin-bar-track{flex:1;background:var(--th-bg-alt);border-radius:6px;height:7px;overflow:hidden;min-width:40px}
+.fin-bar-fill{height:100%;border-radius:6px;transition:width .3s}
+.fin-bar-val{font-size:12.5px;font-weight:700;width:96px;text-align:right;flex-shrink:0}
+.fin-cat-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block}
+.be-dot{width:13px;height:13px;border-radius:4px;background:var(--th-bg-alt);border:1px solid var(--th-border)}
+.be-dot.on{background:var(--th-orange);border-color:var(--th-orange)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1100px){.grid-3{grid-template-columns:1fr}}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:1400px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi-card{background:var(--th-card);border:1px solid var(--th-border);border-radius:14px;padding:16px 17px;box-shadow:var(--th-shadow-sm)}
+.kpi-lab{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--th-text-3);margin-bottom:7px}
+.kpi-val{font-size:22px;font-weight:800;line-height:1.15}
+.kpi-sub{font-size:11.5px;color:var(--th-text-2);margin-top:4px}
+.kpi-src{font-size:10.5px;color:var(--th-text-3);margin-top:9px;padding-top:8px;border-top:1px solid var(--th-border);display:flex;align-items:center;gap:4px}
+.cat-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:1100px){.cat-list{grid-template-columns:1fr}}
+.cat-row{display:flex;align-items:center;gap:11px;background:var(--th-bg-alt);border-radius:11px;padding:11px 13px}
+.sim-result{background:var(--th-bg-alt);border-radius:14px;padding:20px;margin-top:18px}
+.batch-row{display:flex;align-items:center;gap:14px;background:var(--th-card);border:1px solid var(--th-border);border-radius:14px;padding:15px 17px;margin-bottom:10px;box-shadow:var(--th-shadow-sm);flex-wrap:wrap}
 .sign-flow{display:flex;align-items:flex-start;gap:0}
 .sf-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
 .sf-dot{width:22px;height:22px;border-radius:50%;background:var(--th-bg-alt);border:2px solid var(--th-border);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
@@ -784,6 +816,7 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 </aside>
 <div id="app"></div>
 <div class="modal-overlay" id="wizard-overlay"><div class="wiz-modal"><div id="wizard-body"></div></div></div>
+<div class="modal-overlay" id="sim-overlay"><div class="wiz-modal" style="max-width:580px"><div id="sim-body"></div></div></div>
 <div class="modal-overlay" id="nc-overlay"><div class="wiz-modal" style="max-width:620px"><div id="nc-body"></div></div></div>
 <div class="modal-overlay" id="nq-overlay"><div class="wiz-modal" style="max-width:640px"><div id="nq-body"></div></div></div>
 <div class="modal-overlay" id="nm-overlay"><div class="wiz-modal" style="max-width:640px"><div id="nm-body"></div></div></div>
@@ -817,6 +850,8 @@ const ICONS = {
 'alert-triangle':'<path d="M12 3 L22 20 H2 Z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/>',
 'archive':'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="4" y="8" width="16" height="12" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/>',
 'bell':'<path d="M6 9a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 004 0"/>',
+'clock':'<circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15.5,14"/>',
+'dots':'<circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
 'bolt':'<path d="M13 2 L4 14h6l-1 8 9-12h-6z"/>',
 'book':'<path d="M12 5c-2-1-5-1-8 0v13c3-1 6-1 8 0 2-1 5-1 8 0V5c-3-1-6-1-8 0z"/><line x1="12" y1="5" x2="12" y2="18"/>',
 'books':'<path d="M4 4h4v16H4z"/><path d="M10 5c2-1 5-1 8 0v13c-3-1-6-1-8 0z"/>',
@@ -879,7 +914,8 @@ const ICONS = {
 'pencil':'<path d="M4 20l3-1 10-10-2-2L5 17z"/><line x1="15" y1="6" x2="18" y2="9"/>',
 'percentage':'<circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><line x1="18" y1="6" x2="6" y2="18"/>',
 'phone':'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 013 5a1 1 0 011-1z"/>',
-'photo':'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l6-6 4 4 3-3 3 3"/>',
+'palette':'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="14" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M12 21a3 3 0 010-6h1.5a2 2 0 100-4"/>',
+  'photo':'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l6-6 4 4 3-3 3 3"/>',
 'plus':'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
 'presentation':'<rect x="3" y="4" width="18" height="12" rx="1"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/><polyline points="7,12 10,9 13,11 17,7"/>',
 'puzzle':'<path d="M9 4h4v2a2 2 0 004 0V4h4v4h-2a2 2 0 000 4h2v4h-4v-2a2 2 0 00-4 0v2H9v-4H7a2 2 0 010-4h2z"/>',
@@ -1039,15 +1075,15 @@ const MODULES = [
     { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Niveaux de gravité, notifications." },
   ]},
   { id:'finance', label:'Finances', group:"🏢 Pilotage de l'entreprise", icon:'ti-currency-euro', sections:[
-    { id:'fin-dashboard', label:'Dashboard financier', icon:'ti-chart-donut-3', kind:'finDashboard' },
+    { id:'fin-dashboard', label:'Tableau de bord', icon:'ti-chart-donut-3', kind:'finDashboard' },
     { id:'revenue', label:'Revenus', icon:'ti-trending-up', kind:'finRevenue' },
     { id:'expenses', label:'Dépenses', icon:'ti-trending-down', kind:'finExpenses' },
-    { id:'marketing', label:'Marketing', icon:'ti-speakerphone', desc:"Détail des dépenses marketing par canal." },
-    { id:'commissions', label:'Commissions', icon:'ti-percentage', desc:"Commissions dues, lues depuis Prospection commerciale." },
-    { id:'treasury', label:'Trésorerie', icon:'ti-building-bank', desc:"Trésorerie disponible dans le temps." },
-    { id:'forecast', label:'Prévisions', icon:'ti-chart-line', desc:"Projection des revenus et dépenses." },
-    { id:'kpi', label:'KPI', icon:'ti-target', desc:"MRR, marge, coût d'acquisition." },
-    { id:'settings', label:'Paramètres', icon:'ti-settings', desc:"Devise, catégories, objectifs." },
+    { id:'marketing', label:'Coûts marketing', icon:'ti-speakerphone', kind:'finMarketing' },
+    { id:'commissions', label:'Commissions', icon:'ti-percentage', kind:'finCommissions' },
+    { id:'treasury', label:'Trésorerie', icon:'ti-building-bank', kind:'finTreasury' },
+    { id:'forecast', label:'Prévisions', icon:'ti-chart-line', kind:'finForecast' },
+    { id:'kpi', label:'KPI', icon:'ti-target', kind:'finKpi' },
+    { id:'settings', label:'Paramètres', icon:'ti-settings', kind:'finSettings' },
   ]},
   { id:'team', label:'Équipe & ressources', icon:'ti-users', sections:[
     { id:'people', label:'Personnes', icon:'ti-users', desc:"Freelances, prestataires et collaborateurs." },
@@ -1300,22 +1336,15 @@ function panelTemplate(moduleId, s){
         <button class="add-btn" id="${p}-addBtn">Ajouter</button>
       </div></div><div id="${p}-content"></div>`;
     case 'bugsCritical': return `<h1>Bugs critiques</h1><p class="subtitle">Vue filtrée des bugs ouverts marqués critiques</p><div id="${p}-criticalContent"></div>`;
-    case 'finDashboard': return `<h1>Dashboard financier</h1><p class="subtitle">Comment évolue mon entreprise ?</p><div class="stats-grid" id="${p}-statsGrid"></div>
-      <p style="font-size:12px;color:var(--th-text-2)">Dépenses marketing lues depuis Marketing, valeur clients gagnés lue depuis Prospection commerciale.</p>`;
-    case 'finRevenue': return `
-      <h1>Revenus</h1><p class="subtitle">Entrées manuelles, en complément des clients gagnés</p>
-      <div class="capture"><div class="capture-row">
-        <input type="text" id="${p}-revLabel" placeholder="Source du revenu...">
-        <input type="number" id="${p}-revAmount" placeholder="Montant €">
-        <button class="add-btn" id="${p}-addRevBtn">Ajouter</button>
-      </div></div><div id="${p}-revenueContent"></div>`;
-    case 'finExpenses': return `
-      <h1>Dépenses</h1><p class="subtitle">Entrées manuelles, en complément du budget marketing</p>
-      <div class="capture"><div class="capture-row">
-        <input type="text" id="${p}-expLabel" placeholder="Nature de la dépense...">
-        <input type="number" id="${p}-expAmount" placeholder="Montant €">
-        <button class="add-btn" id="${p}-addExpBtn">Ajouter</button>
-      </div></div><div id="${p}-expenseContent"></div>`;
+    case 'finDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Combien j'ai, combien je brûle, combien de temps je tiens</p></div></div><div id="${p}-dashboardContent"></div>`;
+    case 'finRevenue': return `<div class="page-head"><div><h1>Revenus</h1><p class="subtitle">Abonnements lus depuis les clients gagnés, plus les revenus ponctuels</p></div></div><div id="${p}-revenueContent"></div>`;
+    case 'finExpenses': return `<div class="page-head"><div><h1>Dépenses</h1><p class="subtitle">Charges d'exploitation — la seule saisie financière de TigerHub</p></div></div><div id="${p}-expensesContent"></div>`;
+    case 'finMarketing': return `<div class="page-head"><div><h1>Coûts marketing</h1><p class="subtitle">Dépenses réelles par canal, lues depuis le module Marketing</p></div></div><div id="${p}-marketingContent"></div>`;
+    case 'finCommissions': return `<div class="page-head"><div><h1>Commissions</h1><p class="subtitle">Engagement commercial consolidé, lu depuis Prospection</p></div></div><div id="${p}-commissionsContent"></div>`;
+    case 'finTreasury': return `<div class="page-head"><div><h1>Trésorerie</h1><p class="subtitle">Solde dans le temps et projection sur 12 mois</p></div></div><div id="${p}-treasuryContent"></div>`;
+    case 'finForecast': return `<div class="page-head"><div><h1>Prévisions</h1><p class="subtitle">Quand atteindrez-vous l'équilibre, et que faut-il vendre</p></div></div><div id="${p}-forecastContent"></div>`;
+    case 'finKpi': return `<div class="page-head"><div><h1>KPI</h1><p class="subtitle">Les indicateurs qui comptent, et d'où vient chaque chiffre</p></div></div><div id="${p}-kpiContent"></div>`;
+    case 'finSettings': return `<div class="page-head"><div><h1>Paramètres</h1><p class="subtitle">Trésorerie de départ, objectifs et tarification</p></div></div><div id="${p}-settingsContent"></div>`;
     case 'cwDashboard': return `<h1>Tableau de bord</h1><p class="subtitle">Que font mes concurrents et quelles opportunités puis-je saisir ?</p><div class="stats-grid" id="${p}-statsGrid"></div>`;
     case 'cwCompetitors': return `
       <h1>Concurrents</h1><p class="subtitle">Ceux que tu surveilles activement</p>
@@ -1844,7 +1873,134 @@ const CONTENTS = [
   { id:'ct11', titre:"Email — Reprise du guide réglementaire", type:'Email', statut:'Idée', canal:'Email', sectorId:'derat', segmentId:'seg2', campIdx:null, date:'2026-10-08',
     objectif:'Réactivation', responsable:'Sophie', parentId:'ct1', timeEst:2, timeReal:0, costEst:0, costReal:0,
     brief:"Renvoyer le guide aux contacts qui ne l'ont pas ouvert.", message:"", cta:"" },
+
+  /* Posts réellement publiés — un texte par réseau, dates prévues et réelles */
+  { id:'ct12', titre:"Post — Pourquoi TigerFlow ?", type:'Post', statut:'Publié', canal:'LinkedIn', sectorId:'derat', segmentId:'seg1', campIdx:null, date:'2026-11-13',
+    objectif:'Notoriété', responsable:'Sophie', parentId:null, timeEst:2, timeReal:3, costEst:0, costReal:0,
+    brief:"Premier post des trois pages : dire d'où vient TigerFlow et pour qui il est fait.",
+    message:"Un logiciel né du terrain, pas d'un bureau", cta:"Suivre le projet",
+    autresCanaux:['Facebook','Instagram'],
+    reseaux:{
+      'LinkedIn': { texte:"Version longue — le constat terrain, les outils éclatés, ce que TigerFlow remplace.", format:'1080×1350', statut:'Publié', datePrevue:'2026-11-13', datePubliee:'2026-11-13', url:'', historique:[] },
+      'Facebook': { texte:"Version intermédiaire — même fond, ton plus direct.", format:'1080×1080', statut:'Publié', datePrevue:'2026-11-13', datePubliee:'2026-11-13', url:'', historique:[] },
+      'Instagram':{ texte:"Version courte — une accroche et la promesse.", format:'1080×1350', statut:'Publié', datePrevue:'2026-11-13', datePubliee:'2026-11-13', url:'', historique:[] },
+    } },
+
+  { id:'ct13', titre:"Post conseil — Intervention terminée, facture impayée ?", type:'Post', statut:'Publié', canal:'LinkedIn', sectorId:'derat', segmentId:'seg1', campIdx:null, date:'2026-11-25',
+    objectif:'Notoriété', responsable:'Sophie', parentId:null, timeEst:3, timeReal:4, costEst:0, costReal:0,
+    brief:"Trois réflexes pour être payé sur place : annoncer le prix dès le devis, faire signer le rapport avant de partir, encaisser sur place.",
+    message:"Être payé avant de quitter le chantier", cta:"Votre astuce ?",
+    autresCanaux:['Facebook','Instagram'],
+    reseaux:{
+      'LinkedIn': { texte:"Version longue avec les 3 réflexes détaillés et la question aux dératiseurs, déboucheurs et vidangeurs.", format:'1080×1350', statut:'Publié', datePrevue:'2026-11-25', datePubliee:'2026-11-25', url:'', historique:[] },
+      'Facebook': { texte:"Accroche « Je vous paie la semaine prochaine » puis les 3 réflexes.", format:'1080×1080', statut:'Publié', datePrevue:'2026-11-25', datePubliee:'2026-11-25', url:'', historique:[] },
+      'Instagram':{ texte:"Version courte « Payé avant de remonter dans le camion ».", format:'1080×1350', statut:'Publié', datePrevue:'2026-11-25', datePubliee:'2026-11-25', url:'', historique:[] },
+    } },
+
+  { id:'ct14', titre:"Post — Le planning sur WhatsApp, ça finit par coincer", type:'Post', statut:'Publié', canal:'LinkedIn', sectorId:'derat', segmentId:'seg1', campIdx:null, date:'2026-12-08',
+    objectif:'Acquisition', responsable:'Sophie', parentId:null, timeEst:3, timeReal:5, costEst:0, costReal:0,
+    brief:"Les messages du quotidien (RDV déplacé, code portail, 2e passage) contre un seul planning avec adresse, code d'accès et historique client.",
+    message:"Un seul planning, pas dix conversations", cta:"Votre planning tourne sur quoi ?",
+    autresCanaux:['Facebook','Instagram'],
+    reseaux:{
+      'LinkedIn': { texte:"Version longue — les messages éparpillés, puis le planning unique.", format:'1080×1350', statut:'Publié', datePrevue:'2026-11-27', datePubliee:'2026-12-08', url:'',
+        historique:[{d:'2026-11-27',e:"Décalé — nouveau design à refaire en fond clair",qui:'Sophie'},
+                    {d:'2026-12-08',e:"Publié avec une vraie capture du calendrier",qui:'Sophie'}] },
+      'Facebook': { texte:"Accroche sur les messages du quotidien.", format:'1080×1080', statut:'Publié', datePrevue:'2026-11-27', datePubliee:'2026-12-08', url:'',
+        historique:[{d:'2026-11-27',e:'Décalé avec les autres réseaux',qui:'Sophie'}] },
+      'Instagram':{ texte:"Version courte.", format:'1080×1350', statut:'Publié', datePrevue:'2026-11-27', datePubliee:'2026-12-08', url:'',
+        historique:[{d:'2026-11-27',e:'Décalé avec les autres réseaux',qui:'Sophie'}] },
+    } },
+
+  { id:'ct15', titre:"Post conseil — Client absent = déplacement perdu", type:'Post', statut:'Idée', canal:'LinkedIn', sectorId:'derat', segmentId:'seg1', campIdx:null, date:'2027-01-08',
+    objectif:'Notoriété', responsable:'Sophie', parentId:null, timeEst:3, timeReal:0, costEst:0, costReal:0,
+    brief:"Confirmer le créneau par écrit, rappel SMS la veille, acompte à la signature du devis.",
+    message:"Un déplacement pour rien, c'est une journée entamée", cta:"Comment vous faites ?",
+    autresCanaux:['Facebook','Instagram'],
+    reseaux:{
+      'LinkedIn': { texte:"", format:'1080×1350', statut:'À écrire', datePrevue:'2027-01-08', datePubliee:null, url:'', historique:[] },
+      'Facebook': { texte:"", format:'1080×1080', statut:'À écrire', datePrevue:'2027-01-08', datePubliee:null, url:'', historique:[] },
+      'Instagram':{ texte:"", format:'1080×1350', statut:'À écrire', datePrevue:'2027-01-08', datePubliee:null, url:'', historique:[] },
+    } },
 ];
+
+/* ---------- Publication multi-réseau ----------
+   Un même post n'a pas le même texte sur LinkedIn, Facebook et Instagram.
+   Chaque réseau a son propre texte, son format, son statut et ses dates. */
+const RESEAU_STATUSES = ['À écrire','Rédigé','Visuel à faire','Prêt','Programmé','Publié','Décalé','Abandonné'];
+const RESEAU_STATUS_STYLE = {
+  'À écrire':{c:'var(--th-text-2)',bg:'var(--th-bg-alt)'},
+  'Rédigé':{c:'var(--th-blue)',bg:'var(--th-blue-bg)'},
+  'Visuel à faire':{c:'var(--th-purple)',bg:'var(--th-purple-bg)'},
+  'Prêt':{c:'var(--th-orange)',bg:'var(--th-orange-bg)'},
+  'Programmé':{c:'var(--th-orange)',bg:'var(--th-orange-bg)'},
+  'Publié':{c:'var(--th-green)',bg:'var(--th-green-bg)'},
+  'Décalé':{c:'var(--th-red)',bg:'var(--th-red-bg)'},
+  'Abandonné':{c:'var(--th-text-3)',bg:'var(--th-bg-alt)'},
+};
+const RESEAU_FORMATS = { 'LinkedIn':'1080×1350', 'Facebook':'1080×1080', 'Instagram':'1080×1350',
+  'TikTok':'1080×1920', 'YouTube':'1920×1080', 'Email':'600 px de large', 'Blog':'1200×630 (vignette)' };
+
+/* ---------- Charte graphique ----------
+   Référence unique : les visuels ne se refabriquent pas de mémoire. */
+const BRAND = {
+  police: 'Inter',
+  couleurs: [
+    { nom:'Tiger Orange', hex:'#FF6B00', usage:'Couleur principale, accent' },
+    { nom:'White',        hex:'#FFFFFF', usage:'Fond clair, logo inversé' },
+    { nom:'Ink Black',    hex:'#1A1B1E', usage:'Texte, fond sombre' },
+  ],
+  logos: [
+    { nom:'Logo complet — fond sombre', usage:'Posts sur fond noir' },
+    { nom:'Logo complet — fond clair',  usage:'Posts sur fond blanc ou crème' },
+    { nom:'Logo tout noir',             usage:'Sur fond orange' },
+    { nom:'Logo tout blanc',            usage:'Sur photo ou fond foncé' },
+    { nom:'Tête de tigre — carrée',     usage:'Photo de profil, favicon' },
+    { nom:'Tête de tigre — arrondie',   usage:"Icône d'application" },
+  ],
+  regles: [
+    "Ne jamais retaper le mot TIGERFLOW avec une police — utiliser les fichiers du pack logo",
+    "Privilégier les fonds clairs : les fonds sombres ont été jugés fatigants à l'usage",
+    "Préférer de vraies captures du logiciel aux illustrations génériques",
+    "Sous-titres sobres, en bas de la vidéo, assez longs pour être lus",
+  ],
+};
+
+/* ---------- Comptes des réseaux sociaux ----------
+   État de connexion réel. Rien n'est simulé : tant qu'un compte n'est pas
+   connecté, les chiffres se relèvent à la main. */
+const SOCIAL_ACCOUNTS = {
+  'Facebook': { compte:'TigerFlow Logiciel', url:'facebook.com/tigerflow.logiciel', connecte:false,
+    api:'Graph API — Page Insights', difficulte:'Accessible', delai:'Quelques jours',
+    apporte:['Impressions et portée des posts','Abonnés et leur évolution','Engagement par publication','Clics sur les liens'],
+    prerequis:['Application Meta for Developers','Page administrée par vous (tâche ANALYZE)','Permissions read_insights et pages_read_engagement'],
+    note:"Pas d'App Review tant que l'application ne sert qu'à vos propres pages." },
+  'Instagram': { compte:'TigerFlow Logiciel', url:'', connecte:false,
+    api:'Instagram Graph API', difficulte:'Accessible', delai:'Quelques jours',
+    apporte:['Portée et impressions','Abonnés et démographie','Engagement par publication','Vues de profil'],
+    prerequis:['Compte professionnel lié à la Page Facebook','Même application Meta que Facebook'],
+    note:"Passe par la même application que Facebook — une seule connexion pour les deux." },
+  'Meta Ads': { compte:'—', url:'', connecte:false,
+    api:'Marketing API', difficulte:'Accessible', delai:'Quelques jours',
+    apporte:['Dépense réelle par campagne','Impressions, clics, CPC, CPM','Conversions déclarées','Audiences touchées'],
+    prerequis:['Compte publicitaire Meta','Même application Meta','Permission ads_read'],
+    note:"C'est la connexion qui alimenterait automatiquement le coût réel dans Analyse & résultats." },
+  'LinkedIn': { compte:'TigerFlow Logiciel', url:'linkedin.com/company/tigerflow-logiciel', connecte:false,
+    api:'Community Management API', difficulte:'Difficile', delai:'1 à 4 semaines de validation',
+    apporte:['Vues et clics de la page','Gains et démographie des abonnés','Statistiques par publication','Commentaires et réactions'],
+    prerequis:['Société enregistrée (TIGERFLOW Limited)','Adresse email professionnelle sur le domaine tigerflow.io','Candidature Community Management, palier Développement puis Standard','Démonstration vidéo de chaque cas d\'usage'],
+    note:"Le plus contraignant : jeton à renouveler tous les 60 jours, et l'email pro sur le domaine est obligatoire." },
+  'TikTok': { compte:'—', url:'', connecte:false,
+    api:'Business Account API', difficulte:'Moyenne', delai:'Quelques semaines',
+    apporte:['Vues et engagement','Démographie (dès 100 abonnés)','Statistiques par vidéo'],
+    prerequis:['Compte TikTok Business','Email professionnel sur le domaine','Candidature développeur'],
+    note:"La démographie n'est accessible qu'à partir de 100 abonnés." },
+  'YouTube': { compte:'—', url:'', connecte:false,
+    api:'YouTube Analytics API', difficulte:'Accessible', delai:'Quelques jours',
+    apporte:['Vues, durée de visionnage','Sources de trafic','Abonnés gagnés par vidéo'],
+    prerequis:['Chaîne YouTube','Projet Google Cloud','Connexion du propriétaire de la chaîne'],
+    note:"Les règles de YouTube interdisent de mélanger ses chiffres avec des données externes dans un produit publié — usage privé uniquement." },
+};
 
 /* ---------- Expérimentations : hypothèse + conclusion obligatoires ---------- */
 const EXP_STATUSES = ['À préparer','En cours','À analyser','Décision à prendre','Validée','Arrêtée','Abandonnée'];
@@ -2244,6 +2400,15 @@ function renderMktgOverview(){
   if(contentsToCreate.length) alerts.push({ txt:`<b>${contentsToCreate.length} contenus</b> ne sont pas encore prêts alors que le lancement approche.`, section:'contents' });
   const lpMissing = LAUNCH_CHECKLIST.find(x=>x.label==='Landing page' && x.done<x.total);
   if(lpMissing) alerts.push({ txt:`La <b>landing page</b> n'est pas publiée alors que des campagnes sont prêtes à partir.`, section:'contents' });
+  /* Publications dont la date prévue est passée sans publication */
+  const retards = postsEnRetard();
+  if(retards.length){
+    const parPost = {};
+    retards.forEach(x=>{ (parPost[x.ct.id] = parPost[x.ct.id] || { ct:x.ct, reseaux:[] }).reseaux.push(x.res); });
+    Object.values(parPost).slice(0,3).forEach(p=>{
+      alerts.push({ txt:`<b>${esc(p.ct.titre)}</b> devait être publié le ${fmtDate(p.ct.reseaux[p.reseaux[0]].datePrevue)} sur ${p.reseaux.join(', ')} — toujours pas en ligne.`, section:'contents' });
+    });
+  }
 
   const zoneAlertes = `
     <div class="zone-label zone-red">${ic('ti-alert-triangle',14)} Alertes</div>
@@ -3857,6 +4022,77 @@ function setContentType(v){ contentTypeFilter = v; renderMktgContents(); }
 function setContentSearch(v){ contentSearch = v.toLowerCase(); renderMktgContents(); }
 function shiftCal(d){ calOffset += d; renderMktgContents(); }
 function setCalView(v){ calView = v; renderMktgContents(); }
+/* ---------- Actions de publication par réseau ----------
+   Un décalage ne remplace jamais la date prévue : il s'ajoute à l'historique. */
+function setReseauStatut(ctId, res, statut){
+  const ct = contentById(ctId); if(!ct || !ct.reseaux || !ct.reseaux[res]) return;
+  const r = ct.reseaux[res]; const avant = r.statut;
+  r.statut = statut;
+  if(statut==='Publié' && !r.datePubliee) r.datePubliee = todayISO();
+  if(statut!=='Publié') r.datePubliee = null;
+  (r.historique = r.historique || []).push({ d:todayISO(), e:`Statut : ${avant} → ${statut}`, qui:CURRENT_USER.nom });
+  syncContentStatut(ct);
+  renderMktgContents();
+}
+function marquerPublie(ctId, res){
+  const ct = contentById(ctId); if(!ct || !ct.reseaux || !ct.reseaux[res]) return;
+  const r = ct.reseaux[res];
+  const d = prompt(`Date de publication sur ${res} :`, todayISO());
+  if(!d) return;
+  r.statut = 'Publié'; r.datePubliee = d;
+  const decale = r.datePrevue && d !== r.datePrevue;
+  (r.historique = r.historique || []).push({ d, e:`Publié sur ${res}${decale?` (prévu le ${fmtDate(r.datePrevue)})`:''}`, qui:CURRENT_USER.nom });
+  syncContentStatut(ct);
+  renderMktgContents();
+}
+function decalerPost(ctId, res){
+  const ct = contentById(ctId); if(!ct || !ct.reseaux || !ct.reseaux[res]) return;
+  const r = ct.reseaux[res];
+  const raison = prompt(`Décaler la publication sur ${res}\n\nRaison :`, 'Visuel à refaire');
+  if(!raison || !raison.trim()) return;
+  const nouvelle = prompt('Nouvelle date prévue :', r.datePrevue || todayISO());
+  if(!nouvelle) return;
+  (r.historique = r.historique || []).push({ d:todayISO(), e:`Décalé du ${fmtDate(r.datePrevue)} au ${fmtDate(nouvelle)} — ${raison.trim()}`, qui:CURRENT_USER.nom });
+  r.statut = 'Décalé'; r.datePrevue = nouvelle;
+  syncContentStatut(ct);
+  renderMktgContents();
+}
+/* Le statut global du contenu se déduit des réseaux : il ne se saisit pas deux fois */
+function syncContentStatut(ct){
+  if(!ct.reseaux) return;
+  /* « Idée » et « Archivé » sont des décisions, pas des états de production :
+     la synchronisation ne les écrase jamais. */
+  if(ct.statut==='Idée' || ct.statut==='Archivé') return;
+  const statuts = Object.values(ct.reseaux).map(r=>r.statut);
+  const actifs = statuts.filter(s=>s!=='Abandonné');
+  if(!actifs.length) return;
+  if(actifs.every(s=>s==='Publié')) ct.statut = 'Publié';
+  else if(actifs.some(s=>s==='Publié')) ct.statut = 'Programmé';
+  else if(actifs.some(s=>s==='Décalé')) ct.statut = 'À préparer';
+  else if(actifs.every(s=>s==='Prêt'||s==='Programmé')) ct.statut = 'Prêt';
+  else ct.statut = 'À créer';
+}
+/* Prépare la publication multi-réseau depuis les canaux déjà renseignés */
+function initReseaux(ctId){
+  const ct = contentById(ctId); if(!ct) return;
+  const canaux = contentChannels(ct).filter(c=>RESEAU_FORMATS[c]);
+  if(!canaux.length){ alert("Aucun réseau social n'est associé à ce contenu."); return; }
+  ct.reseaux = {};
+  canaux.forEach(c=>{ ct.reseaux[c] = { texte:'', format:RESEAU_FORMATS[c]||'—', statut:'À écrire',
+    datePrevue:ct.date||todayISO(), datePubliee:null, url:'', historique:[] }; });
+  renderMktgContents();
+}
+/* Combien de publications sont en retard sur leur date prévue */
+function postsEnRetard(){
+  const out = [];
+  CONTENTS.forEach(ct=>{ if(!ct.reseaux) return;
+    Object.entries(ct.reseaux).forEach(([res,r])=>{
+      if(r.statut==='Publié' || r.statut==='Abandonné') return;
+      if(r.datePrevue && new Date(r.datePrevue) < new Date()) out.push({ ct, res, r });
+    }); });
+  return out;
+}
+
 function openContent(id){ openContentId = id; contentDetailTab = 0; renderMktgContents(); }
 function closeContent(){ openContentId = null; renderMktgContents(); }
 function switchContentDetailTab(i){ contentDetailTab = i; renderMktgContents(); }
@@ -3967,21 +4203,51 @@ function renderMktgContents(){
     else if(contentDetailTab===2){
       body = `
         <div class="grid-2">
-          <div class="card"><div class="card-header"><div class="card-title">${ic('ti-share',17)}<span>Diffusion</span></div></div>
-            <div style="font-size:10.5px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:8px">Diffusé sur ${contentChannels(ct).length} canal${contentChannels(ct).length>1?'ux':''}</div>
-            <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
-              ${contentChannels(ct).map((c,i)=>{ const cs = CHANNEL_STYLE[c]||{};
-                return `<div class="decl-row" onclick="goToChannel('${c}')" style="padding:9px 0">
-                  <div class="decl-icon" style="background:${cs.tint||'var(--th-bg-alt)'};color:${cs.c||'var(--th-text-2)'}">${ic(cs.icon||'ti-share',13)}</div>
-                  <span style="flex:1;font-size:12.5px;font-weight:600">${esc(c)}</span>
-                  ${i===0?'<span class="badge">Principal</span>':''}
-                  <span class="obj-link">→</span></div>`; }).join('')}
-            </div>
-            <div style="font-size:12.5px;line-height:2.2;padding-top:14px;border-top:1px solid var(--th-border)">
-              <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--th-text-2)">Statut</span>${contentStatusBadge(ct.statut)}</div>
-              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Date de publication</span><b>${fmtDate(ct.date)}</b></div>
-              ${ct.url?`<div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">URL</span><b style="font-size:11.5px">${esc(ct.url)}</b></div>`:''}
-            </div>
+          <div class="card"><div class="card-header"><div class="card-title">${ic('ti-share',17)}<span>Publication par réseau</span></div>
+            ${ct.reseaux?`<span class="badge gray">${Object.keys(ct.reseaux).length} réseaux</span>`:''}</div>
+            ${ct.reseaux ? Object.entries(ct.reseaux).map(([res,r])=>{
+                const cs = CHANNEL_STYLE[res]||{}; const st = RESEAU_STATUS_STYLE[r.statut]||RESEAU_STATUS_STYLE['À écrire'];
+                const decale = r.datePubliee && r.datePrevue && r.datePubliee !== r.datePrevue;
+                const acc = SOCIAL_ACCOUNTS[res];
+                return `<div class="res-block">
+                  <div class="res-head">
+                    <div class="decl-icon" style="background:${cs.tint||'var(--th-bg-alt)'};color:${cs.c||'var(--th-text-2)'}">${ic(cs.icon||'ti-share',13)}</div>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:13px;font-weight:700">${esc(res)}</div>
+                      <div style="font-size:11px;color:var(--th-text-3)">${esc(r.format||RESEAU_FORMATS[res]||'—')}${acc&&acc.compte!=='—'?' · '+esc(acc.compte):''}</div></div>
+                    <span class="badge" style="background:${st.bg};color:${st.c}">${esc(r.statut)}</span>
+                  </div>
+                  ${r.texte?`<div class="res-texte">${esc(r.texte)}</div>`
+                    :`<div class="res-texte" style="color:var(--th-text-3);font-style:italic">Texte à écrire pour ce réseau</div>`}
+                  <div class="res-dates">
+                    <span>${ic('ti-calendar',12)} Prévu ${r.datePrevue?fmtDate(r.datePrevue):'—'}</span>
+                    ${r.datePubliee
+                      ? `<span style="color:${decale?'var(--th-orange)':'var(--th-green)'}">${ic('ti-circle-check',12)} Publié ${fmtDate(r.datePubliee)}${decale?' · décalé':''}</span>`
+                      : `<span style="color:var(--th-text-3)">Pas encore publié</span>`}
+                  </div>
+                  ${r.historique&&r.historique.length?`<div class="res-hist">
+                    ${r.historique.map(h=>`<div>${fmtDate(h.d)} — ${esc(h.e)}</div>`).join('')}</div>`:''}
+                  <div class="res-actions">
+                    <select class="status-select" style="font-size:11px" onchange="setReseauStatut('${ct.id}','${res}',this.value)">
+                      ${RESEAU_STATUSES.map(s=>`<option ${r.statut===s?'selected':''}>${s}</option>`).join('')}</select>
+                    ${r.statut!=='Publié'?`<button class="qa-btn" style="padding:4px 9px;font-size:11px" onclick="marquerPublie('${ct.id}','${res}')">Marquer publié</button>`:''}
+                    ${r.statut!=='Publié'&&r.statut!=='Décalé'?`<button class="qa-btn" style="padding:4px 9px;font-size:11px" onclick="decalerPost('${ct.id}','${res}')">Décaler</button>`:''}
+                  </div>
+                </div>`; }).join('')
+              : `<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px">
+                  ${contentChannels(ct).map((c,i)=>{ const cs = CHANNEL_STYLE[c]||{};
+                    return `<div class="decl-row" onclick="goToChannel('${c}')" style="padding:9px 0">
+                      <div class="decl-icon" style="background:${cs.tint||'var(--th-bg-alt)'};color:${cs.c||'var(--th-text-2)'}">${ic(cs.icon||'ti-share',13)}</div>
+                      <span style="flex:1;font-size:12.5px;font-weight:600">${esc(c)}</span>
+                      ${i===0?'<span class="badge">Principal</span>':''}
+                      <span class="obj-link">→</span></div>`; }).join('')}
+                </div>
+                <div style="font-size:12.5px;line-height:2.2;padding-top:14px;border-top:1px solid var(--th-border)">
+                  <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--th-text-2)">Statut</span>${contentStatusBadge(ct.statut)}</div>
+                  <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Date de publication</span><b>${fmtDate(ct.date)}</b></div>
+                  ${ct.url?`<div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">URL</span><b style="font-size:11.5px">${esc(ct.url)}</b></div>`:''}
+                </div>
+                <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Ce contenu n'a pas encore de texte par réseau. <span class="obj-link" onclick="initReseaux('${ct.id}')">Préparer la publication multi-réseau →</span></span></div>`}
             ${camp&&camp.utm?`<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--th-border)">
               <div style="font-size:10.5px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:6px">UTM hérités de la campagne</div>
               <div style="background:var(--th-bg-alt);border-radius:9px;padding:10px;font-family:monospace;font-size:10.5px;word-break:break-all">utm_source=${esc(camp.utm.source||'—')}&utm_medium=${esc(camp.utm.medium||'—')}&utm_campaign=${esc(camp.utm.campaign||'—')}</div></div>`:''}
@@ -5555,7 +5821,68 @@ function renderMktgSettings(){
       ].map(x=>`<div class="conn-card" onclick="gotoMktg('${x[3]}')" style="cursor:pointer">
         <div class="conn-icon">${ic(x[0],15)}</div>
         <div><div class="conn-label">${x[1]}</div><div class="conn-val" style="font-size:11.5px;font-weight:500;color:var(--th-text-2)">${x[2]} →</div></div></div>`).join('')}
-    </div>`;
+    </div>
+
+    <p class="section-label" style="margin-top:26px">Charte graphique</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-palette',17)}<span>Couleurs et police</span></div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+          ${BRAND.couleurs.map(c=>`<div>
+            <div class="brand-swatch" style="background:${c.hex}"></div>
+            <div style="font-size:12px;font-weight:700;margin-top:7px">${esc(c.nom)}</div>
+            <div style="font-size:11px;font-family:monospace;color:var(--th-text-2)">${esc(c.hex)}</div>
+            <div style="font-size:10.5px;color:var(--th-text-3);margin-top:2px">${esc(c.usage)}</div></div>`).join('')}
+        </div>
+        <div style="font-size:12.5px;line-height:2;padding-top:14px;border-top:1px solid var(--th-border)">
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Police des visuels</span><b>${esc(BRAND.police)}</b></div>
+          ${Object.entries(RESEAU_FORMATS).filter(([k])=>['LinkedIn','Facebook','Instagram'].includes(k))
+            .map(([k,v])=>`<div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Format ${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-photo',17)}<span>Logos et règles</span></div></div>
+        <div style="font-size:12px;line-height:1.9;margin-bottom:14px">
+          ${BRAND.logos.map(l=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--th-border)">
+            <span style="font-weight:600">${esc(l.nom)}</span>
+            <span style="color:var(--th-text-2);font-size:11.5px;text-align:right">${esc(l.usage)}</span></div>`).join('')}
+        </div>
+        <div style="font-size:12.5px;line-height:1.85;color:var(--th-text-2)">
+          ${BRAND.regles.map(r=>`<div style="display:flex;gap:8px;margin-bottom:7px">${ic('ti-alert-triangle',14)}<span>${esc(r)}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label" style="margin-top:26px">Connexion des réseaux sociaux</p>
+    <div class="alert warn" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>Aucun réseau n'est connecté aujourd'hui.</b> Les chiffres se relèvent à la main dans Analyse &amp; résultats. Ce tableau indique ce que chaque connexion apporterait et ce qu'elle exige — rien n'est simulé.</div></div>
+    <div class="grid-2">
+      ${Object.entries(SOCIAL_ACCOUNTS).map(([res,a])=>{
+        const cs = CHANNEL_STYLE[res]||{};
+        const dc = a.difficulte==='Accessible'?'var(--th-green)':a.difficulte==='Moyenne'?'var(--th-orange)':'var(--th-red)';
+        return `<div class="api-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px">
+            <div class="decl-icon" style="background:${cs.tint||'var(--th-bg-alt)'};color:${cs.c||'var(--th-text-2)'}">${ic(cs.icon||'ti-share',14)}</div>
+            <div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:800">${esc(res)}</div>
+              <div style="font-size:11px;color:var(--th-text-2)">${esc(a.api)}${a.url?' · '+esc(a.url):''}</div></div>
+            <span class="badge" style="color:${dc};background:var(--th-bg-alt)">${esc(a.difficulte)}</span>
+          </div>
+          <div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Ce que ça remonterait</div>
+          <div style="font-size:12px;line-height:1.8;color:var(--th-text-2);margin-bottom:11px">
+            ${a.apporte.map(x=>`<div>· ${esc(x)}</div>`).join('')}</div>
+          <div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:5px">Ce qu'il faut avant</div>
+          <div style="font-size:12px;line-height:1.8;color:var(--th-text-2);margin-bottom:11px">
+            ${a.prerequis.map(x=>`<div>· ${esc(x)}</div>`).join('')}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--th-border)">
+            <span style="font-size:11.5px;color:var(--th-text-2)">${ic('ti-clock',12)} ${esc(a.delai)}</span>
+            <span class="badge gray">${a.connecte?'Connecté':'À connecter'}</span></div>
+          <div class="hint-bar" style="margin-top:11px">${ic('ti-bulb',14)}<span>${esc(a.note)}</span></div>
+        </div>`; }).join('')}
+    </div>
+
+    <div class="alert warn" style="margin-top:16px"><div class="alert-icon">${ic('ti-server',14)}</div>
+      <div class="alert-text"><b>Toutes ces connexions exigent un serveur.</b> Une page publiée sur GitHub Pages ne peut pas garder une clé secrète ni gérer une autorisation : la clé serait lisible par n'importe qui. C'est la même décision que le stockage des données — un seul choix d'architecture débloque les deux.</div></div>`;
 }
 
 /* ---- 9 & 10 : rafraîchissement global ---- */
@@ -6162,9 +6489,30 @@ const WON_CLIENTS = [
 ];
 
 /* Commissions — dérivées des clients, avec période d'acquisition */
+/* La règle appliquée est FIGÉE dans la commission à sa création.
+   Modifier un taux demain ne recalcule jamais les commissions passées. */
+function snapshotRegle(type){
+  const r = COMMISSION_SETTINGS.regles[type];
+  if(!r) return null;
+  return { type, mode:r.mode, valeur:r.valeur, recurrence:r.recurrence, mois:r.mois,
+           moisAcquisition:COMMISSION_SETTINGS.moisAcquisition, figeeLe:todayISO() };
+}
+function nextCommissionNumber(){
+  return `COM-${new Date().getFullYear()}-${String(COMMISSIONS.length+1).padStart(4,'0')}`;
+}
+/* Lots de paiement — évite de traiter chaque commission une par une */
+const PAYMENT_BATCHES = [];
+
 const COMMISSIONS = [
-  { id:'cm1', clientId:'cl1', repId:'rep2', typeAcq:'Recommandation', base:1180, montant:177,
-    statut:'En attente', moisPayes:1, moisRequis:3, acquise:null, payee:null, motifAnnulation:null },
+  { id:'cm1', numero:'COM-2026-0001', clientId:'cl1', repId:'rep2', typeAcq:'Recommandation',
+    base:1180, mrr:98, montant:177, statut:'En attente',
+    regle:{ type:'Recommandation', mode:'Pourcentage du 1er an', valeur:15, recurrence:'Commission unique', mois:1, moisAcquisition:3, figeeLe:'2026-09-14' },
+    moisPayes:1, moisRequis:3, creee:'2026-09-14', acquise:null, paiementPrevu:null, payee:null,
+    motifAnnulation:null, batchId:null,
+    historique:[
+      {d:'2026-09-14',e:'Commission créée depuis le contrat CTR-2026-0001',qui:'Système'},
+      {d:'2026-09-14',e:'Règle appliquée : Recommandation — 15% du 1er an',qui:'Système'},
+      {d:'2026-10-01',e:'Mois 1 payé par le client',qui:'Système'}] },
 ];
 
 /* Scripts et objections */
@@ -9229,10 +9577,16 @@ function signContract(id){
   /* Commission depuis les règles, jamais acquise à la signature */
   const com = contractCommission(c);
   if(com && !COMMISSIONS.find(x=>x.clientId===client.id)){
-    COMMISSIONS.unshift({ id:'cm_'+Date.now(), clientId:client.id, repId:c.repId, typeAcq:com.type,
-      base:c.montantAnnuel, montant:com.montant, statut:'En attente',
-      moisPayes:0, moisRequis:COMMISSION_SETTINGS.moisAcquisition,
-      acquise:null, payee:null, motifAnnulation:null });
+    const regle = snapshotRegle(com.type);
+    COMMISSIONS.unshift({ id:'cm_'+Date.now(), numero:nextCommissionNumber(),
+      clientId:client.id, repId:c.repId, typeAcq:com.type,
+      base:c.montantAnnuel, mrr:c.montantMensuel, montant:com.montant, statut:'En attente',
+      regle, moisPayes:0, moisRequis:COMMISSION_SETTINGS.moisAcquisition,
+      creee:todayISO(), acquise:null, paiementPrevu:null, payee:null,
+      motifAnnulation:null, batchId:null,
+      historique:[
+        { d:todayISO(), e:`Commission créée depuis le contrat ${c.numero}`, qui:'Système' },
+        { d:todayISO(), e:`Règle appliquée : ${com.type} — ${regle?(regle.mode==='Montant fixe'?`${regle.valeur} € fixe`:`${regle.valeur}% · ${regle.mode}`):'—'}`, qui:'Système' }] });
     c.historique.push({ d:todayISO(), e:`Commission de ${com.montant} € créée — en attente`, qui:'Système' });
   }
   logAudit(`Contrat signé — ${p.entreprise} · client créé · commission en attente`, p.id, 'contrat');
@@ -10120,83 +10474,606 @@ function toggleActivationCriterion(id){
 }
 
 /* ---------- 9. COMMISSIONS ----------
-   Une signature ne rend rien acquis. Le moteur applique une règle par
-   type d'acquisition, et une période d'acquisition configurable. */
+   Moteur de rémunération configurable. Chaque commission conserve la
+   règle qui lui était applicable : changer un taux ne réécrit pas le passé. */
+
+let comView = 'apercu';
+let openComId = null;
+let openRepComId = null;
+let comFilterRep = 'Tous';
+let comFilterStatut = 'Tous';
+let comFilterOrigine = 'Toutes';
+let comPeriode = 'all';
+let simDraft = null;
+
+const COM_PERIODES = { 'all':'Tout', 'month':'Ce mois', 'prev':'Mois précédent', 'quarter':'Ce trimestre', 'year':'Cette année' };
+
+function setCom(kind, v){
+  if(kind==='view') comView = v;
+  else if(kind==='rep') comFilterRep = v;
+  else if(kind==='statut') comFilterStatut = v;
+  else if(kind==='origine') comFilterOrigine = v;
+  else if(kind==='periode') comPeriode = v;
+  renderSalesCommissions();
+}
+function openCom(id){ openComId = id; openRepComId = null; renderSalesCommissions(); }
+function closeCom(){ openComId = null; renderSalesCommissions(); }
+function openRepCom(id){ openRepComId = id; openComId = null; renderSalesCommissions(); }
+function closeRepCom(){ openRepComId = null; renderSalesCommissions(); }
+
+function comById(id){ return COMMISSIONS.find(c=>c.id===id); }
+function comClient(c){ return WON_CLIENTS.find(x=>x.id===c.clientId); }
+function comProspect(c){ const cl = comClient(c); return cl ? prospectById(cl.prospectId) : null; }
+function comContract(c){ const cl = comClient(c); return cl && cl.contractId ? contractById(cl.contractId) : null; }
+function comInPeriode(c){
+  if(comPeriode==='all') return true;
+  const ref = c.creee; if(!ref) return false;
+  const d = new Date(ref); const now = new Date();
+  if(comPeriode==='month') return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+  if(comPeriode==='prev'){ const p = new Date(now.getFullYear(), now.getMonth()-1, 1);
+    return d.getMonth()===p.getMonth() && d.getFullYear()===p.getFullYear(); }
+  if(comPeriode==='quarter'){ const q = Math.floor(now.getMonth()/3);
+    return Math.floor(d.getMonth()/3)===q && d.getFullYear()===now.getFullYear(); }
+  return d.getFullYear()===now.getFullYear();
+}
+function comScope(){
+  let list = COMMISSIONS.filter(c=>{ const p = comProspect(c); return p && matchSector(p.sectorId); });
+  if(!canSeeAllReps()) list = list.filter(c=>c.repId===CURRENT_USER.id);
+  return list.filter(comInPeriode);
+}
+/* Règle lisible depuis le snapshot, jamais depuis les paramètres actuels */
+function regleLabel(c){
+  const r = c.regle;
+  if(!r) return '—';
+  if(r.mode==='Montant fixe') return `${r.valeur} € fixe`;
+  return `${r.valeur}% · ${r.mode}`;
+}
+function regleAJour(c){
+  const actuelle = COMMISSION_SETTINGS.regles[c.typeAcq];
+  if(!actuelle || !c.regle) return true;
+  return actuelle.mode===c.regle.mode && actuelle.valeur===c.regle.valeur;
+}
+/* Commissions potentielles : ce que le pipeline pourrait coûter */
+function commissionsPotentielles(){
+  return scopedProspects()
+    .filter(p=>!['Gagné','Perdu'].includes(p.stage) && p.valeur)
+    .map(p=>{ const type = acquisitionType(p);
+      return { prospect:p, type, montant:commissionAmount(type, p.valeur, prospectMRR(p)) }; })
+    .filter(x=>x.montant>0);
+}
+
+/* --- Actions --- */
+function registerPayment(comId){
+  const c = comById(comId); if(!c) return;
+  if(!can('modifierRegles')){ alert("Seul l'Owner peut enregistrer un paiement client."); return; }
+  if(c.moisPayes >= c.moisRequis) return;
+  c.moisPayes++;
+  const cl = comClient(c); if(cl) cl.moisPayes = c.moisPayes;
+  c.historique.push({ d:todayISO(), e:`Mois ${c.moisPayes} payé par le client`, qui:CURRENT_USER.nom });
+  /* Acquisition automatique au seuil */
+  if(c.moisPayes >= c.moisRequis && c.statut==='En attente'){
+    c.statut = 'Acquise'; c.acquise = todayISO();
+    c.paiementPrevu = new Date(Date.now()+5*86400000).toISOString().slice(0,10);
+    c.historique.push({ d:todayISO(), e:`Commission acquise — ${c.moisRequis} mois payés`, qui:'Système' });
+    logAudit(`Commission acquise — ${(comProspect(c)||{}).entreprise} (${c.montant} €)`, null, 'commission');
+  }
+  renderSalesAll();
+}
+function markToPay(comId){
+  const c = comById(comId); if(!c || c.statut!=='Acquise') return;
+  if(!can('modifierRegles')){ alert("Action réservée à l'Owner."); return; }
+  c.statut = 'À payer';
+  c.historique.push({ d:todayISO(), e:'Validée pour paiement', qui:CURRENT_USER.nom });
+  logAudit(`Commission validée pour paiement — ${(comProspect(c)||{}).entreprise}`, null, 'commission');
+  renderSalesAll();
+}
+function markPaid(comId){
+  const c = comById(comId); if(!c) return;
+  if(!can('modifierRegles')){ alert("Seul l'Owner peut marquer une commission payée."); return; }
+  const ref = prompt(`Marquer ${c.montant} € comme payés à ${repName(c.repId)}\n\nRéférence de paiement (facultative) :`);
+  if(ref === null) return;
+  c.statut = 'Payée'; c.payee = todayISO(); c.refPaiement = ref.trim() || null;
+  c.historique.push({ d:todayISO(), e:`Payée${ref.trim()?` — réf. ${ref.trim()}`:''}`, qui:CURRENT_USER.nom });
+  logAudit(`Commission payée — ${repName(c.repId)} · ${c.montant} €`, null, 'commission');
+  renderSalesAll();
+}
+function cancelCom(comId){
+  const c = comById(comId); if(!c) return;
+  if(!can('modifierRegles')){ alert("Action réservée à l'Owner."); return; }
+  const raison = prompt(`Annuler la commission de ${c.montant} € ?\n\nRaison :`, 'Client résilié avant acquisition');
+  if(!raison || !raison.trim()) return;
+  const etaitAcquise = ['Acquise','À payer','Payée'].includes(c.statut);
+  c.statut = 'Annulée'; c.motifAnnulation = raison.trim();
+  c.historique.push({ d:todayISO(), e:`Annulée — ${raison.trim()}`, qui:CURRENT_USER.nom });
+  if(etaitAcquise) c.historique.push({ d:todayISO(), e:'Commission déjà acquise au moment de l\'annulation — clawback à décider séparément', qui:'Système' });
+  logAudit(`Commission annulée — ${(comProspect(c)||{}).entreprise} (${raison.trim()})`, null, 'commission');
+  renderSalesAll();
+}
+/* Lot de paiement : regroupe les commissions à payer d'un commercial */
+function createBatch(repId){
+  if(!can('modifierRegles')){ alert("Action réservée à l'Owner."); return; }
+  const aPayer = COMMISSIONS.filter(c=>c.repId===repId && c.statut==='À payer' && !c.batchId);
+  if(!aPayer.length){ alert("Aucune commission à payer pour ce commercial."); return; }
+  const total = aPayer.reduce((s,c)=>s+c.montant,0);
+  const detail = aPayer.map(c=>`• ${(comProspect(c)||{}).entreprise} : ${c.montant} €`).join('\n');
+  if(!confirm(`Lot de paiement — ${repName(repId)}\n\n${detail}\n\nTotal : ${total} €\n\nCréer ce lot ?`)) return;
+  const batch = { id:'bt_'+Date.now(), repId, periode:new Date().toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),
+    total, comIds:aPayer.map(c=>c.id), cree:todayISO(), payee:null, creePar:CURRENT_USER.nom, refPaiement:null };
+  PAYMENT_BATCHES.unshift(batch);
+  aPayer.forEach(c=>{ c.batchId = batch.id;
+    c.historique.push({ d:todayISO(), e:`Ajoutée au lot de paiement ${batch.periode}`, qui:CURRENT_USER.nom }); });
+  logAudit(`Lot de paiement créé — ${repName(repId)} · ${total} €`, null, 'commission');
+  renderSalesAll();
+}
+function payBatch(batchId){
+  const b = PAYMENT_BATCHES.find(x=>x.id===batchId); if(!b) return;
+  if(!can('modifierRegles')){ alert("Action réservée à l'Owner."); return; }
+  const ref = prompt(`Marquer le lot de ${b.total} € comme payé à ${repName(b.repId)}\n\nRéférence de paiement :`);
+  if(ref === null) return;
+  b.payee = todayISO(); b.refPaiement = ref.trim() || null;
+  b.comIds.forEach(id=>{ const c = comById(id); if(!c) return;
+    c.statut = 'Payée'; c.payee = todayISO(); c.refPaiement = b.refPaiement;
+    c.historique.push({ d:todayISO(), e:`Payée via le lot ${b.periode}${b.refPaiement?` — réf. ${b.refPaiement}`:''}`, qui:CURRENT_USER.nom }); });
+  logAudit(`Lot payé — ${repName(b.repId)} · ${b.total} €`, null, 'commission');
+  renderSalesAll();
+}
+
+/* --- Simulateur --- */
+function openSimulator(){
+  simDraft = { type:'Lead fourni par TigerFlow', repId:SALES_REPS[1]?SALES_REPS[1].id:SALES_REPS[0].id, mrr:149 };
+  document.getElementById('sim-overlay').classList.add('open');
+  renderSimulator();
+}
+function closeSimulator(){ document.getElementById('sim-overlay').classList.remove('open'); }
+function setSim(f,v){ simDraft[f] = (f==='mrr') ? Number(v)||0 : v; renderSimulator(); }
+function renderSimulator(){
+  const el = document.getElementById('sim-body'); if(!el) return;
+  const d = simDraft;
+  const r = COMMISSION_SETTINGS.regles[d.type];
+  const annuel = d.mrr * 12;
+  const montant = commissionAmount(d.type, annuel, d.mrr);
+  const ratio = d.mrr ? (montant / d.mrr).toFixed(1) : 0;
+  const moisRentab = montant && d.mrr ? Math.ceil(montant / d.mrr) : 0;
+
+  el.innerHTML = `
+    <p class="wiz-q">Simuler une commission</p>
+    <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:18px">Comprendre ce que coûte réellement une acquisition, avant de figer vos règles.</p>
+
+    <label class="wiz-lab" style="margin-top:0">Type d'acquisition</label>
+    <div class="call-results">
+      ${ACQUISITION_TYPES.map(t=>`<div class="call-res ${d.type===t?'sel':''}" onclick="setSim('type',${JSON.stringify(t).replace(/"/g,'&quot;')})">${esc(t)}</div>`).join('')}
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><label class="wiz-lab">Commercial</label>
+        <select class="wiz-input" onchange="setSim('repId',this.value)">
+          ${SALES_REPS.map(x=>`<option value="${x.id}" ${d.repId===x.id?'selected':''}>${esc(x.nom)}</option>`).join('')}</select></div>
+      <div><label class="wiz-lab">MRR du client</label>
+        <div style="display:flex;align-items:center;gap:7px">
+          <input type="number" class="wiz-input" value="${d.mrr}" onchange="setSim('mrr',this.value)"><span>€/mois</span></div></div>
+    </div>
+
+    <div class="sim-result">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px">
+        <div><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase">Commission</div>
+          <div style="font-size:30px;font-weight:800;color:var(--th-orange);line-height:1.1">${montant} €</div></div>
+        <div style="text-align:right"><div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase">Règle</div>
+          <div style="font-size:13px;font-weight:700">${r?(r.mode==='Montant fixe'?`${r.valeur} € fixe`:`${r.valeur}% · ${r.mode}`):'Règle inactive'}</div></div>
+      </div>
+      <div style="font-size:12.5px;line-height:2;padding-top:14px;border-top:1px solid var(--th-border)">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Valeur annuelle du client</span><b>${annuel} €</b></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Acquise après</span><b>${COMMISSION_SETTINGS.moisAcquisition} mois payés</b></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Coût commercial / MRR</span><b>${ratio}×</b></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Rentabilisée après</span><b>${moisRentab} mois d'abonnement</b></div>
+      </div>
+      ${montant && moisRentab > COMMISSION_SETTINGS.moisAcquisition
+        ? `<div class="alert warn" style="margin-top:14px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+            <div class="alert-text">La commission est acquise après <b>${COMMISSION_SETTINGS.moisAcquisition} mois</b> mais rentabilisée après <b>${moisRentab} mois</b>. Un client qui part entre les deux vous coûte de l'argent.</div></div>`
+        : montant ? `<div class="alert opp" style="margin-top:14px"><div class="alert-icon">${ic('ti-circle-check',14)}</div>
+            <div class="alert-text">La commission est rentabilisée <b>avant</b> son acquisition — le risque financier est maîtrisé.</div></div>` : ''}
+    </div>
+
+    <div class="wiz-foot">
+      <button class="btn-ghost" onclick="closeSimulator()">Fermer</button>
+      ${can('modifierRegles')?`<button class="add-btn" onclick="closeSimulator();setCom('view','regles')">Ajuster les règles</button>`:''}
+    </div>`;
+}
+
 function renderSalesCommissions(){
   const el = document.getElementById('sales-commissionsContent'); if(!el) return;
   const CS = COMMISSION_SETTINGS;
-  let list = COMMISSIONS;
-  if(!canSeeAllReps()) list = list.filter(c=>c.repId===CURRENT_USER.id);
-  const total = s => list.filter(c=>c.statut===s).reduce((x,c)=>x+c.montant,0);
 
-  el.innerHTML = sectorSelector() + `
-    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
-      <div class="stat-card"><div class="val">${total('En attente')} €</div><div class="label">En attente d'acquisition</div></div>
-      <div class="stat-card blue"><div class="val">${total('Acquise')} €</div><div class="label">Acquises</div></div>
-      <div class="stat-card purple"><div class="val">${total('À payer')} €</div><div class="label">À payer</div></div>
-      <div class="stat-card green"><div class="val">${total('Payée')} €</div><div class="label">Payées</div></div>
-      <div class="stat-card red"><div class="val">${total('Annulée')+total('Clawback')} €</div><div class="label">Annulées</div></div>
-    </div>
+  /* ===== FICHE COMMISSION ===== */
+  if(openComId){
+    const c = comById(openComId);
+    if(!c){ openComId=null; return renderSalesCommissions(); }
+    const p = comProspect(c); const cl = comClient(c); const ct = comContract(c);
+    const os = p ? (ORIGINE_STYLE[p.origine]||ORIGINE_STYLE['Autre']) : ORIGINE_STYLE['Autre'];
+    const camp = p && p.campaignId ? campaigns.find(x=>x.id===p.campaignId) : null;
+    const sc = c.statut==='Payée'?'green':c.statut==='Annulée'||c.statut==='Clawback'?'red':c.statut==='En attente'?'orange':'blue';
+    const ratio = c.mrr ? (c.montant/c.mrr).toFixed(1) : '—';
 
-    <div class="card" style="margin-bottom:18px">
-      <div class="card-header"><div class="card-title">${ic('ti-repeat',17)}<span>Cycle d'une commission</span></div></div>
-      <div class="commission-flow">
-        ${['Contrat signé','Mois 1 payé','Mois 2 payé',`Mois ${CS.moisAcquisition} payé`,'Acquise','À payer','Payée'].map((lab,i,arr)=>`
-          <div class="cf-step ${i<2?'done':i===2?'cur':''}"><div class="cf-icon">${ic(i===0?'ti-file-certificate':i<4?'ti-coin':i===4?'ti-circle-check':i===5?'ti-wallet':'ti-check',14)}</div>
-            <div class="cf-lab">${lab}</div></div>
-          ${i<arr.length-1?`<div class="cf-arrow">${ic('ti-arrow-left',12)}</div>`:''}`).join('')}
+    el.innerHTML = `
+      <div class="btn-back" onclick="closeCom()" style="display:inline-flex;align-items:center;gap:6px;color:var(--th-text-2);font-size:12.5px;font-weight:600;cursor:pointer;margin-bottom:16px">${ic('ti-arrow-left',14)} Retour aux commissions</div>
+      <div class="pros-hero">
+        <div style="flex:1;min-width:260px">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px">
+            <span class="badge" style="font-family:monospace;font-size:11px">${esc(c.numero||c.id)}</span>
+            <span class="badge ${sc}" style="${c.statut==='En attente'?'color:var(--th-orange);background:var(--th-orange-bg)':''}">${esc(c.statut)}</span>
+            <span class="badge">${esc(c.typeAcq)}</span>
+            ${p?`<span class="badge" style="background:${os.bg};color:${os.c}">${ic(os.icon,11)} ${esc(p.source)}</span>${sectorBadge(p.sectorId)}`:''}</div>
+          <h1 style="margin-bottom:6px">${esc(p?p.entreprise:'—')}</h1>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--th-text-2)">
+            <span>${ic('ti-coin',13)} MRR ${c.mrr||0} € · base ${c.base} €</span>
+            <span>${ic('ti-calendar',13)} Créée le ${fmtDate(c.creee)}</span>
+          </div>
+        </div>
+        <div class="pros-hero-metrics">
+          <div class="phm-item"><div class="phm-val" style="color:var(--th-orange)">${c.montant} €</div><div class="phm-lab">Commission</div>
+            <div class="phm-sub">${regleLabel(c)}</div></div>
+          <div class="phm-sep"></div>
+          <div class="phm-item" style="text-align:left">
+            <div style="display:flex;align-items:center;gap:9px">
+              <span class="pc-avatar" style="background:${repColor(c.repId)};width:30px;height:30px;font-size:11px">${esc(repInitials(c.repId))}</span>
+              <div><div style="font-size:13px;font-weight:800">${esc(repName(c.repId))}</div>
+                <div class="phm-lab" style="text-align:left">Bénéficiaire</div></div></div>
+          </div>
+        </div>
       </div>
-      <div class="alert warn" style="margin-top:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
-        <div class="alert-text">Si le client résilie <b>avant l'acquisition</b>, la commission passe à <b>Annulée</b> — aucun paiement, rien à récupérer. C'est le modèle principal retenu.
-        ${CS.clawbackActif?` Le <b>clawback</b> reste activé pour les cas où une commission déjà payée doit être reprise.`:` Le <b>clawback</b> est désactivé mais reste disponible si vous changez de modèle.`}</div></div>
-    </div>
 
-    <table class="data-table"><thead><tr><th>Client</th><th>Commercial</th><th>Type d'acquisition</th><th>Base</th><th>Règle</th><th>Montant</th><th>Progression</th><th>Statut</th></tr></thead><tbody>
-      ${list.map(c=>{ const cl = WON_CLIENTS.find(x=>x.id===c.clientId); const p = cl?prospectById(cl.prospectId):null;
-        const pct = Math.round(c.moisPayes/c.moisRequis*100);
-        const r = CS.regles[c.typeAcq] || {};
-        const sc = c.statut==='Payée'?'green':c.statut==='Annulée'||c.statut==='Clawback'?'red':c.statut==='En attente'?'gray':'blue';
-        return `<tr>
-          <td class="dt-title">${esc(p?p.entreprise:'—')}</td>
-          <td style="font-size:12.5px">${esc(repName(c.repId))}</td>
-          <td><span class="badge">${esc(c.typeAcq)}</span></td>
-          <td>${c.base} €</td>
-          <td style="font-size:11.5px;color:var(--th-text-2)">${r.mode==='Montant fixe'?`${r.valeur} € fixe`:`${r.valeur}% · ${esc(r.mode||'')}`}</td>
-          <td style="font-weight:700">${c.montant} €</td>
-          <td style="width:150px"><div style="display:flex;align-items:center;gap:8px">
-            <div style="flex:1;background:var(--th-bg-alt);border-radius:5px;height:6px;overflow:hidden">
-              <div style="height:100%;width:${Math.min(100,pct)}%;border-radius:5px;background:${pct>=100?'var(--th-green)':'var(--th-orange)'}"></div></div>
-            <span style="font-size:11px;color:var(--th-text-2);font-weight:700;white-space:nowrap">${c.moisPayes}/${c.moisRequis} mois</span></div></td>
-          <td><span class="badge ${sc}">${esc(c.statut)}</span></td></tr>`; }).join('')
-        || `<tr><td colspan="8" style="text-align:center;color:var(--th-text-2);padding:26px">Aucune commission pour l'instant.</td></tr>`}
-    </tbody></table>
+      ${!regleAJour(c)?`<div class="alert warn" style="margin-bottom:16px">
+        <div class="alert-icon">${ic('ti-lock',14)}</div>
+        <div class="alert-text"><b>Règle historique conservée.</b> Cette commission applique la règle en vigueur au ${fmtDate(c.regle.figeeLe)} (${regleLabel(c)}). La règle actuelle a changé — l'ancienne reste appliquée.</div></div>`:''}
 
-    ${can('modifierRegles') ? `
-    <p class="section-label" style="margin-top:26px">Règles par type d'acquisition</p>
-    <div class="alert warn" style="margin-bottom:14px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
-      <div class="alert-text"><b>Valeurs de départ, à ajuster avant de recruter.</b> Rien n'est figé : un lead fourni par TigerFlow n'a pas la même valeur qu'un prospect trouvé par le commercial.</div></div>
+      <div class="quick-actions">
+        ${c.statut==='En attente'&&c.moisPayes<c.moisRequis&&can('modifierRegles')?`<button class="add-btn" onclick="registerPayment('${c.id}')">${ic('ti-coin',15)} Enregistrer le mois ${c.moisPayes+1}</button>`:''}
+        ${c.statut==='Acquise'&&can('modifierRegles')?`<button class="add-btn" onclick="markToPay('${c.id}')">${ic('ti-circle-check',15)} Valider pour paiement</button>`:''}
+        ${c.statut==='À payer'&&can('modifierRegles')?`<button class="add-btn" onclick="markPaid('${c.id}')">${ic('ti-wallet',15)} Marquer payée</button>`:''}
+        ${p?`<button class="qa-btn" onclick="openProspect('${p.id}')">${ic('ti-user-plus',15)} Voir le prospect</button>`:''}
+        ${cl?`<button class="qa-btn" onclick="gotoSales('clients');setTimeout(()=>openClient('${cl.id}'),60)">${ic('ti-trophy',15)} Voir le client</button>`:''}
+        ${ct?`<button class="qa-btn" onclick="gotoSales('contracts');setTimeout(()=>openContract('${ct.id}'),60)">${ic('ti-file-certificate',15)} Voir le contrat</button>`:''}
+        <button class="qa-btn" onclick="gotoSales('pipeline')">${ic('ti-timeline',15)} Voir l'opportunité</button>
+        ${!['Payée','Annulée'].includes(c.statut)&&can('modifierRegles')?`<button class="qa-btn" onclick="cancelCom('${c.id}')">Annuler</button>`:''}
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-header"><div class="card-title">${ic('ti-repeat',17)}<span>Acquisition</span></div>
+              <span class="badge ${c.moisPayes>=c.moisRequis?'green':'orange'}" style="${c.moisPayes>=c.moisRequis?'':'color:var(--th-orange);background:var(--th-orange-bg)'}">${c.moisPayes}/${c.moisRequis} mois</span></div>
+            ${Array.from({length:c.moisRequis},(_,i)=>{
+              const paye = i < c.moisPayes;
+              return `<div style="display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--th-border)">
+                <div class="check-dot" style="${paye?'background:var(--th-green);border-color:var(--th-green);color:#fff':''}">${paye?ic('ti-circle-check',11):''}</div>
+                <span style="flex:1;font-size:13px;font-weight:${paye?'600':'500'}">Mois ${i+1} / ${c.moisRequis}</span>
+                <span style="font-size:12px;color:${paye?'var(--th-green)':'var(--th-text-3)'};font-weight:600">${paye?'Abonnement payé':'En attente'}</span></div>`;
+            }).join('')}
+            <div style="padding-top:14px;margin-top:6px">
+              ${c.statut==='En attente'
+                ? `<div class="alert warn"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+                    <div class="alert-text">Il reste <b>${c.moisRequis-c.moisPayes} mois</b> avant acquisition. Si le client résilie d'ici là, la commission est <b>annulée</b> — aucun versement, rien à récupérer.</div></div>`
+                : c.statut==='Annulée'
+                ? `<div class="alert warn"><div class="alert-icon">${ic('ti-circle-x',14)}</div>
+                    <div class="alert-text"><b>Annulée</b> — ${esc(c.motifAnnulation||'motif non précisé')}.</div></div>`
+                : `<div class="alert opp"><div class="alert-icon">${ic('ti-circle-check',14)}</div>
+                    <div class="alert-text"><b>Acquise le ${fmtDate(c.acquise)}.</b> ${c.payee?`Payée le ${fmtDate(c.payee)}${c.refPaiement?` — réf. ${esc(c.refPaiement)}`:''}.`:c.paiementPrevu?`Paiement prévu le ${fmtDate(c.paiementPrevu)}.`:''}</div></div>`}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">${ic('ti-history',17)}<span>Journal</span></div></div>
+            ${c.historique.map(h=>`<div class="hist-row">
+              <div class="hist-icon">${ic('ti-circle-check',13)}</div>
+              <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:600">${esc(h.e)}</div>
+                <div style="font-size:11px;color:var(--th-text-3)">${esc(h.qui||'—')}</div></div>
+              <span style="font-size:11.5px;color:var(--th-text-3);white-space:nowrap">${fmtDate(h.d)}</span></div>`).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-header"><div class="card-title">${ic('ti-lock',17)}<span>Règle appliquée</span></div>
+              <span class="badge gray">Figée</span></div>
+            <div style="font-size:12.5px;line-height:2.1">
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Type d'acquisition</span><b>${esc(c.typeAcq)}</b></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Mode</span><b>${esc(c.regle?c.regle.mode:'—')}</b></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Valeur</span><b>${c.regle?(c.regle.mode==='Montant fixe'?`${c.regle.valeur} €`:`${c.regle.valeur}%`):'—'}</b></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Récurrence</span><b>${esc(c.regle?c.regle.recurrence:'—')}</b></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Figée le</span><b>${c.regle?fmtDate(c.regle.figeeLe):'—'}</b></div>
+            </div>
+            <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Modifier les règles aujourd'hui <b>ne changera pas</b> cette commission. Chaque commission garde sa règle d'origine.</span></div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-header"><div class="card-title">${ic('ti-chart-donut-3',17)}<span>Coût d'acquisition</span></div></div>
+            <div style="font-size:12.5px;line-height:2.1">
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Commission</span><b>${c.montant} €</b></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">MRR généré</span><b>${c.mrr||0} €</b></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Ratio commission / MRR</span><b>${ratio}×</b></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Rentabilisée après</span><b>${c.mrr?Math.ceil(c.montant/c.mrr):'—'} mois</b></div>
+            </div>
+            ${camp?`<div class="hint-bar" style="margin-top:14px">${ic('ti-target-arrow',15)}<span>Ce client vient de <b>${esc(camp.title)}</b>. Le coût réel combine cette commission et le budget marketing de la campagne.</span></div>`:''}
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">${ic('ti-link',17)}<span>Chaîne d'origine</span></div></div>
+            <div class="origin-chain" style="margin-bottom:14px">
+              ${(camp?['Campagne','Lead','Prospect','Devis','Contrat','Client','Commission']:['Prospect','Devis','Contrat','Client','Commission']).map((x,i,arr)=>`
+                <div class="oc-step done">${esc(x)}</div>
+                ${i<arr.length-1?`<div class="oc-arrow">${ic('ti-arrow-left',11)}</div>`:''}`).join('')}
+            </div>
+            <div class="mp-links">
+              ${ct?`<div class="mp-link" onclick="gotoSales('contracts');setTimeout(()=>openContract('${ct.id}'),60)">${ic('ti-file-certificate',15)}
+                <div style="flex:1"><div style="font-size:12.5px;font-weight:700">${esc(ct.numero)}</div>
+                  <div style="font-size:11px;color:var(--th-text-2)">Signé le ${fmtDate(ct.signe)}</div></div>${ic('ti-arrow-left',13)}</div>`:''}
+              ${cl?`<div class="mp-link" onclick="gotoSales('clients');setTimeout(()=>openClient('${cl.id}'),60)">${ic('ti-trophy',15)}
+                <div style="flex:1"><div style="font-size:12.5px;font-weight:700">Client</div>
+                  <div style="font-size:11px;color:var(--th-text-2)">Abonnement ${esc(cl.statutAbo)}</div></div>${ic('ti-arrow-left',13)}</div>`:''}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  /* ===== FICHE COMMERCIAL ===== */
+  if(openRepComId){
+    const r = SALES_REPS.find(x=>x.id===openRepComId);
+    if(!r){ openRepComId=null; return renderSalesCommissions(); }
+    const coms = COMMISSIONS.filter(c=>c.repId===r.id);
+    const clients = WON_CLIENTS.filter(c=>c.repId===r.id);
+    const mrr = clients.reduce((s,c)=>s+c.mrr,0);
+    const tot = st => coms.filter(c=>c.statut===st).reduce((s,c)=>s+c.montant,0);
+    const potentielles = commissionsPotentielles().filter(x=>x.prospect.repId===r.id);
+    const potTotal = potentielles.reduce((s,x)=>s+x.montant,0);
+    const aPayer = coms.filter(c=>c.statut==='À payer' && !c.batchId);
+    const batches = PAYMENT_BATCHES.filter(b=>b.repId===r.id);
+
+    el.innerHTML = `
+      <div class="btn-back" onclick="closeRepCom()" style="display:inline-flex;align-items:center;gap:6px;color:var(--th-text-2);font-size:12.5px;font-weight:600;cursor:pointer;margin-bottom:16px">${ic('ti-arrow-left',14)} Retour</div>
+      <div class="pros-hero">
+        <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px">
+          <span class="pc-avatar" style="background:${repColor(r.id)};width:52px;height:52px;font-size:19px;border-radius:16px">${esc(repInitials(r.id))}</span>
+          <div><h1 style="margin-bottom:4px">${esc(r.nom)}</h1>
+            <div style="font-size:12.5px;color:var(--th-text-2)">${esc(r.role)} · ${esc(r.zone)}</div></div>
+        </div>
+        <div class="pros-hero-metrics">
+          <div class="phm-item"><div class="phm-val">${clients.length}</div><div class="phm-lab">Clients gagnés</div>
+            <div class="phm-sub">${mrr} € MRR · ${mrr*12} € ARR</div></div>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="stat-card"><div class="val">${potTotal} €</div><div class="label">Potentielles</div></div>
+        <div class="stat-card"><div class="val">${tot('En attente')} €</div><div class="label">En attente</div></div>
+        <div class="stat-card blue"><div class="val">${tot('Acquise')} €</div><div class="label">Acquises</div></div>
+        <div class="stat-card purple"><div class="val">${tot('À payer')} €</div><div class="label">À payer</div></div>
+        <div class="stat-card green"><div class="val">${tot('Payée')} €</div><div class="label">Payées</div></div>
+      </div>
+
+      ${aPayer.length && can('modifierRegles') ? `<div class="alert opp" style="margin-bottom:16px">
+        <div class="alert-icon">${ic('ti-wallet',14)}</div>
+        <div class="alert-text"><b>${aPayer.reduce((s,c)=>s+c.montant,0)} € à payer</b> sur ${aPayer.length} commission${aPayer.length>1?'s':''}.
+          <span class="obj-link" onclick="createBatch('${r.id}')">Créer un lot de paiement →</span></div></div>`:''}
+
+      <p class="section-label">Ses ventes</p>
+      ${coms.length ? `<table class="data-table"><thead><tr><th>Client</th><th>Origine</th><th>MRR</th><th>Règle</th><th>Commission</th><th>Acquisition</th><th>Statut</th></tr></thead><tbody>
+        ${coms.map(c=>{ const p = comProspect(c);
+          const os = p?(ORIGINE_STYLE[p.origine]||ORIGINE_STYLE['Autre']):ORIGINE_STYLE['Autre'];
+          const sc = c.statut==='Payée'?'green':c.statut==='Annulée'?'red':c.statut==='En attente'?'gray':'blue';
+          return `<tr onclick="openCom('${c.id}')" style="cursor:pointer">
+            <td class="dt-title">${esc(p?p.entreprise:'—')}</td>
+            <td><span class="badge" style="background:${os.bg};color:${os.c};font-size:10px">${esc(p?p.source:'—')}</span></td>
+            <td>${c.mrr||0} €</td>
+            <td style="font-size:11.5px;color:var(--th-text-2)">${esc(regleLabel(c))}</td>
+            <td style="font-weight:700">${c.montant} €</td>
+            <td style="font-size:12px">${c.moisPayes}/${c.moisRequis} mois</td>
+            <td><span class="badge ${sc}">${esc(c.statut)}</span></td></tr>`; }).join('')}
+      </tbody></table>` : `<div class="empty">${ic('ti-coin',24)}Aucune commission pour ce commercial.</div>`}
+
+      ${batches.length ? `<p class="section-label" style="margin-top:24px">Lots de paiement</p>
+        ${batches.map(b=>`<div class="batch-row">
+          <div class="hist-icon" style="background:${b.payee?'var(--th-green-bg)':'var(--th-orange-bg)'};color:${b.payee?'var(--th-green)':'var(--th-orange)'}">${ic('ti-wallet',14)}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:700;text-transform:capitalize">${esc(b.periode)}</div>
+            <div style="font-size:12px;color:var(--th-text-2)">${b.comIds.length} commission${b.comIds.length>1?'s':''} · créé le ${fmtDate(b.cree)} par ${esc(b.creePar)}</div>
+            ${b.refPaiement?`<div style="font-size:11.5px;color:var(--th-text-3);margin-top:2px">Réf. ${esc(b.refPaiement)}</div>`:''}</div>
+          <div style="text-align:right;flex-shrink:0"><div style="font-size:16px;font-weight:800">${b.total} €</div>
+            ${b.payee?`<span class="badge green">Payé le ${fmtDate(b.payee)}</span>`:`<button class="add-btn" style="padding:5px 11px;margin-top:4px" onclick="payBatch('${b.id}')">Marquer payé</button>`}</div>
+        </div>`).join('')}`:''}`;
+    return;
+  }
+
+  /* ===== VUES PRINCIPALES ===== */
+  const scope = comScope();
+  const tot = st => scope.filter(c=>c.statut===st).reduce((s,c)=>s+c.montant,0);
+  const potentielles = commissionsPotentielles();
+  const potTotal = potentielles.reduce((s,x)=>s+x.montant,0);
+  const enAttente = scope.filter(c=>c.statut==='En attente');
+  const acquises = scope.filter(c=>c.statut==='Acquise');
+  const aPayer = scope.filter(c=>c.statut==='À payer');
+  const repsActifs = [...new Set(scope.map(c=>c.repId))].length;
+
+  let list = scope;
+  if(comFilterRep!=='Tous') list = list.filter(c=>c.repId===comFilterRep);
+  if(comFilterStatut!=='Tous') list = list.filter(c=>c.statut===comFilterStatut);
+  if(comFilterOrigine!=='Toutes') list = list.filter(c=>c.typeAcq===comFilterOrigine);
+  if(comView==='apayer') list = list.filter(c=>c.statut==='À payer');
+  else if(comView==='attente') list = list.filter(c=>c.statut==='En attente');
+  else if(comView==='acquises') list = list.filter(c=>c.statut==='Acquise');
+
+  /* Prévision : commissions qui devraient être acquises dans les mois à venir */
+  const prevision = [0,1,2].map(m=>{
+    const total = enAttente.filter(c=>(c.moisRequis - c.moisPayes) === m+1).reduce((s,c)=>s+c.montant,0);
+    const lab = m===0 ? 'Ce mois' : m===1 ? 'Mois prochain' : 'Dans 2 mois';
+    return { lab, total };
+  });
+
+  const body = comView==='parcommercial' ? `
+    <table class="data-table"><thead><tr><th>Commercial</th><th>Clients</th><th>MRR généré</th><th>Potentiel</th><th>En attente</th><th>Acquis</th><th>À payer</th><th>Payé</th></tr></thead><tbody>
+      ${SALES_REPS.map(r=>{
+        const coms = scope.filter(c=>c.repId===r.id);
+        const clients = WON_CLIENTS.filter(c=>c.repId===r.id);
+        const t = st => coms.filter(c=>c.statut===st).reduce((s,c)=>s+c.montant,0);
+        const pot = potentielles.filter(x=>x.prospect.repId===r.id).reduce((s,x)=>s+x.montant,0);
+        return `<tr onclick="openRepCom('${r.id}')" style="cursor:pointer">
+          <td><div style="display:flex;align-items:center;gap:9px">
+            <span class="pc-avatar" style="background:${repColor(r.id)};width:26px;height:26px;font-size:10px">${esc(repInitials(r.id))}</span>
+            <div><div class="dt-title">${esc(r.nom)}</div><div class="dt-sub">${esc(r.role)}</div></div></div></td>
+          <td>${clients.length}</td>
+          <td><b>${clients.reduce((s,c)=>s+c.mrr,0)} €</b></td>
+          <td style="color:var(--th-text-2)">${pot} €</td>
+          <td>${t('En attente')} €</td>
+          <td style="color:var(--th-blue)">${t('Acquise')} €</td>
+          <td style="color:var(--th-purple);font-weight:700">${t('À payer')} €</td>
+          <td style="color:var(--th-green)">${t('Payée')} €</td></tr>`;
+      }).join('')}
+    </tbody></table>`
+  : comView==='regles' ? `
+    <div class="alert warn" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>Ces taux sont des valeurs de départ, pas des décisions.</b> Ajustez-les avant de recruter. Les commissions déjà créées <b>conservent leur règle d'origine</b> — modifier ici n'affecte que les futures.</div></div>
     <table class="data-table"><thead><tr><th>Type d'acquisition</th><th>Mode</th><th>Valeur</th><th>Récurrence</th><th>Actif</th></tr></thead><tbody>
       ${ACQUISITION_TYPES.map(t=>{ const r = CS.regles[t]||{};
         return `<tr><td class="dt-title">${esc(t)}</td>
-          <td><select class="status-select" style="font-size:12px">${COMMISSION_MODES.map(m=>`<option ${r.mode===m?'selected':''}>${m}</option>`).join('')}</select></td>
-          <td><input class="stat-input" type="number" value="${r.valeur||0}" style="width:70px"> ${r.mode==='Montant fixe'?'€':'%'}</td>
-          <td><select class="status-select" style="font-size:12px">${COMMISSION_RECURRENCE.map(x=>`<option ${r.recurrence===x?'selected':''}>${x}</option>`).join('')}</select></td>
-          <td><div class="param-toggle ${r.actif?'on':''}"><div class="param-knob"></div></div></td></tr>`;
+          <td><select class="status-select" style="font-size:12px" onchange="CS_setRegle('${t}','mode',this.value)">
+            ${COMMISSION_MODES.map(m=>`<option ${r.mode===m?'selected':''}>${m}</option>`).join('')}</select></td>
+          <td><div style="display:flex;align-items:center;gap:6px">
+            <input class="stat-input" type="number" value="${r.valeur||0}" style="width:70px" onchange="CS_setRegle('${t}','valeur',this.value)">
+            <span>${r.mode==='Montant fixe'?'€':'%'}</span></div></td>
+          <td><select class="status-select" style="font-size:12px" onchange="CS_setRegle('${t}','recurrence',this.value)">
+            ${COMMISSION_RECURRENCE.map(x=>`<option ${r.recurrence===x?'selected':''}>${x}</option>`).join('')}</select></td>
+          <td><div class="param-toggle ${r.actif?'on':''}" onclick="CS_setRegle('${t}','actif',!${!!r.actif})" style="cursor:pointer"><div class="param-knob"></div></div></td></tr>`;
       }).join('')}
     </tbody></table>
-
-    <p class="section-label" style="margin-top:24px">Période d'acquisition</p>
-    <div class="card">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-        <div><div style="font-size:10.5px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:6px">Mois d'abonnement payé requis</div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap">
-            ${[2,3,6,12].map(n=>`<button class="filter-chip${CS.moisAcquisition===n?' active':''}" onclick="COMMISSION_SETTINGS.moisAcquisition=${n};renderSalesCommissions()">${n} mois</button>`).join('')}</div></div>
-        <div><div style="font-size:10.5px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:6px">Clawback</div>
-          <div style="display:flex;align-items:center;gap:11px"><div class="param-toggle ${CS.clawbackActif?'on':''}" onclick="COMMISSION_SETTINGS.clawbackActif=!COMMISSION_SETTINGS.clawbackActif;renderSalesCommissions()" style="cursor:pointer"><div class="param-knob"></div></div>
-            <span style="font-size:12.5px">${CS.clawbackActif?`Reprise possible sous ${CS.clawbackMois} mois`:'Désactivé — modèle par défaut'}</span></div></div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card"><div class="card-header"><div class="card-title">${ic('ti-repeat',17)}<span>Période d'acquisition</span></div></div>
+        <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:14px">Nombre de mois d'abonnement payé avant qu'une commission soit acquise.</p>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          ${[1,2,3,6].map(n=>`<button class="filter-chip${CS.moisAcquisition===n?' active':''}" onclick="COMMISSION_SETTINGS.moisAcquisition=${n};renderSalesCommissions()">${n} mois</button>`).join('')}</div>
+        <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Si le client résilie avant, la commission est <b>annulée</b> — aucun versement, donc rien à récupérer.</span></div>
       </div>
-      <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',16)}<span>Le moteur accepte plusieurs modèles : commission unique, mensuelle pendant X mois, ou pourcentage du MRR. <b>Vous déciderez plus tard</b> — l'architecture ne vous enferme pas.</span></div>
-    </div>` : `<div class="hint-bar" style="margin-top:20px">${ic('ti-lock',16)}<span>Les règles de commission sont définies par l'Owner. Vous voyez ici <b>vos</b> commissions uniquement.</span></div>`}`;
+      <div class="card"><div class="card-header"><div class="card-title">${ic('ti-alert-octagon',17)}<span>Clawback</span></div></div>
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
+          <div class="param-toggle ${CS.clawbackActif?'on':''}" onclick="COMMISSION_SETTINGS.clawbackActif=!COMMISSION_SETTINGS.clawbackActif;renderSalesCommissions()" style="cursor:pointer"><div class="param-knob"></div></div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">Reprise après acquisition</div>
+            <div style="font-size:11.5px;color:var(--th-text-2)">${CS.clawbackActif?`Possible sous ${CS.clawbackMois} mois`:'Désactivé — modèle par défaut'}</div></div></div>
+        <div class="hint-bar">${ic('ti-bulb',15)}<span>Avec la période d'acquisition, le clawback est rarement nécessaire. Il reste disponible si vous changez de modèle plus tard.</span></div>
+      </div>
+    </div>`
+  : `
+    ${comView==='apercu' && prevision.some(p=>p.total) ? `<div class="card" style="margin-bottom:16px">
+      <div class="card-header"><div class="card-title">${ic('ti-chart-line',17)}<span>Commissions attendues</span></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+        ${prevision.map(p=>`<div class="seuil-card" style="text-align:center">
+          <div style="font-size:20px;font-weight:800;color:${p.total?'var(--th-orange)':'var(--th-text-3)'}">${p.total} €</div>
+          <div style="font-size:12px;color:var(--th-text-2);margin-top:3px">${p.lab}</div></div>`).join('')}
+      </div>
+      <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Calculé uniquement sur les commissions <b>en attente</b>, selon les mois restants avant acquisition.</span></div>
+    </div>`:''}
+
+    <table class="data-table"><thead><tr>
+      <th>Commission</th><th>Commercial</th><th>Client</th><th>Origine</th><th>MRR</th>
+      <th>Règle</th><th>Montant</th><th>Acquisition</th><th>Statut</th></tr></thead><tbody>
+      ${list.sort((a,b)=>new Date(b.creee)-new Date(a.creee)).map(c=>{
+        const p = comProspect(c);
+        const os = p?(ORIGINE_STYLE[p.origine]||ORIGINE_STYLE['Autre']):ORIGINE_STYLE['Autre'];
+        const sc = c.statut==='Payée'?'green':c.statut==='Annulée'||c.statut==='Clawback'?'red':c.statut==='En attente'?'gray':'blue';
+        const pct = Math.round(c.moisPayes/c.moisRequis*100);
+        return `<tr onclick="openCom('${c.id}')" style="cursor:pointer">
+          <td><div class="dt-title" style="font-family:monospace;font-size:11px">${esc(c.numero||c.id)}</div>
+            <div class="dt-sub">${esc(c.typeAcq)}</div></td>
+          <td><div style="display:flex;align-items:center;gap:7px">
+            <span class="pc-avatar" style="background:${repColor(c.repId)};width:22px;height:22px;font-size:9.5px">${esc(repInitials(c.repId))}</span>
+            <span style="font-size:12px">${esc(repName(c.repId).split(' ')[0])}</span></div></td>
+          <td style="font-size:12.5px">${esc(p?p.entreprise:'—')}</td>
+          <td><span class="badge" style="background:${os.bg};color:${os.c};font-size:10px">${esc(p?p.source:'—')}</span></td>
+          <td>${c.mrr||0} €</td>
+          <td style="font-size:11.5px;color:var(--th-text-2)">${esc(regleLabel(c))}
+            ${!regleAJour(c)?` <span title="Règle historique conservée">${ic('ti-lock',10)}</span>`:''}</td>
+          <td style="font-weight:700">${c.montant} €</td>
+          <td style="width:120px"><div style="display:flex;align-items:center;gap:7px">
+            <div style="flex:1;background:var(--th-bg-alt);border-radius:5px;height:5px;overflow:hidden">
+              <div style="height:100%;width:${Math.min(100,pct)}%;border-radius:5px;background:${pct>=100?'var(--th-green)':'var(--th-orange)'}"></div></div>
+            <span style="font-size:11px;font-weight:700;white-space:nowrap">${c.moisPayes}/${c.moisRequis}</span></div></td>
+          <td><span class="badge ${sc}">${esc(c.statut)}</span></td></tr>`;
+      }).join('') || `<tr><td colspan="9" style="text-align:center;color:var(--th-text-2);padding:26px">Aucune commission dans cette vue.</td></tr>`}
+    </tbody></table>
+
+    ${comView==='apayer' && aPayer.length && can('modifierRegles') ? `
+      <div class="alert opp" style="margin-top:16px"><div class="alert-icon">${ic('ti-wallet',14)}</div>
+        <div class="alert-text"><b>Total à payer : ${tot('À payer')} €.</b> Créez un lot par commercial depuis sa fiche pour régler en une fois.</div></div>`:''}
+
+    ${comView==='apercu' && potentielles.length ? `<p class="section-label" style="margin-top:24px">Commissions potentielles sur le pipeline</p>
+      <div class="card">
+        <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:14px">Ce que les opportunités en cours coûteraient en commissions si elles se concrétisaient toutes.</p>
+        ${potentielles.slice(0,6).map(x=>`<div class="hist-row" onclick="openProspect('${x.prospect.id}')" style="cursor:pointer">
+          <div class="hist-icon">${ic('ti-timeline',13)}</div>
+          <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">${esc(x.prospect.entreprise)}</div>
+            <div style="font-size:11.5px;color:var(--th-text-2)">${esc(x.type)} · ${esc(repName(x.prospect.repId))} · ${esc(x.prospect.stage)}</div></div>
+          <div style="text-align:right"><div style="font-size:13px;font-weight:800;color:var(--th-orange)">${x.montant} €</div>
+            <div style="font-size:10.5px;color:var(--th-text-3)">${prospectMRR(x.prospect)} € MRR</div></div></div>`).join('')}
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:8px;border-top:2px solid var(--th-border)">
+          <span style="font-size:12.5px;color:var(--th-text-2)">${potentielles.length} opportunité${potentielles.length>1?'s':''}</span>
+          <span style="font-size:17px;font-weight:800;color:var(--th-orange)">${potTotal} €</span></div>
+      </div>`:''}`;
+
+  el.innerHTML = sectorSelector() + `
+    <div class="ana-filters" style="margin-bottom:16px">
+      <div class="ana-filter-group"><span class="ana-filter-lab">Période</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          ${Object.entries(COM_PERIODES).map(([k,l])=>`<button class="filter-chip${comPeriode===k?' active':''}" onclick="setCom('periode','${k}')">${l}</button>`).join('')}</div></div>
+      ${canSeeAllReps()?`<div class="ana-filter-group"><span class="ana-filter-lab">Commercial</span>
+        <select class="status-select" onchange="setCom('rep',this.value)">
+          <option value="Tous" ${comFilterRep==='Tous'?'selected':''}>Tous</option>
+          ${SALES_REPS.map(r=>`<option value="${r.id}" ${comFilterRep===r.id?'selected':''}>${esc(r.nom)}</option>`).join('')}</select></div>`
+        :`<div class="ana-filter-group"><span class="ana-filter-lab">Portefeuille</span>
+          <div style="display:flex;align-items:center;gap:8px;padding:7px 0">
+            <span class="pc-avatar" style="background:${repColor(CURRENT_USER.id)};width:22px;height:22px;font-size:9.5px">${esc(repInitials(CURRENT_USER.id))}</span>
+            <span style="font-size:12.5px;font-weight:600">Mes commissions</span></div></div>`}
+      <div class="ana-filter-group"><span class="ana-filter-lab">Type d'acquisition</span>
+        <select class="status-select" onchange="setCom('origine',this.value)">
+          <option value="Toutes" ${comFilterOrigine==='Toutes'?'selected':''}>Tous</option>
+          ${ACQUISITION_TYPES.map(t=>`<option ${comFilterOrigine===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+      <div class="ana-filter-group"><span class="ana-filter-lab">Statut</span>
+        <select class="status-select" onchange="setCom('statut',this.value)">
+          <option value="Tous" ${comFilterStatut==='Tous'?'selected':''}>Tous</option>
+          ${COMMISSION_STATUSES.map(s=>`<option ${comFilterStatut===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div style="margin-left:auto;align-self:flex-end;padding-bottom:6px;display:flex;gap:8px">
+        <button class="btn-ghost" onclick="openSimulator()">${ic('ti-flask',14)} Simuler</button></div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(6,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-timeline')}</div>
+        <div class="val">${potTotal} €</div><div class="label">Potentielles · pipeline</div></div>
+      <div class="stat-card ${enAttente.length?'orange':''}"><div class="stat-card-icon">${ic('ti-history')}</div>
+        <div class="val">${tot('En attente')} €</div><div class="label">En attente · ${enAttente.length}</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${tot('Acquise')} €</div><div class="label">Acquises · ${acquises.length}</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-wallet')}</div>
+        <div class="val">${tot('À payer')} €</div><div class="label">À payer · ${aPayer.length}</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${tot('Payée')} €</div><div class="label">Payées</div></div>
+      <div class="stat-card ${tot('Annulée')?'red':''}"><div class="stat-card-icon">${ic('ti-circle-x')}</div>
+        <div class="val">${tot('Annulée')+tot('Clawback')} €</div><div class="label">Annulées</div></div>
+    </div>
+
+    <div class="filter-bar">
+      ${[['apercu','Aperçu'],['attente',`En attente · ${enAttente.length}`],['acquises',`Acquises · ${acquises.length}`],
+         ['apayer',`À payer · ${aPayer.length}`],['parcommercial','Par commercial']]
+        .concat(can('modifierRegles')?[['regles','Règles']]:[])
+        .map(v=>`<button class="filter-chip${comView===v[0]?' active':''}" onclick="setCom('view','${v[0]}')">${v[1]}</button>`).join('')}
+      <span style="margin-left:auto;font-size:11.5px;color:var(--th-text-3)">${repsActifs} commercial${repsActifs>1?'aux':''} · ${scope.length} commission${scope.length>1?'s':''}</span>
+    </div>
+
+    ${body}
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-lock',16)}<span>Chaque commission <b>conserve la règle qui lui était applicable</b>. Modifier un taux aujourd'hui n'affecte que les commissions futures — jamais l'historique.</span></div>`;
+}
+function CS_setRegle(type, champ, val){
+  if(!can('modifierRegles')) return;
+  const r = COMMISSION_SETTINGS.regles[type]; if(!r) return;
+  r[champ] = (champ==='valeur') ? Number(val)||0 : (champ==='actif' ? !!val : val);
+  renderSalesCommissions();
 }
 
 /* ---------- 10. COMMERCIAUX ---------- */
@@ -10570,31 +11447,788 @@ function addBug(title, severity){
 function updateBug(id, field, value){ const b=bugs.find(b=>b.id===id); if(b) b[field]=value; saveKey('support-bugs:bugs',bugs); renderBugsStats(); renderBugsCritical(); }
 function deleteBug(id){ bugs=bugs.filter(b=>b.id!==id); saveKey('support-bugs:bugs',bugs); renderBugsOpen(); renderBugsStats(); renderBugsCritical(); }
 
-/* ================= FINANCE ================= */
+/* ================= FINANCE =================
+   Module de consolidation. Le MRR est lu depuis les clients gagnés,
+   les dépenses marketing depuis les campagnes, les commissions depuis
+   Prospection commerciale. On ne saisit ici QUE ce qui n'existe nulle
+   part ailleurs : charges d'exploitation et revenus ponctuels. */
+
+const FIN_SETTINGS = {
+  devise: '€',
+  soldeInitial: 45000,
+  soldeInitialDate: '2026-01-01',
+  objectifMRR: 5000,
+  seuilRunway: 6,              // alerte si runway < X mois
+  compterTempsMarketing: true, // la valeur du temps entre dans le coût réel
+  prixOperateur: 49,           // € / mois / compte opérateur
+  prixTechnicien: 19,          // € / mois / compte technicien
+  hypotheseClient: { operateurs:1, techniciens:3 }, // client type pour le point de rentabilité
+};
+
+const EXPENSE_CATEGORIES = [
+  { id:'dev',        label:'Développement',          icon:'ti-code',          couleur:'#6366F1' },
+  { id:'marketing',  label:'Marketing & publicité',  icon:'ti-speakerphone',  couleur:'#F97316' },
+  { id:'outils',     label:'Outils & abonnements',   icon:'ti-tools',         couleur:'#0EA5E9' },
+  { id:'rh',         label:'Équipe & stagiaires',    icon:'ti-users',         couleur:'#8B5CF6' },
+  { id:'commissions',label:'Commissions',            icon:'ti-coin',          couleur:'#10B981' },
+  { id:'infra',      label:'Hébergement & infra',    icon:'ti-server',        couleur:'#64748B' },
+  { id:'juridique',  label:'Juridique & comptable',  icon:'ti-scale',         couleur:'#F59E0B' },
+  { id:'banque',     label:'Frais bancaires',        icon:'ti-building-bank', couleur:'#EF4444' },
+  { id:'autre',      label:'Autres',                 icon:'ti-dots',          couleur:'#94A3B8' },
+];
+const EXPENSE_FREQ = ['Mensuelle','Trimestrielle','Annuelle'];
+
+/* Charges saisies à la main — démonstration */
+const EXPENSES = [
+  { id:'ex1', label:"Agence de développement", categorie:'dev', montant:2800, type:'Récurrente',
+    frequence:'Mensuelle', debut:'2026-01-01', fin:null, fournisseur:'Agence Vietnam', note:"Développement TigerFlow" },
+  { id:'ex2', label:"Hébergement & base de données", categorie:'infra', montant:180, type:'Récurrente',
+    frequence:'Mensuelle', debut:'2026-03-01', fin:null, fournisseur:'—', note:"Hébergement européen" },
+  { id:'ex3', label:"Outils (design, email, analytics)", categorie:'outils', montant:140, type:'Récurrente',
+    frequence:'Mensuelle', debut:'2026-02-01', fin:null, fournisseur:'—', note:'' },
+  { id:'ex4', label:"Comptabilité & secrétariat société", categorie:'juridique', montant:1400, type:'Récurrente',
+    frequence:'Annuelle', debut:'2026-01-01', fin:null, fournisseur:'—', note:"Obligations annuelles" },
+  { id:'ex5', label:"Gratification stagiaires (2 postes)", categorie:'rh', montant:1300, type:'Récurrente',
+    frequence:'Mensuelle', debut:'2027-01-15', fin:'2027-07-15', fournisseur:'—', note:"Vidéo + marketing, à partir de janvier" },
+  { id:'ex6', label:"Création du logo (vectorisation)", categorie:'autre', montant:450, type:'Ponctuelle',
+    frequence:null, debut:'2026-11-10', fin:null, fournisseur:'Graphiste', note:'' },
+  { id:'ex7', label:"Frais bancaires & change", categorie:'banque', montant:45, type:'Récurrente',
+    frequence:'Mensuelle', debut:'2026-01-01', fin:null, fournisseur:'—', note:'' },
+];
+
+/* Revenus ponctuels — le récurrent vient des clients gagnés, jamais saisi ici */
+const PONCTUAL_REVENUES = [
+  { id:'rv1', label:"Prestation de paramétrage initial", montant:600, date:'2026-10-05', note:"Facturé au premier client" },
+];
+
+let finView = 'apercu';
+let finFilterCat = 'Toutes';
+let finFilterType = 'Tous';
+let finScenario = 'realiste';
+
+function setFin(kind, v){
+  if(kind==='view') finView = v;
+  else if(kind==='cat') finFilterCat = v;
+  else if(kind==='type') finFilterType = v;
+  else if(kind==='scenario') finScenario = v;
+  renderFinanceAll();
+}
+function catById(id){ return EXPENSE_CATEGORIES.find(c=>c.id===id) || EXPENSE_CATEGORIES[EXPENSE_CATEGORIES.length-1]; }
+function eur(n){ return `${Math.round(n).toLocaleString('fr-FR')} ${FIN_SETTINGS.devise}`; }
+function monthLabel(offset){
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()+offset);
+  return d.toLocaleDateString('fr-FR',{month:'short',year:'2-digit'});
+}
+
+/* ---------- Moteur de calcul ---------- */
+
+/* Charge mensuelle d'une dépense, quelle que soit sa fréquence */
+function chargeMensuelle(e){
+  if(e.type==='Ponctuelle') return 0;
+  if(e.frequence==='Mensuelle') return e.montant;
+  if(e.frequence==='Trimestrielle') return e.montant/3;
+  if(e.frequence==='Annuelle') return e.montant/12;
+  return 0;
+}
+/* Une dépense récurrente est-elle active au mois donné ? */
+function expenseActiveAt(e, offset){
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()+offset);
+  if(e.debut && new Date(e.debut) > d) return false;
+  if(e.fin && new Date(e.fin) < d) return false;
+  return true;
+}
+/* MRR réel — lu depuis les clients gagnés, jamais ressaisi */
+function finMRR(){
+  return WON_CLIENTS.filter(c=>c.statutAbo==='Actif').reduce((s,c)=>s+(c.mrr||0),0);
+}
+function finClientsActifs(){ return WON_CLIENTS.filter(c=>c.statutAbo==='Actif').length; }
+function finMRRMoyen(){
+  const n = finClientsActifs();
+  if(n) return Math.round(finMRR()/n);
+  const h = FIN_SETTINGS.hypotheseClient;
+  return h.operateurs*FIN_SETTINGS.prixOperateur + h.techniciens*FIN_SETTINGS.prixTechnicien;
+}
+/* Dépenses marketing réelles — lues depuis les campagnes */
+function finMarketingReel(){
+  let depense = 0, temps = 0;
+  campaigns.forEach(c=>{
+    depense += campTotals(c).cost;
+    temps += (c.timeReal||0) * MKTG_SETTINGS.valeurHoraire;
+  });
+  return { depense, temps, total: depense + (FIN_SETTINGS.compterTempsMarketing ? temps : 0) };
+}
+/* Commissions dues — lues depuis Prospection commerciale */
+function finCommissions(){
+  const t = st => COMMISSIONS.filter(c=>c.statut===st).reduce((s,c)=>s+c.montant,0);
+  return { attente:t('En attente'), acquise:t('Acquise'), aPayer:t('À payer'), payee:t('Payée') };
+}
+/* Burn mensuel : charges récurrentes actives + commissions à payer lissées */
+function finBurn(){
+  const recurrent = EXPENSES.filter(e=>e.type==='Récurrente' && expenseActiveAt(e,0))
+    .reduce((s,e)=>s+chargeMensuelle(e),0);
+  return Math.round(recurrent);
+}
+function finResultatMois(){ return finMRR() - finBurn(); }
+/* Trésorerie actuelle : solde initial + encaissements − décaissements à ce jour */
+function finTresorerie(){
+  const moisEcoules = Math.max(0, Math.round((new Date() - new Date(FIN_SETTINGS.soldeInitialDate))/(30.44*86400000)));
+  let sortie = 0;
+  EXPENSES.forEach(e=>{
+    if(e.type==='Ponctuelle'){ if(new Date(e.debut) <= new Date()) sortie += e.montant; }
+    else { for(let i=-moisEcoules;i<=0;i++) if(expenseActiveAt(e,i)) sortie += chargeMensuelle(e); }
+  });
+  const mk = finMarketingReel().depense;
+  const com = finCommissions().payee;
+  let entree = PONCTUAL_REVENUES.reduce((s,r)=>s+r.montant,0);
+  WON_CLIENTS.forEach(c=>{ entree += (c.moisPayes||0) * (c.mrr||0); });
+  return Math.round(FIN_SETTINGS.soldeInitial + entree - sortie - mk - com);
+}
+/* Runway : combien de mois avant la caisse vide, au rythme actuel */
+function finRunway(){
+  const res = finResultatMois();
+  if(res >= 0) return null;                // rentable, pas de runway
+  return Math.floor(finTresorerie() / Math.abs(res));
+}
+/* Point de rentabilité : combien de clients pour couvrir le burn */
+function finBreakeven(){
+  const burn = finBurn(), mrrMoyen = finMRRMoyen();
+  if(!mrrMoyen) return null;
+  const total = Math.ceil(burn / mrrMoyen);
+  return { total, manquants: Math.max(0, total - finClientsActifs()), mrrMoyen };
+}
+/* CAC réel : marketing + commissions, divisé par les clients acquis.
+   Impossible à calculer ailleurs — les trois chiffres vivent dans trois modules. */
+function finCAC(){
+  const mk = finMarketingReel();
+  const com = finCommissions();
+  const clients = WON_CLIENTS.length;
+  if(!clients) return null;
+  const coutTotal = mk.total + com.acquise + com.aPayer + com.payee;
+  return { cac: Math.round(coutTotal/clients), coutTotal, clients,
+           partMarketing: mk.total, partCommissions: com.acquise+com.aPayer+com.payee };
+}
+/* LTV : MRR moyen × durée de vie estimée (hypothèse 24 mois faute de churn mesuré) */
+function finLTV(){
+  const dureeVie = 24;
+  return { ltv: finMRRMoyen()*dureeVie, dureeVie };
+}
+/* Commission attendue pour un nouveau client, lue depuis les règles en vigueur
+   et non codée en dur. Utilise le type d'acquisition le plus fréquent. */
+function commissionAttendue(mrrMoyen){
+  const types = {};
+  COMMISSIONS.forEach(c=>{ types[c.typeAcq] = (types[c.typeAcq]||0)+1; });
+  const dominant = Object.keys(types).sort((a,b)=>types[b]-types[a])[0] || 'Lead fourni par TigerFlow';
+  return commissionAmount(dominant, mrrMoyen*12, mrrMoyen);
+}
+const FIN_SCENARIOS = {
+  pessimiste: { nb:1, label:'Pessimiste' },
+  realiste:   { nb:2, label:'Réaliste' },
+  optimiste:  { nb:5, label:'Optimiste' },
+};
+/* Projection de trésorerie sur 12 mois.
+   Seul le nombre de nouveaux clients change selon le scénario : le taux
+   de commission reste celui de vos règles, il ne dépend pas de l'optimisme. */
+function finProjection(){
+  const nouveauxParMois = (FIN_SCENARIOS[finScenario] || FIN_SCENARIOS.realiste).nb;
+  let solde = finTresorerie();
+  let mrr = finMRR();
+  const mrrMoyen = finMRRMoyen();
+  const comParClient = commissionAttendue(mrrMoyen);
+  const rows = [];
+  for(let i=1;i<=12;i++){
+    mrr += nouveauxParMois * mrrMoyen;
+    const charges = EXPENSES.filter(e=>e.type==='Récurrente' && expenseActiveAt(e,i))
+      .reduce((s,e)=>s+chargeMensuelle(e),0);
+    const commissions = nouveauxParMois * comParClient;
+    const resultat = mrr - charges - commissions;
+    solde += resultat;
+    rows.push({ mois:monthLabel(i), mrr:Math.round(mrr), charges:Math.round(charges),
+                commissions:Math.round(commissions), resultat:Math.round(resultat), solde:Math.round(solde) });
+  }
+  return rows;
+}
+
+/* ---------- Actions ---------- */
+function addExpenseFin(){
+  const label = prompt("Nature de la dépense :"); if(!label || !label.trim()) return;
+  const montant = Number(prompt("Montant en " + FIN_SETTINGS.devise + " :")); if(!montant) return;
+  const recurrent = confirm("Dépense récurrente ?\n\nOK = récurrente · Annuler = ponctuelle");
+  EXPENSES.unshift({ id:'ex_'+Date.now(), label:label.trim(), categorie:'autre', montant,
+    type: recurrent?'Récurrente':'Ponctuelle', frequence: recurrent?'Mensuelle':null,
+    debut: todayISO(), fin:null, fournisseur:'—', note:'' });
+  renderFinanceAll();
+}
+function updateExpense(id, champ, val){
+  const e = EXPENSES.find(x=>x.id===id); if(!e) return;
+  e[champ] = (champ==='montant') ? Number(val)||0 : (val==='' ? null : val);
+  if(champ==='type' && val==='Ponctuelle') e.frequence = null;
+  if(champ==='type' && val==='Récurrente' && !e.frequence) e.frequence = 'Mensuelle';
+  renderFinanceAll();
+}
+function deleteExpense(id){
+  const e = EXPENSES.find(x=>x.id===id); if(!e) return;
+  if(!confirm(`Supprimer « ${e.label} » ?`)) return;
+  const i = EXPENSES.indexOf(e); EXPENSES.splice(i,1);
+  logAudit(`Dépense supprimée — ${e.label} (${eur(e.montant)})`, null, 'finance');
+  renderFinanceAll();
+}
+function addPonctualRevenue(){
+  const label = prompt("Source du revenu ponctuel :\n\n(Les abonnements ne se saisissent pas ici — ils viennent des clients gagnés.)");
+  if(!label || !label.trim()) return;
+  const montant = Number(prompt("Montant en " + FIN_SETTINGS.devise + " :")); if(!montant) return;
+  PONCTUAL_REVENUES.unshift({ id:'rv_'+Date.now(), label:label.trim(), montant, date:todayISO(), note:'' });
+  renderFinanceAll();
+}
+function deletePonctualRevenue(id){
+  const r = PONCTUAL_REVENUES.find(x=>x.id===id); if(!r) return;
+  if(!confirm(`Supprimer « ${r.label} » ?`)) return;
+  PONCTUAL_REVENUES.splice(PONCTUAL_REVENUES.indexOf(r),1);
+  renderFinanceAll();
+}
+function setFinSetting(champ, val){
+  FIN_SETTINGS[champ] = (typeof FIN_SETTINGS[champ]==='number') ? Number(val)||0
+    : (typeof FIN_SETTINGS[champ]==='boolean') ? !!val : val;
+  renderFinanceAll();
+}
+
+/* ---------- Composants ---------- */
+function finBar(label, valeur, max, couleur, suffixe){
+  const pct = max ? Math.min(100, Math.abs(valeur)/max*100) : 0;
+  return `<div class="fin-bar-row">
+    <span class="fin-bar-lab">${esc(label)}</span>
+    <div class="fin-bar-track"><div class="fin-bar-fill" style="width:${pct}%;background:${couleur}"></div></div>
+    <span class="fin-bar-val">${suffixe||eur(valeur)}</span></div>`;
+}
+
+/* ================= RENDUS ================= */
+
 function renderFinDashboard(){
-  const grid = document.getElementById('finance-statsGrid'); if(!grid) return;
-  const marketingCost = campaigns.reduce((s,c)=>s+(c.cost||0),0);
-  const manualExpenses = expenses.reduce((s,e)=>s+(e.amount||0),0);
-  const manualRevenue = revenues.reduce((s,r)=>s+(r.amount||0),0);
-  const wonValue = prospects.filter(p=>p.stage==='Gagné').reduce((s,p)=>s+(p.value||0),0);
-  grid.innerHTML = `
-    <div class="stat-card green"><div class="stat-card-icon">${ic('ti-trending-up')}</div><div class="val">${manualRevenue+wonValue} €</div><div class="label">Revenus totaux</div></div>
-    <div class="stat-card red"><div class="stat-card-icon">${ic('ti-trending-down')}</div><div class="val">${manualExpenses+marketingCost} €</div><div class="label">Dépenses totales</div></div>
-    <div class="stat-card"><div class="stat-card-icon">${ic('ti-speakerphone')}</div><div class="val">${marketingCost} €</div><div class="label">Dont budget marketing</div></div>
-    <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-trophy')}</div><div class="val">${wonValue} €</div><div class="label">Dont clients gagnés</div></div>`;
+  const el = document.getElementById('finance-dashboardContent'); if(!el) return;
+  const mrr = finMRR(), burn = finBurn(), res = finResultatMois();
+  const treso = finTresorerie(), runway = finRunway(), be = finBreakeven();
+  const com = finCommissions(), mk = finMarketingReel();
+  const objPct = FIN_SETTINGS.objectifMRR ? Math.round(mrr/FIN_SETTINGS.objectifMRR*100) : 0;
+
+  /* Alertes — uniquement ce qui demande une décision */
+  const alertes = [];
+  if(runway !== null && runway < FIN_SETTINGS.seuilRunway)
+    alertes.push({ t:'warn', txt:`<b>${runway} mois de trésorerie</b> au rythme actuel. En dessous de votre seuil de ${FIN_SETTINGS.seuilRunway} mois.` });
+  if(com.aPayer > 0)
+    alertes.push({ t:'opp', txt:`<b>${eur(com.aPayer)} de commissions à payer.</b> <span class="obj-link" onclick="selectSection('sales','commissions')">Voir le détail →</span>` });
+  if(be && be.manquants > 0)
+    alertes.push({ t:'warn', txt:`Il manque <b>${be.manquants} client${be.manquants>1?'s':''}</b> pour couvrir vos charges (${be.total} au total, à ${eur(be.mrrMoyen)} de MRR moyen).` });
+  if(res >= 0)
+    alertes.push({ t:'opp', txt:`<b>Résultat positif : ${eur(res)} ce mois.</b> Les abonnements couvrent les charges.` });
+
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(6,1fr)">
+      <div class="stat-card ${treso<0?'red':'green'}"><div class="stat-card-icon">${ic('ti-building-bank')}</div>
+        <div class="val">${eur(treso)}</div><div class="label">Trésorerie</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-repeat')}</div>
+        <div class="val">${eur(mrr)}</div><div class="label">MRR · ${finClientsActifs()} client${finClientsActifs()>1?'s':''}</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-trending-down')}</div>
+        <div class="val">${eur(burn)}</div><div class="label">Charges mensuelles</div></div>
+      <div class="stat-card ${res>=0?'green':'orange'}"><div class="stat-card-icon">${ic('ti-chart-donut-3')}</div>
+        <div class="val">${res>=0?'+':''}${eur(res)}</div><div class="label">Résultat du mois</div></div>
+      <div class="stat-card ${runway!==null&&runway<FIN_SETTINGS.seuilRunway?'red':'purple'}"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${runway===null?'∞':runway+' mois'}</div><div class="label">Runway</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-target')}</div>
+        <div class="val">${be?be.total:'—'}</div><div class="label">Clients pour l'équilibre</div></div>
+    </div>
+
+    ${alertes.length?`<p class="section-label">Ce qui demande une décision</p>
+      ${alertes.map(a=>`<div class="alert ${a.t}" style="margin-bottom:10px">
+        <div class="alert-icon">${ic(a.t==='warn'?'ti-alert-triangle':'ti-circle-check',14)}</div>
+        <div class="alert-text">${a.txt}</div></div>`).join('')}`:''}
+
+    <div class="grid-2" style="margin-top:4px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-target',17)}<span>Point de rentabilité</span></div></div>
+        ${be?`
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:16px">
+            <span style="font-size:34px;font-weight:800;color:var(--th-orange);line-height:1">${be.total}</span>
+            <span style="font-size:13.5px;color:var(--th-text-2)">clients pour couvrir ${eur(burn)} de charges</span></div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px">
+            ${Array.from({length:Math.min(be.total,40)},(_,i)=>`<div class="be-dot ${i<finClientsActifs()?'on':''}"></div>`).join('')}
+            ${be.total>40?`<span style="font-size:11px;color:var(--th-text-3);align-self:center;margin-left:6px">+${be.total-40}</span>`:''}
+          </div>
+          <div style="font-size:12.5px;line-height:2;padding-top:12px;border-top:1px solid var(--th-border)">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Clients actifs aujourd'hui</span><b>${finClientsActifs()}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">MRR moyen par client</span><b>${eur(be.mrrMoyen)}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Clients manquants</span><b style="color:${be.manquants?'var(--th-orange)':'var(--th-green)'}">${be.manquants}</b></div>
+          </div>
+          <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>MRR moyen calculé ${finClientsActifs()?'sur vos clients réels':`sur l'hypothèse ${FIN_SETTINGS.hypotheseClient.operateurs} opérateur + ${FIN_SETTINGS.hypotheseClient.techniciens} techniciens`}. Modifiable dans les paramètres.</span></div>`
+        :`<div class="empty">${ic('ti-target',24)}Renseignez vos charges pour calculer le point de rentabilité.</div>`}
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-chart-donut-3',17)}<span>Où part l'argent</span></div>
+          <span class="badge gray">Ce mois</span></div>
+        ${(()=>{ const parCat = EXPENSE_CATEGORIES.map(cat=>({ cat,
+            total: EXPENSES.filter(e=>e.categorie===cat.id && e.type==='Récurrente' && expenseActiveAt(e,0))
+                     .reduce((s,e)=>s+chargeMensuelle(e),0) })).filter(x=>x.total>0)
+            .sort((a,b)=>b.total-a.total);
+          const max = Math.max(...parCat.map(x=>x.total), 1);
+          return parCat.length ? parCat.map(x=>finBar(x.cat.label, x.total, max, x.cat.couleur)).join('')
+            + `<div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:8px;border-top:2px solid var(--th-border)">
+                <span style="font-size:12.5px;color:var(--th-text-2)">Total mensuel</span>
+                <span style="font-size:17px;font-weight:800">${eur(burn)}</span></div>`
+            : `<div class="empty">${ic('ti-trending-down',24)}Aucune charge récurrente.</div>`; })()}
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-repeat',17)}<span>Objectif MRR</span></div></div>
+        <div style="display:flex;align-items:baseline;gap:9px;margin-bottom:12px">
+          <span style="font-size:26px;font-weight:800">${eur(mrr)}</span>
+          <span style="font-size:13px;color:var(--th-text-2)">sur ${eur(FIN_SETTINGS.objectifMRR)}</span></div>
+        <div class="fin-bar-track" style="height:9px"><div class="fin-bar-fill" style="width:${Math.min(100,objPct)}%;background:var(--th-orange)"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--th-text-2)">
+          <span>${objPct}% atteint</span><span>${eur(mrr*12)} ARR</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-link',17)}<span>Coût d'acquisition réel</span></div></div>
+        ${(()=>{ const c = finCAC(); const ltv = finLTV();
+          if(!c) return `<div class="empty">${ic('ti-link',24)}Aucun client acquis pour l'instant.</div>`;
+          const ratio = c.cac > 0 ? (ltv.ltv/c.cac).toFixed(1) : null;
+          return `<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:14px">
+            <span style="font-size:26px;font-weight:800;color:var(--th-orange)">${eur(c.cac)}</span>
+            <span style="font-size:13px;color:var(--th-text-2)">par client acquis</span></div>
+          <div style="font-size:12.5px;line-height:2">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Dépenses marketing</span><b>${eur(c.partMarketing)}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Commissions commerciales</span><b>${eur(c.partCommissions)}</b></div>
+            <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--th-border)"><span style="color:var(--th-text-2)">Pour ${c.clients} client${c.clients>1?'s':''}</span><b>${eur(c.coutTotal)}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Valeur vie client (LTV)</span><b>${eur(ltv.ltv)}</b></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">Ratio LTV / CAC</span><b style="color:${ratio===null?'var(--th-text-3)':ratio>=3?'var(--th-green)':'var(--th-orange)'}">${ratio===null?'à mesurer':ratio+'×'}</b></div>
+          </div>
+          ${c.cac===0?`<div class="alert warn" style="margin-top:14px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+            <div class="alert-text">Aucun coût d'acquisition enregistré : les résultats des campagnes ne sont pas encore saisis et aucune commission n'est acquise. <span class="obj-link" onclick="selectSection('marketing','analysis')">Saisir les résultats →</span></div></div>`
+          :`<div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Ce chiffre n'existe nulle part ailleurs : il combine le <b>Marketing</b>, les <b>Commissions</b> et les <b>Clients gagnés</b>.</span></div>`}`; })()}
+      </div>
+    </div>
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-link',16)}<span>Aucune double saisie : le MRR vient des <b>clients gagnés</b>, les dépenses marketing des <b>campagnes</b>, les commissions de <b>Prospection commerciale</b>.</span></div>`;
 }
-function entryRow(e, kind){
-  return `<div class="row-card"><span class="row-main">${esc(e.label)}</span><span style="font-weight:500;color:${kind==='rev'?'var(--th-green)':'var(--th-red)'}">${kind==='rev'?'+':'−'}${e.amount} €</span>
-    <button class="delete-btn" style="opacity:1" onclick="deleteFinEntry('${kind}','${e.id}')">${ic('ti-trash')}</button></div>`;
+
+function renderFinRevenue(){
+  const el = document.getElementById('finance-revenueContent'); if(!el) return;
+  const actifs = WON_CLIENTS.filter(c=>c.statutAbo==='Actif');
+  const mrr = finMRR();
+  const ponctuels = PONCTUAL_REVENUES.reduce((s,r)=>s+r.montant,0);
+  const encaisse = WON_CLIENTS.reduce((s,c)=>s+(c.moisPayes||0)*(c.mrr||0),0) + ponctuels;
+
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-repeat')}</div>
+        <div class="val">${eur(mrr)}</div><div class="label">MRR récurrent</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-chart-line')}</div>
+        <div class="val">${eur(mrr*12)}</div><div class="label">ARR</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(ponctuels)}</div><div class="label">Revenus ponctuels</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-building-bank')}</div>
+        <div class="val">${eur(encaisse)}</div><div class="label">Total encaissé</div></div>
+    </div>
+
+    <p class="section-label">Abonnements actifs</p>
+    <div class="alert opp" style="margin-bottom:14px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Ces lignes sont <b>lues depuis Clients gagnés</b>. Un abonnement ne se saisit jamais ici — il naît de la signature du contrat.</div></div>
+    ${actifs.length?`<table class="data-table"><thead><tr><th>Client</th><th>Offre</th><th>Utilisateurs</th><th>MRR</th><th>Annuel</th><th>Depuis</th><th>Mois payés</th></tr></thead><tbody>
+      ${actifs.map(c=>{ const p = prospectById(c.prospectId);
+        return `<tr onclick="selectSection('sales','clients')" style="cursor:pointer">
+          <td class="dt-title">${esc(p?p.entreprise:'—')}</td>
+          <td>${esc(c.offerId||'—')}</td>
+          <td>${c.users||0}</td>
+          <td style="font-weight:700">${eur(c.mrr||0)}</td>
+          <td>${eur(c.montantAnnuel||0)}</td>
+          <td style="font-size:12px">${c.debutAbo?fmtDate(c.debutAbo):'—'}</td>
+          <td>${c.moisPayes||0}</td></tr>`; }).join('')}
+      <tr style="background:var(--th-bg-alt);font-weight:800"><td colspan="3">Total</td><td>${eur(mrr)}</td><td>${eur(mrr*12)}</td><td colspan="2"></td></tr>
+    </tbody></table>`:`<div class="empty">${ic('ti-repeat',24)}Aucun abonnement actif. Ils apparaîtront dès la première signature.</div>`}
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:26px;margin-bottom:12px">
+      <p class="section-label" style="margin:0">Revenus ponctuels</p>
+      <button class="add-btn" onclick="addPonctualRevenue()">${ic('ti-plus',14)} Ajouter</button></div>
+    ${PONCTUAL_REVENUES.length?`<table class="data-table"><thead><tr><th>Source</th><th>Date</th><th>Montant</th><th></th></tr></thead><tbody>
+      ${PONCTUAL_REVENUES.map(r=>`<tr>
+        <td class="dt-title">${esc(r.label)}${r.note?`<div class="dt-sub">${esc(r.note)}</div>`:''}</td>
+        <td style="font-size:12px">${fmtDate(r.date)}</td>
+        <td style="font-weight:700;color:var(--th-green)">+${eur(r.montant)}</td>
+        <td style="width:40px"><button class="delete-btn" style="opacity:1" onclick="deletePonctualRevenue('${r.id}')">${ic('ti-trash',14)}</button></td></tr>`).join('')}
+    </tbody></table>`:`<div class="empty">${ic('ti-coin',24)}Aucun revenu ponctuel. Prestations, formations, paramétrages facturés à part.</div>`}`;
 }
-function renderRevenue(){ const c=document.getElementById('finance-revenueContent'); if(!c) return; c.innerHTML = revenues.length===0?`<div class="empty">${ic('ti-trending-up',24)}Aucun revenu manuel.</div>`:`<div class="row-list">${revenues.map(r=>entryRow(r,'rev')).join('')}</div>`; }
-function renderExpenses(){ const c=document.getElementById('finance-expenseContent'); if(!c) return; c.innerHTML = expenses.length===0?`<div class="empty">${ic('ti-trending-down',24)}Aucune dépense manuelle.</div>`:`<div class="row-list">${expenses.map(e=>entryRow(e,'exp')).join('')}</div>`; }
-function addRevenue(label, amount){ revenues.unshift({id:'rev_'+Date.now(),label,amount,createdAt:new Date().toISOString()}); saveKey('finance:revenues',revenues); renderRevenue(); renderFinDashboard(); }
-function addExpense(label, amount){ expenses.unshift({id:'exp_'+Date.now(),label,amount,createdAt:new Date().toISOString()}); saveKey('finance:expenses',expenses); renderExpenses(); renderFinDashboard(); }
-function deleteFinEntry(kind, id){
-  if(kind==='rev'){ revenues=revenues.filter(r=>r.id!==id); saveKey('finance:revenues',revenues); renderRevenue(); }
-  else { expenses=expenses.filter(e=>e.id!==id); saveKey('finance:expenses',expenses); renderExpenses(); }
-  renderFinDashboard();
+
+function renderFinExpenses(){
+  const el = document.getElementById('finance-expensesContent'); if(!el) return;
+  let list = EXPENSES;
+  if(finFilterCat!=='Toutes') list = list.filter(e=>e.categorie===finFilterCat);
+  if(finFilterType!=='Tous') list = list.filter(e=>e.type===finFilterType);
+
+  const recurrent = EXPENSES.filter(e=>e.type==='Récurrente' && expenseActiveAt(e,0)).reduce((s,e)=>s+chargeMensuelle(e),0);
+  const ponctuel = EXPENSES.filter(e=>e.type==='Ponctuelle').reduce((s,e)=>s+e.montant,0);
+  const aVenir = EXPENSES.filter(e=>e.type==='Récurrente' && !expenseActiveAt(e,0) && e.debut && new Date(e.debut)>new Date());
+
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-repeat')}</div>
+        <div class="val">${eur(recurrent)}</div><div class="label">Charges mensuelles</div></div>
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-chart-line')}</div>
+        <div class="val">${eur(recurrent*12)}</div><div class="label">Engagement annuel</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(ponctuel)}</div><div class="label">Dépenses ponctuelles</div></div>
+      <div class="stat-card ${aVenir.length?'purple':''}"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${aVenir.length}</div><div class="label">Charges à venir</div></div>
+    </div>
+
+    ${aVenir.length?`<div class="alert warn" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-clock',14)}</div>
+      <div class="alert-text"><b>${eur(aVenir.reduce((s,e)=>s+chargeMensuelle(e),0))} de charges démarrent bientôt</b> : ${aVenir.map(e=>`${esc(e.label)} (${fmtDate(e.debut)})`).join(', ')}. Elles ne sont pas encore dans le burn.</div></div>`:''}
+
+    <div class="ana-filters" style="margin-bottom:14px">
+      <div class="ana-filter-group"><span class="ana-filter-lab">Catégorie</span>
+        <select class="status-select" onchange="setFin('cat',this.value)">
+          <option value="Toutes" ${finFilterCat==='Toutes'?'selected':''}>Toutes</option>
+          ${EXPENSE_CATEGORIES.map(c=>`<option value="${c.id}" ${finFilterCat===c.id?'selected':''}>${esc(c.label)}</option>`).join('')}</select></div>
+      <div class="ana-filter-group"><span class="ana-filter-lab">Type</span>
+        <div style="display:flex;gap:5px">
+          ${['Tous','Récurrente','Ponctuelle'].map(t=>`<button class="filter-chip${finFilterType===t?' active':''}" onclick="setFin('type','${t}')">${t}</button>`).join('')}</div></div>
+      <div style="margin-left:auto;align-self:flex-end;padding-bottom:6px">
+        <button class="add-btn" onclick="addExpenseFin()">${ic('ti-plus',14)} Ajouter une dépense</button></div>
+    </div>
+
+    ${list.length?`<table class="data-table"><thead><tr>
+      <th>Dépense</th><th>Catégorie</th><th>Type</th><th>Fréquence</th><th>Montant</th><th>Par mois</th><th>Période</th><th></th></tr></thead><tbody>
+      ${list.map(e=>{ const cat = catById(e.categorie); const actif = e.type!=='Récurrente' || expenseActiveAt(e,0);
+        return `<tr style="${actif?'':'opacity:.55'}">
+          <td><div class="dt-title">${esc(e.label)}</div>
+            <div class="dt-sub">${esc(e.fournisseur||'—')}${e.note?' · '+esc(e.note):''}</div></td>
+          <td><div style="display:flex;align-items:center;gap:7px">
+            <span class="fin-cat-dot" style="background:${cat.couleur}"></span>
+            <select class="status-select" style="font-size:11.5px" onchange="updateExpense('${e.id}','categorie',this.value)">
+              ${EXPENSE_CATEGORIES.map(c=>`<option value="${c.id}" ${e.categorie===c.id?'selected':''}>${esc(c.label)}</option>`).join('')}</select></div></td>
+          <td><select class="status-select" style="font-size:11.5px" onchange="updateExpense('${e.id}','type',this.value)">
+            ${['Récurrente','Ponctuelle'].map(t=>`<option ${e.type===t?'selected':''}>${t}</option>`).join('')}</select></td>
+          <td>${e.type==='Récurrente'?`<select class="status-select" style="font-size:11.5px" onchange="updateExpense('${e.id}','frequence',this.value)">
+            ${EXPENSE_FREQ.map(f=>`<option ${e.frequence===f?'selected':''}>${f}</option>`).join('')}</select>`:'<span style="color:var(--th-text-3)">—</span>'}</td>
+          <td><input class="stat-input" type="number" value="${e.montant}" style="width:88px" onchange="updateExpense('${e.id}','montant',this.value)"></td>
+          <td style="font-weight:700;color:var(--th-red)">${e.type==='Récurrente'?eur(chargeMensuelle(e)):'—'}</td>
+          <td style="font-size:11.5px;color:var(--th-text-2)">${e.debut?fmtDate(e.debut):'—'}${e.fin?' → '+fmtDate(e.fin):e.type==='Récurrente'?' → en cours':''}</td>
+          <td style="width:40px"><button class="delete-btn" style="opacity:1" onclick="deleteExpense('${e.id}')">${ic('ti-trash',14)}</button></td></tr>`;
+      }).join('')}
+      <tr style="background:var(--th-bg-alt);font-weight:800"><td colspan="5">Total mensuel des charges actives</td>
+        <td colspan="3">${eur(recurrent)}</td></tr>
+    </tbody></table>`:`<div class="empty">${ic('ti-trending-down',24)}Aucune dépense dans ce filtre.</div>`}
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',16)}<span>Les dépenses marketing et les commissions <b>ne se saisissent pas ici</b> — elles sont lues depuis leurs modules et apparaissent dans la trésorerie.</span></div>`;
+}
+
+function renderFinMarketing(){
+  const el = document.getElementById('finance-marketingContent'); if(!el) return;
+  const mk = finMarketingReel();
+  const parCanal = {};
+  campaigns.forEach(c=>{ Object.entries(c.results||{}).forEach(([canal,r])=>{
+    if(!parCanal[canal]) parCanal[canal] = { cost:0, leads:0, conversions:0 };
+    parCanal[canal].cost += r.cost||0; parCanal[canal].leads += r.leads||0;
+    parCanal[canal].conversions += r.conversions||0; }); });
+  const canaux = Object.entries(parCanal).sort((a,b)=>b[1].cost-a[1].cost);
+  const maxCost = Math.max(...canaux.map(c=>c[1].cost), 1);
+  const totalLeads = canaux.reduce((s,c)=>s+c[1].leads,0);
+  const totalConv = canaux.reduce((s,c)=>s+c[1].conversions,0);
+  const budgetTotal = campaigns.reduce((s,c)=>s+(c.budget||0),0);
+
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Tout est <b>lu depuis le module Marketing</b>. Pour corriger un chiffre, modifiez-le dans la campagne concernée — il n'y a qu'un seul endroit de saisie.</div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-wallet')}</div>
+        <div class="val">${eur(budgetTotal)}</div><div class="label">Budget prévu</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-trending-down')}</div>
+        <div class="val">${eur(mk.depense)}</div><div class="label">Dépensé réel</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${eur(mk.temps)}</div><div class="label">Valeur du temps</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(mk.total)}</div><div class="label">Coût complet</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-target')}</div>
+        <div class="val">${totalLeads?eur(mk.total/totalLeads):'—'}</div><div class="label">Coût par lead</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-speakerphone',17)}<span>Dépense par canal</span></div></div>
+        ${canaux.length?canaux.map(([canal,d])=>finBar(canal, d.cost, maxCost, 'var(--th-orange)')).join('')
+          :`<div class="empty">${ic('ti-speakerphone',24)}Aucune dépense enregistrée.</div>`}
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-chart-donut-3',17)}<span>Rendement par canal</span></div></div>
+        ${canaux.length?`<table class="data-table" style="margin:0"><thead><tr><th>Canal</th><th>Coût</th><th>Leads</th><th>Clients</th><th>Coût/lead</th></tr></thead><tbody>
+          ${canaux.map(([canal,d])=>`<tr>
+            <td class="dt-title">${esc(canal)}</td><td>${eur(d.cost)}</td><td>${d.leads}</td><td>${d.conversions}</td>
+            <td style="font-weight:700;color:${d.leads&&d.cost/d.leads>MKTG_SETTINGS.seuils.coutLeadMax?'var(--th-red)':'inherit'}">${d.leads?eur(d.cost/d.leads):'—'}</td></tr>`).join('')}
+          <tr style="background:var(--th-bg-alt);font-weight:800"><td>Total</td><td>${eur(mk.depense)}</td><td>${totalLeads}</td><td>${totalConv}</td>
+            <td>${totalLeads?eur(mk.depense/totalLeads):'—'}</td></tr>
+        </tbody></table>`:`<div class="empty">${ic('ti-chart-donut-3',24)}Aucun résultat saisi.</div>`}
+      </div>
+    </div>
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-clock',16)}<span>La valeur du temps est calculée à <b>${MKTG_SETTINGS.valeurHoraire} ${FIN_SETTINGS.devise}/h</b>, réglable dans les paramètres Marketing. ${FIN_SETTINGS.compterTempsMarketing?'Elle est comptée dans le coût complet.':"Elle n'est pas comptée dans le coût complet."}</span></div>`;
+}
+
+function renderFinCommissions(){
+  const el = document.getElementById('finance-commissionsContent'); if(!el) return;
+  const com = finCommissions();
+  const engagement = com.attente + com.acquise + com.aPayer;
+
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Vue consolidée, <b>lue depuis Prospection commerciale</b>. <span class="obj-link" onclick="selectSection('sales','commissions')">Gérer les commissions →</span></div></div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="stat-card"><div class="stat-card-icon">${ic('ti-history')}</div>
+        <div class="val">${eur(com.attente)}</div><div class="label">En attente d'acquisition</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-circle-check')}</div>
+        <div class="val">${eur(com.acquise)}</div><div class="label">Acquises</div></div>
+      <div class="stat-card ${com.aPayer?'purple':''}"><div class="stat-card-icon">${ic('ti-wallet')}</div>
+        <div class="val">${eur(com.aPayer)}</div><div class="label">À payer</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(com.payee)}</div><div class="label">Déjà payées</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-alert-triangle')}</div>
+        <div class="val">${eur(engagement)}</div><div class="label">Engagement total</div></div>
+    </div>
+
+    <p class="section-label">Par commercial</p>
+    <table class="data-table"><thead><tr><th>Commercial</th><th>Clients</th><th>En attente</th><th>Acquises</th><th>À payer</th><th>Payées</th><th>Total</th></tr></thead><tbody>
+      ${SALES_REPS.map(r=>{ const cs = COMMISSIONS.filter(c=>c.repId===r.id);
+        if(!cs.length) return '';
+        const t = st => cs.filter(c=>c.statut===st).reduce((s,c)=>s+c.montant,0);
+        return `<tr onclick="selectSection('sales','commissions')" style="cursor:pointer">
+          <td><div style="display:flex;align-items:center;gap:9px">
+            <span class="pc-avatar" style="background:${repColor(r.id)};width:26px;height:26px;font-size:10px">${esc(repInitials(r.id))}</span>
+            <div><div class="dt-title">${esc(r.nom)}</div><div class="dt-sub">${esc(r.role)}</div></div></div></td>
+          <td>${WON_CLIENTS.filter(c=>c.repId===r.id).length}</td>
+          <td>${eur(t('En attente'))}</td>
+          <td style="color:var(--th-blue)">${eur(t('Acquise'))}</td>
+          <td style="color:var(--th-purple);font-weight:700">${eur(t('À payer'))}</td>
+          <td style="color:var(--th-green)">${eur(t('Payée'))}</td>
+          <td style="font-weight:800">${eur(cs.reduce((s,c)=>s+c.montant,0))}</td></tr>`; }).join('')
+        || `<tr><td colspan="7" style="text-align:center;color:var(--th-text-2);padding:26px">Aucune commission enregistrée.</td></tr>`}
+    </tbody></table>
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-lock',16)}<span>Une commission n'est due qu'après <b>${COMMISSION_SETTINGS.moisAcquisition} mois d'abonnement payé</b>. Les montants « en attente » ne sont pas encore des dettes.</span></div>`;
+}
+
+function renderFinTreasury(){
+  const el = document.getElementById('finance-treasuryContent'); if(!el) return;
+  const treso = finTresorerie(), burn = finBurn(), mrr = finMRR();
+  const proj = finProjection();
+  const maxSolde = Math.max(...proj.map(r=>Math.abs(r.solde)), Math.abs(treso), 1);
+  const moisNegatif = proj.findIndex(r=>r.solde < 0);
+
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card ${treso<0?'red':'green'}"><div class="stat-card-icon">${ic('ti-building-bank')}</div>
+        <div class="val">${eur(treso)}</div><div class="label">Solde aujourd'hui</div></div>
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-trending-up')}</div>
+        <div class="val">${eur(mrr)}</div><div class="label">Entrées mensuelles</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-trending-down')}</div>
+        <div class="val">${eur(burn)}</div><div class="label">Sorties mensuelles</div></div>
+      <div class="stat-card ${finRunway()!==null&&finRunway()<FIN_SETTINGS.seuilRunway?'red':'purple'}"><div class="stat-card-icon">${ic('ti-clock')}</div>
+        <div class="val">${finRunway()===null?'∞':finRunway()+' mois'}</div><div class="label">Runway</div></div>
+    </div>
+
+    ${moisNegatif >= 0 ? `<div class="alert warn" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>Trésorerie négative en ${proj[moisNegatif].mois}</b> dans le scénario ${finScenario}. Il faut soit accélérer les ventes, soit réduire les charges, soit rentrer de l'argent.</div></div>`
+      : `<div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-circle-check',14)}</div>
+      <div class="alert-text">La trésorerie <b>reste positive sur 12 mois</b> dans le scénario ${finScenario}.</div></div>`}
+
+    <div class="filter-bar">
+      <span style="font-size:12px;color:var(--th-text-3);font-weight:700;text-transform:uppercase;margin-right:4px">Scénario</span>
+      ${Object.entries(FIN_SCENARIOS).map(([id,s])=>`<button class="filter-chip${finScenario===id?' active':''}" onclick="setFin('scenario','${id}')">${s.label} · ${s.nb} client${s.nb>1?'s':''}/mois</button>`).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">${ic('ti-chart-line',17)}<span>Projection de trésorerie sur 12 mois</span></div></div>
+      ${proj.map(r=>`<div class="fin-bar-row">
+        <span class="fin-bar-lab" style="text-transform:capitalize">${r.mois}</span>
+        <div class="fin-bar-track"><div class="fin-bar-fill" style="width:${Math.min(100,Math.abs(r.solde)/maxSolde*100)}%;background:${r.solde<0?'var(--th-red)':r.resultat>=0?'var(--th-green)':'var(--th-orange)'}"></div></div>
+        <span class="fin-bar-val" style="color:${r.solde<0?'var(--th-red)':'inherit'}">${eur(r.solde)}</span></div>`).join('')}
+    </div>
+
+    <p class="section-label" style="margin-top:24px">Détail mois par mois</p>
+    <table class="data-table"><thead><tr><th>Mois</th><th>MRR attendu</th><th>Charges</th><th>Commissions</th><th>Résultat</th><th>Solde</th></tr></thead><tbody>
+      ${proj.map(r=>`<tr>
+        <td class="dt-title" style="text-transform:capitalize">${r.mois}</td>
+        <td style="color:var(--th-green)">+${eur(r.mrr)}</td>
+        <td style="color:var(--th-red)">−${eur(r.charges)}</td>
+        <td style="color:var(--th-red)">−${eur(r.commissions)}</td>
+        <td style="font-weight:700;color:${r.resultat>=0?'var(--th-green)':'var(--th-orange)'}">${r.resultat>=0?'+':''}${eur(r.resultat)}</td>
+        <td style="font-weight:800;color:${r.solde<0?'var(--th-red)':'inherit'}">${eur(r.solde)}</td></tr>`).join('')}
+    </tbody></table>
+
+    <div class="hint-bar" style="margin-top:16px">${ic('ti-bulb',16)}<span>Projection construite sur vos <b>charges réelles</b> et un nombre de nouveaux clients par mois selon le scénario. Les commissions attendues sont estimées sur la règle en vigueur.</span></div>`;
+}
+
+function renderFinForecast(){
+  const el = document.getElementById('finance-forecastContent'); if(!el) return;
+  const be = finBreakeven(); const mrrMoyen = finMRRMoyen(); const burn = finBurn();
+  const couleurs = { pessimiste:'var(--th-red)', realiste:'var(--th-orange)', optimiste:'var(--th-green)' };
+  const scenarios = Object.entries(FIN_SCENARIOS).map(([id,s])=>({ id, label:s.label, nb:s.nb, couleur:couleurs[id] })).map(s=>{
+    const manquants = be ? be.manquants : 0;
+    const mois = s.nb ? Math.ceil(manquants/s.nb) : null;
+    return { ...s, mois, mrrDansUnAn: finMRR() + s.nb*12*mrrMoyen };
+  });
+
+  el.innerHTML = `
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card blue"><div class="stat-card-icon">${ic('ti-repeat')}</div>
+        <div class="val">${eur(finMRR())}</div><div class="label">MRR aujourd'hui</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">${ic('ti-trending-down')}</div>
+        <div class="val">${eur(burn)}</div><div class="label">Charges à couvrir</div></div>
+      <div class="stat-card orange"><div class="stat-card-icon">${ic('ti-target')}</div>
+        <div class="val">${be?be.manquants:'—'}</div><div class="label">Clients manquants</div></div>
+      <div class="stat-card purple"><div class="stat-card-icon">${ic('ti-coin')}</div>
+        <div class="val">${eur(mrrMoyen)}</div><div class="label">MRR moyen par client</div></div>
+    </div>
+
+    <p class="section-label">Quand atteindrez-vous l'équilibre ?</p>
+    <div class="grid-3">
+      ${scenarios.map(s=>`<div class="card" style="border-top:3px solid ${s.couleur}">
+        <div class="card-header"><div class="card-title"><span>${s.label}</span></div>
+          <span class="badge gray">${s.nb} client${s.nb>1?'s':''}/mois</span></div>
+        <div style="font-size:30px;font-weight:800;line-height:1.1;color:${s.couleur}">${s.mois===null?'—':s.mois===0?'Atteint':s.mois+' mois'}</div>
+        <div style="font-size:12.5px;color:var(--th-text-2);margin-top:5px">avant de couvrir les charges</div>
+        <div style="font-size:12.5px;line-height:2;padding-top:14px;margin-top:12px;border-top:1px solid var(--th-border)">
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">MRR dans 12 mois</span><b>${eur(s.mrrDansUnAn)}</b></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--th-text-2)">ARR dans 12 mois</span><b>${eur(s.mrrDansUnAn*12)}</b></div>
+        </div></div>`).join('')}
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-header"><div class="card-title">${ic('ti-target',17)}<span>Ce qu'il faut vendre</span></div></div>
+      <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:16px">
+        À ${FIN_SETTINGS.prixOperateur} ${FIN_SETTINGS.devise} par compte opérateur et ${FIN_SETTINGS.prixTechnicien} ${FIN_SETTINGS.devise} par compte technicien, voici ce que représentent vos charges.</p>
+      <table class="data-table" style="margin:0"><thead><tr><th>Profil de client</th><th>MRR unitaire</th><th>Clients pour l'équilibre</th><th>ARR correspondant</th></tr></thead><tbody>
+        ${[{l:'1 opérateur + 2 techniciens',o:1,t:2},{l:'1 opérateur + 3 techniciens',o:1,t:3},
+           {l:'2 opérateurs + 5 techniciens',o:2,t:5},{l:'3 opérateurs + 10 techniciens',o:3,t:10}]
+          .map(p=>{ const m = p.o*FIN_SETTINGS.prixOperateur + p.t*FIN_SETTINGS.prixTechnicien;
+            const n = Math.ceil(burn/m);
+            return `<tr><td class="dt-title">${esc(p.l)}</td><td>${eur(m)}</td>
+              <td style="font-weight:800;color:var(--th-orange)">${n}</td><td>${eur(n*m*12)}</td></tr>`; }).join('')}
+      </tbody></table>
+      <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Plus vos clients ont de techniciens, moins il vous en faut. Un client à 10 techniciens vaut cinq clients à 2 techniciens.</span></div>
+    </div>`;
+}
+
+function renderFinKpi(){
+  const el = document.getElementById('finance-kpiContent'); if(!el) return;
+  const mrr = finMRR(), burn = finBurn(), c = finCAC(), ltv = finLTV();
+  const marge = mrr ? Math.round((mrr-burn)/mrr*100) : null;
+  const ratio = c && c.cac > 0 ? (ltv.ltv/c.cac).toFixed(1) : null;
+  const recup = c && c.cac > 0 && finMRRMoyen() ? Math.ceil(c.cac/finMRRMoyen()) : null;
+
+  const kpis = [
+    { lab:'MRR', val:eur(mrr), sub:`${finClientsActifs()} abonnement${finClientsActifs()>1?'s':''} actif${finClientsActifs()>1?'s':''}`, src:'Clients gagnés', ok:mrr>0 },
+    { lab:'ARR', val:eur(mrr*12), sub:'MRR × 12', src:'Clients gagnés', ok:mrr>0 },
+    { lab:'Charges mensuelles', val:eur(burn), sub:'Récurrentes actives', src:'Dépenses', ok:true },
+    { lab:'Résultat mensuel', val:`${mrr-burn>=0?'+':''}${eur(mrr-burn)}`, sub:'MRR − charges', src:'Calculé', ok:mrr-burn>=0 },
+    { lab:'Marge brute', val:marge===null?'—':marge+' %', sub:'Part du MRR qui reste', src:'Calculé', ok:marge!==null&&marge>0 },
+    { lab:"Coût d'acquisition (CAC)", val:c&&c.cac>0?eur(c.cac):'à mesurer', sub:'Marketing + commissions', src:'Marketing · Commissions', ok:!!(c&&c.cac>0) },
+    { lab:'Valeur vie client (LTV)', val:eur(ltv.ltv), sub:`${ltv.dureeVie} mois estimés`, src:'Hypothèse', ok:true },
+    { lab:'Ratio LTV / CAC', val:ratio?ratio+'×':'à mesurer', sub:'Au-dessus de 3 est sain', src:'Calculé', ok:!!(ratio&&ratio>=3) },
+    { lab:'Retour sur acquisition', val:recup?recup+' mois':'à mesurer', sub:"Avant de rentabiliser un client", src:'Calculé', ok:!!(recup&&recup<=12) },
+    { lab:'Clients pour l\'équilibre', val:finBreakeven()?finBreakeven().total:'—', sub:'Au MRR moyen actuel', src:'Calculé', ok:true },
+  ];
+
+  el.innerHTML = `
+    <div class="alert opp" style="margin-bottom:16px"><div class="alert-icon">${ic('ti-link',14)}</div>
+      <div class="alert-text">Chaque indicateur affiche <b>d'où vient son chiffre</b>. Rien n'est saisi deux fois.</div></div>
+
+    <div class="kpi-grid">
+      ${kpis.map(k=>`<div class="kpi-card">
+        <div class="kpi-lab">${esc(k.lab)}</div>
+        <div class="kpi-val" style="color:${k.ok?'var(--th-text)':'var(--th-orange)'}">${k.val}</div>
+        <div class="kpi-sub">${esc(k.sub)}</div>
+        <div class="kpi-src">${ic('ti-link',10)} ${esc(k.src)}</div></div>`).join('')}
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-header"><div class="card-title">${ic('ti-alert-triangle',17)}<span>Ce que ces chiffres ne disent pas encore</span></div></div>
+      <div style="font-size:12.5px;line-height:1.9;color:var(--th-text-2)">
+        <div style="display:flex;gap:9px;margin-bottom:9px">${ic('ti-circle-x',15)}<span><b>Le churn n'est pas mesuré.</b> Il faut plusieurs mois d'abonnements pour le calculer. La LTV repose donc sur une hypothèse de ${ltv.dureeVie} mois.</span></div>
+        <div style="display:flex;gap:9px;margin-bottom:9px">${ic('ti-circle-x',15)}<span><b>Le CAC est encore instable.</b> Avec ${c?c.clients:0} client${c&&c.clients>1?'s':''}, un seul contrat fait bouger la moyenne.</span></div>
+        <div style="display:flex;gap:9px">${ic('ti-circle-x',15)}<span><b>Aucune connexion bancaire.</b> La trésorerie est calculée, pas relevée.</span></div>
+      </div>
+    </div>`;
+}
+
+function renderFinSettings(){
+  const el = document.getElementById('finance-settingsContent'); if(!el) return;
+  const S = FIN_SETTINGS;
+  el.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-building-bank',17)}<span>Trésorerie</span></div></div>
+        <label class="wiz-lab" style="margin-top:0">Solde de départ</label>
+        <div style="display:flex;align-items:center;gap:7px">
+          <input class="wiz-input" type="number" value="${S.soldeInitial}" onchange="setFinSetting('soldeInitial',this.value)">
+          <span>${S.devise}</span></div>
+        <label class="wiz-lab">À la date du</label>
+        <input class="wiz-input" type="date" value="${S.soldeInitialDate}" onchange="setFinSetting('soldeInitialDate',this.value)">
+        <label class="wiz-lab">Alerte si le runway descend sous</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${[3,6,9,12].map(n=>`<button class="filter-chip${S.seuilRunway===n?' active':''}" onclick="setFinSetting('seuilRunway',${n})">${n} mois</button>`).join('')}</div>
+        <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Le solde est <b>calculé</b> à partir de ce point de départ, pas relevé en banque.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">${ic('ti-target',17)}<span>Objectifs</span></div></div>
+        <label class="wiz-lab" style="margin-top:0">Objectif de MRR</label>
+        <div style="display:flex;align-items:center;gap:7px">
+          <input class="wiz-input" type="number" value="${S.objectifMRR}" onchange="setFinSetting('objectifMRR',this.value)">
+          <span>${S.devise}/mois</span></div>
+        <div style="display:flex;align-items:center;gap:11px;margin-top:18px">
+          <div class="param-toggle ${S.compterTempsMarketing?'on':''}" onclick="setFinSetting('compterTempsMarketing',${!S.compterTempsMarketing})" style="cursor:pointer"><div class="param-knob"></div></div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:600">Compter la valeur du temps</div>
+            <div style="font-size:11.5px;color:var(--th-text-2)">Les heures passées sur le marketing entrent dans le coût réel, à ${MKTG_SETTINGS.valeurHoraire} ${S.devise}/h</div></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><div class="card-title">${ic('ti-tag',17)}<span>Tarification TigerFlow</span></div></div>
+      <p style="font-size:12.5px;color:var(--th-text-2);line-height:1.7;margin-bottom:16px">Sert à calculer le point de rentabilité et les projections.</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+        <div><label class="wiz-lab" style="margin-top:0">Compte opérateur</label>
+          <div style="display:flex;align-items:center;gap:6px"><input class="wiz-input" type="number" value="${S.prixOperateur}" onchange="setFinSetting('prixOperateur',this.value)"><span>${S.devise}</span></div></div>
+        <div><label class="wiz-lab" style="margin-top:0">Compte technicien</label>
+          <div style="display:flex;align-items:center;gap:6px"><input class="wiz-input" type="number" value="${S.prixTechnicien}" onchange="setFinSetting('prixTechnicien',this.value)"><span>${S.devise}</span></div></div>
+        <div><label class="wiz-lab" style="margin-top:0">Client type — opérateurs</label>
+          <input class="wiz-input" type="number" value="${S.hypotheseClient.operateurs}" onchange="FIN_SETTINGS.hypotheseClient.operateurs=Number(this.value)||1;renderFinanceAll()"></div>
+        <div><label class="wiz-lab" style="margin-top:0">Client type — techniciens</label>
+          <input class="wiz-input" type="number" value="${S.hypotheseClient.techniciens}" onchange="FIN_SETTINGS.hypotheseClient.techniciens=Number(this.value)||1;renderFinanceAll()"></div>
+      </div>
+      <div class="hint-bar" style="margin-top:14px">${ic('ti-bulb',15)}<span>Le client type ne sert qu'<b>avant d'avoir des clients réels</b>. Dès la première signature, le MRR moyen est calculé sur vos vrais abonnements.</span></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><div class="card-title">${ic('ti-tag',17)}<span>Catégories de dépenses</span></div></div>
+      <div class="cat-list">
+        ${EXPENSE_CATEGORIES.map(c=>{ const n = EXPENSES.filter(e=>e.categorie===c.id).length;
+          const m = EXPENSES.filter(e=>e.categorie===c.id && e.type==='Récurrente' && expenseActiveAt(e,0)).reduce((s,e)=>s+chargeMensuelle(e),0);
+          return `<div class="cat-row">
+            <span class="fin-cat-dot" style="background:${c.couleur}"></span>
+            <div style="flex:1"><div style="font-size:13px;font-weight:600">${esc(c.label)}</div>
+              <div style="font-size:11.5px;color:var(--th-text-2)">${n} ligne${n>1?'s':''}</div></div>
+            <span style="font-size:13px;font-weight:700">${m?eur(m)+'/mois':'—'}</span></div>`; }).join('')}
+      </div>
+    </div>
+
+    <div class="alert warn" style="margin-top:16px"><div class="alert-icon">${ic('ti-alert-triangle',14)}</div>
+      <div class="alert-text"><b>Aucune connexion bancaire ni comptable.</b> Tout est calculé à partir de ce que vous saisissez et de ce que lisent les autres modules. Les connexions bancaires et les exports comptables restent <b>à brancher</b>.</div></div>`;
+}
+
+function renderFinanceAll(){
+  renderFinDashboard(); renderFinRevenue(); renderFinExpenses(); renderFinMarketing();
+  renderFinCommissions(); renderFinTreasury(); renderFinForecast(); renderFinKpi(); renderFinSettings();
 }
 
 /* ================= COMPETITOR WATCH ================= */
@@ -10719,17 +12353,6 @@ function bindEvents(){
   });
   document.getElementById('bugs-bugInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('bugs-addBtn').click(); });
 
-  document.getElementById('finance-addRevBtn').addEventListener('click', () => {
-    const label = document.getElementById('finance-revLabel').value.trim(); if(!label) return;
-    addRevenue(label, Number(document.getElementById('finance-revAmount').value)||0);
-    document.getElementById('finance-revLabel').value=''; document.getElementById('finance-revAmount').value='';
-  });
-  document.getElementById('finance-addExpBtn').addEventListener('click', () => {
-    const label = document.getElementById('finance-expLabel').value.trim(); if(!label) return;
-    addExpense(label, Number(document.getElementById('finance-expAmount').value)||0);
-    document.getElementById('finance-expLabel').value=''; document.getElementById('finance-expAmount').value='';
-  });
-
   document.getElementById('competitor-addBtn').addEventListener('click', () => {
     const name = document.getElementById('competitor-compName').value.trim(); if(!name) return;
     addCompetitor(name, document.getElementById('competitor-compNotes').value.trim());
@@ -10785,7 +12408,7 @@ async function init(){
   renderFbStats(); renderFeedbacks();
   renderRoadmap(); renderBacklog();
   renderBugsStats(); renderBugsOpen(); renderBugsCritical();
-  renderFinDashboard(); renderRevenue(); renderExpenses();
+  renderFinanceAll();
   renderCwStats(); renderCompetitors();
   renderContacts(); renderPartners(); renderNotes(); renderDecisions(); renderLaunch();
 }
