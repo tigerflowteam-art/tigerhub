@@ -1201,7 +1201,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v59';
+const APP_VERSION = 'v60';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -2584,6 +2584,28 @@ function renderPmSectors(){
 
     <div class="hint-bar">${ic('ti-link',16)}<span>Chaque secteur a son lancement dans <span class="obj-link" onclick="goTo('launch','launches')">Gestion des lancements</span>, avec ses risques et ses étapes.</span></div>`;
 }
+
+/* Notes de référence — les faits qu'on va rechercher sans arrêt */
+const SEED_NOTES = [
+  { id:'n_tarif', title:"Tarification TigerFlow",
+    body:"49 € par mois et par compte opérateur. 19 € par mois et par compte technicien. Un seul forfait au lancement ; d'autres plans viendront avec les nouvelles fonctionnalités. Un client type à 1 opérateur et 3 techniciens vaut 106 € de MRR.",
+    createdAt:'2026-11-10T00:00:00.000Z' },
+  { id:'n_posi', title:"Positionnement en une phrase",
+    body:"Le logiciel des métiers du dépannage d'urgence dont les clients sont surtout des particuliers. Concurrent direct d'InterFast, mais beaucoup plus simple à prendre en main.",
+    createdAt:'2026-11-15T00:00:00.000Z' },
+  { id:'n_args', title:"Les trois arguments qui portent",
+    body:"1. Être payé sur place : carte bancaire à la signature du devis, personne d'autre ne le fait. 2. Un seul planning au lieu de WhatsApp plus Google Agenda, avec adresse, code d'accès et historique. 3. Les comptes rendus d'intervention prêts en deux minutes depuis le terrain.",
+    createdAt:'2026-11-25T00:00:00.000Z' },
+  { id:'n_entite', title:"Entité et mentions obligatoires",
+    body:"TIGERFLOW Limited, Hong Kong. L'entité doit apparaître dans les mentions légales et les documents contractuels. Hébergement des données en Europe. Image de marque entièrement européenne : Hong Kong uniquement là où la loi l'exige.",
+    createdAt:'2026-11-05T00:00:00.000Z' },
+  { id:'n_secteurs', title:"Ordre d'ouverture des métiers",
+    body:"Dératisation 3D d'abord, puis assainissement (curage, pompage, débouchage, vidange), puis nettoyage et dégraissage des hottes professionnelles, puis nettoyage extrême (Diogène, après décès, débarras). Un métier à la fois, avec son vocabulaire.",
+    createdAt:'2026-11-20T00:00:00.000Z' },
+  { id:'n_charte', title:"Où est la charte graphique",
+    body:"Couleurs, police, formats et règles d'usage des logos sont dans Marketing → Paramètres. Ne jamais retaper le mot TIGERFLOW avec une police : utiliser les fichiers du pack logo.",
+    createdAt:'2026-11-25T00:00:00.000Z' },
+];
 
 /* ================= CONTACTS =================
    Un annuaire unique. Les personnes ne sont pas ressaisies : elles
@@ -14392,37 +14414,10 @@ function addCompetitor(name, notes){ competitors.unshift({id:'comp_'+Date.now(),
 function deleteCompetitor(id){ competitors=competitors.filter(c=>c.id!==id); saveKey('competitor-watch:competitors',competitors); renderCompetitors(); renderCwStats(); }
 
 /* ================= SMART CONTACTS ================= */
-function renderContacts(){
-  const c = document.getElementById('contacts-content'); if(!c) return;
-  if(contacts.length===0 && prospects.length===0){ c.innerHTML = `<div class="empty">${ic('ti-address-book',24)}Aucun contact pour l'instant.</div>`; return; }
-  const salesRows = prospects.map(p => `<tr>
-    <td><div class="dt-title">${esc(p.name)}</div></td>
-    <td><span class="badge">Prospect</span></td>
-    <td><span class="badge origin">${ic('ti-briefcase',12)}Prospection commerciale</span></td>
-    <td></td>
-  </tr>`).join('');
-  const manualRows = contacts.map(ct => `<tr>
-    <td><div class="dt-title">${esc(ct.name)}</div></td>
-    <td><span class="badge">${esc(ct.type)}</span></td>
-    <td>—</td>
-    <td class="dt-actions"><button class="delete-btn" style="opacity:1" onclick="deleteContact('${ct.id}')">${ic('ti-trash')}</button></td>
-  </tr>`).join('');
-  c.innerHTML = `<table class="data-table"><thead><tr><th>Contact</th><th>Type</th><th>Origine</th><th></th></tr></thead><tbody>${salesRows}${manualRows}</tbody></table>`;
-}
 function addContact(name, type){ contacts.unshift({id:'contact_'+Date.now(),name,type,createdAt:new Date().toISOString()}); saveKey('smart-contacts:contacts',contacts); renderContacts(); }
 function deleteContact(id){ contacts=contacts.filter(c=>c.id!==id); saveKey('smart-contacts:contacts',contacts); renderContacts(); }
 
 /* ================= PARTNERS ================= */
-function renderPartners(){
-  const c = document.getElementById('partners-content'); if(!c) return;
-  if(partners.length===0){ c.innerHTML = `<div class="empty">${ic('ti-handshake',24)}Aucun partenaire pour l'instant.</div>`; return; }
-  const rows = partners.map(p=>`<tr>
-    <td><div class="dt-title">${esc(p.name)}</div></td>
-    <td>${p.notes?esc(p.notes):'—'}</td>
-    <td class="dt-actions"><button class="delete-btn" style="opacity:1" onclick="deletePartner('${p.id}')">${ic('ti-trash')}</button></td>
-  </tr>`).join('');
-  c.innerHTML = `<table class="data-table"><thead><tr><th>Partenaire</th><th>Notes</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
-}
 function addPartner(name, notes){ partners.unshift({id:'partner_'+Date.now(),name,notes,createdAt:new Date().toISOString()}); saveKey('partners:partners',partners); renderPartners(); }
 function deletePartner(id){ partners=partners.filter(p=>p.id!==id); saveKey('partners:partners',partners); renderPartners(); }
 
@@ -14436,11 +14431,6 @@ function addNote(title, body){ notes.unshift({id:'note_'+Date.now(),title,body,c
 function deleteNote(id){ notes=notes.filter(n=>n.id!==id); saveKey('knowledge-center:notes',notes); renderNotes(); }
 
 /* ================= DECISION JOURNAL ================= */
-function renderDecisions(){
-  const c = document.getElementById('decision-content'); if(!c) return;
-  c.innerHTML = decisions.length===0 ? `<div class="empty">${ic('ti-notebook',24)}Aucune décision enregistrée.</div>` :
-    decisions.map(d=>`<div class="note-card"><div class="note-title">${esc(d.title)}</div>${d.body?`<div class="note-body">${esc(d.body)}</div>`:''}<div class="note-footer"><span class="note-date">${fmtDate(d.createdAt)}</span><button class="delete-btn" style="opacity:1" onclick="deleteDecision('${d.id}')">${ic('ti-trash')}</button></div></div>`).join('');
-}
 function addDecision(title, body){ decisions.unshift({id:'dec_'+Date.now(),title,body,createdAt:new Date().toISOString()}); saveKey('decision-journal:decisions',decisions); renderDecisions(); }
 function deleteDecision(id){ decisions=decisions.filter(d=>d.id!==id); saveKey('decision-journal:decisions',decisions); renderDecisions(); }
 
@@ -14525,6 +14515,7 @@ async function init(){
   bindEvents();
   await seedDemoCampaignsIfEmpty();
   refreshDemoDates();
+  if(!notes.length) notes.push(...SEED_NOTES);
   refreshAll();
   bindSubmenuFades();
   updateSubmenuFade(document.querySelector('.module-view.active'));

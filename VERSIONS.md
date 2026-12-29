@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v60** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Correction : trois modules écrasés par du code mort |
 | **v59** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Groupes de navigation repliables |
 | **v58** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Tout construit — plus aucune section vide |
 | **v57** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Success client, Priorités, Secteurs |
@@ -27,6 +28,23 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v60 — 29 décembre 2026
+
+**Correction.** Contacts, Partenaires et Journal des décisions
+s'affichaient vides. Leurs anciennes fonctions de rendu existaient encore
+plus bas dans le fichier : en JavaScript la dernière déclaration gagne,
+et c'est l'ancienne — qui lisait des listes vides — qui s'exécutait. Les
+trois versions mortes ont été supprimées.
+
+Le test de la v58 avait laissé passer le problème : son seuil comptait le
+titre de page comme du contenu. Il mesure maintenant ce qui vient après
+l'en-tête. Les 81 sections ont été revérifiées.
+
+**Centre de connaissances** — six notes de référence : la tarification,
+le positionnement en une phrase, les trois arguments qui portent,
+l'entité et les mentions obligatoires, l'ordre d'ouverture des métiers,
+et où trouver la charte.
 
 ### v59 — 29 décembre 2026
 
