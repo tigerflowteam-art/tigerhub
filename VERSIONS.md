@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v62** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Périmètre du commercial arrêté |
 | **v61** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Aperçu de la vue commercial |
 | **v60** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Correction : trois modules écrasés par du code mort |
 | **v59** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Groupes de navigation repliables |
@@ -29,6 +30,28 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v62 — 29 décembre 2026
+
+**Périmètre du commercial arrêté.** Un commercial freelance a accès à
+douze sections de Prospection : son tableau de bord, ses leads, ses
+prospects, sa prospection, son pipeline, ses rendez-vous, ses devis, ses
+contrats, ses clients, ses commissions, ses performances et les documents
+et scripts.
+
+Trois sections restent fermées : les paramètres, parce qu'il y changerait
+ses propres taux ; la vue d'équipe ; et le journal d'audit, qui reste la
+trace de la fondatrice.
+
+**Deux cloisonnements manquaient.** Les leads n'étaient pas filtrés : un
+commercial voyait toute la réserve, y compris les leads non attribués. Et
+la page Performances affichait le tableau de tous les commerciaux. Chacun
+ne voit plus que lui.
+
+**Panneau « Votre périmètre »** sur le tableau de bord du commercial : ce
+qu'il peut faire, ce qu'il ne peut pas et pourquoi, et ses taux de
+commission avec la règle des trois mois. Les règles connues d'avance
+évitent les litiges.
 
 ### v61 — 29 décembre 2026
 

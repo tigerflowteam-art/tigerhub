@@ -548,6 +548,13 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .res-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;align-items:center}
 .brand-swatch{width:100%;height:52px;border-radius:10px;border:1px solid var(--th-border)}
 .api-card{border:1px solid var(--th-border);border-radius:13px;padding:14px 15px;margin-bottom:11px}
+.perim{background:var(--th-card);border:1px solid var(--th-border);border-radius:14px;margin-bottom:16px;box-shadow:var(--th-shadow-sm);overflow:hidden}
+.perim-head{display:flex;align-items:center;gap:12px;padding:13px 17px;cursor:pointer}
+.perim-head:hover{background:var(--th-bg-alt)}
+.perim-head>.icon:first-child{color:var(--th-orange)}
+.perim-head>.icon:last-child{color:var(--th-text-3);transition:transform .18s}
+.perim.open .perim-head>.icon:last-child{transform:rotate(180deg)}
+.perim-body{padding:4px 17px 17px;border-top:1px solid var(--th-border)}
 .user-row{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid var(--th-border);
   border-radius:13px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
 .user-row:hover{border-color:rgba(255,90,31,0.4)}
@@ -1206,7 +1213,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v61';
+const APP_VERSION = 'v62';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -2611,6 +2618,57 @@ const SEED_NOTES = [
     body:"Couleurs, police, formats et règles d'usage des logos sont dans Marketing → Paramètres. Ne jamais retaper le mot TIGERFLOW avec une police : utiliser les fichiers du pack logo.",
     createdAt:'2026-11-25T00:00:00.000Z' },
 ];
+
+/* Ce qu'un commercial peut faire, et ce qu'il ne peut pas.
+   Affiché pour lui seul : les règles connues d'avance évitent les litiges. */
+let perimetreOuvert = false;
+function togglePerimetre(){ perimetreOuvert = !perimetreOuvert; renderSalesDashboard(); }
+function perimetreCommercial(){
+  if(canSeeAllReps()) return '';
+  const r = COMMISSION_SETTINGS.regles;
+  const peut = [
+    "Recevoir et traiter les leads qui vous sont attribués",
+    "Créer et suivre vos prospects, consigner vos appels et vos visites",
+    "Planifier vos rendez-vous et vos démonstrations",
+    "Établir des devis — une remise au-delà du seuil part en validation",
+    "Préparer un contrat et suivre son avancement",
+    "Suivre vos clients, leur démarrage et vos commissions",
+  ];
+  const peutPas = [
+    ["Envoyer ou signer un contrat", "Seule la fondatrice engage la société."],
+    ["Supprimer quoi que ce soit", "Rien ne s'efface : ni prospect, ni devis, ni historique."],
+    ["Réattribuer un lead ou changer son origine", "L'origine détermine votre commission : elle ne se modifie pas."],
+    ["Voir les chiffres des autres commerciaux", "Chacun travaille sur son portefeuille et sa zone."],
+    ["Modifier les règles de commission", "Elles sont fixées à l'avance et figées sur chaque vente."],
+  ];
+  return `<div class="perim ${perimetreOuvert?'open':''}">
+    <div class="perim-head" onclick="togglePerimetre()">
+      ${ic('ti-shield',16)}
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700">Votre périmètre</div>
+        <div style="font-size:11.5px;color:var(--th-text-2)">Ce que vous pouvez faire, et ce qui reste à la fondatrice</div></div>
+      ${ic('ti-chevron-down',15)}
+    </div>
+    ${perimetreOuvert?`<div class="perim-body">
+      <div class="grid-2" style="gap:18px">
+        <div>
+          <div style="font-size:11px;color:var(--th-green);font-weight:800;text-transform:uppercase;margin-bottom:9px">Vous pouvez</div>
+          ${peut.map(x=>`<div style="display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:12.5px;line-height:1.6">
+            ${ic('ti-circle-check',14)}<span>${esc(x)}</span></div>`).join('')}
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--th-text-3);font-weight:800;text-transform:uppercase;margin-bottom:9px">Vous ne pouvez pas</div>
+          ${peutPas.map(x=>`<div style="display:flex;gap:9px;align-items:flex-start;padding:5px 0">
+            ${ic('ti-circle-x',14)}<span style="font-size:12.5px;line-height:1.6"><b>${esc(x[0])}.</b>
+              <span style="color:var(--th-text-2)">${esc(x[1])}</span></span></div>`).join('')}
+        </div>
+      </div>
+      <div class="hint-bar" style="margin-top:14px">${ic('ti-coin',15)}<span>Vos commissions :
+        ${Object.entries(r).filter(([,v])=>v.actif).map(([k,v])=>`<b>${esc(k)}</b> ${v.mode==='Montant fixe'?v.valeur+' €':v.valeur+'%'}`).join(' · ')}.
+        Acquises après <b>${COMMISSION_SETTINGS.moisAcquisition} mois d'abonnement payé</b> par le client.</span></div>
+    </div>`:''}
+  </div>`;
+}
 
 /* ---------- Aperçu « vu par un commercial » ---------- */
 function renderUserSwitch(){
@@ -8708,6 +8766,12 @@ function scopedMeetings(){ return MEETINGS.filter(x=>monPerimetre(x.repId)); }
 function scopedQuotes(){ return QUOTES.filter(x=>monPerimetre(x.repId)); }
 function scopedContracts(){ return CONTRACTS.filter(x=>monPerimetre(x.repId)); }
 function scopedClients(){ return WON_CLIENTS.filter(x=>monPerimetre(x.repId)); }
+/* Un commercial ne voit que les leads qui lui sont attribués.
+   La réserve « à attribuer » reste la vôtre. */
+function monPerimetreLead(l){
+  if(canSeeAllReps()) return true;
+  return l.repId === CURRENT_USER.id;
+}
 function monPerimetre(repId){ return canSeeAllReps() || repId === CURRENT_USER.id; }
 function prospectById(id){ return PROSPECTS_DATA.find(p=>p.id===id); }
 function prospectCalls(id){ return CALLS.filter(c=>c.prospectId===id); }
@@ -8744,7 +8808,7 @@ function toggleLeadSel(id){
   renderSalesLeads();
 }
 function selectAllLeads(){
-  const list = LEADS.filter(l=>l.statut==='À attribuer' && matchSector(l.sectorId));
+  const list = LEADS.filter(l=>monPerimetreLead(l) && l.statut==='À attribuer' && matchSector(l.sectorId));
   leadSelection = leadSelection.length===list.length ? [] : list.map(l=>l.id);
   renderSalesLeads();
 }
@@ -8775,7 +8839,7 @@ function assignLeads(repId){
 }
 function autoAssignLeads(){
   if(!can('attribuer')){ alert("Seul l'Owner peut attribuer des leads."); return; }
-  const list = LEADS.filter(l=>l.statut==='À attribuer' && matchSector(l.sectorId));
+  const list = LEADS.filter(l=>monPerimetreLead(l) && l.statut==='À attribuer' && matchSector(l.sectorId));
   if(!list.length) return;
   const plan = list.map(l=>({ l, s:suggestAssignee(l) }));
   const resume = plan.map(x=>`• ${x.l.entreprise} → ${repName(x.s.repId)} (${x.s.raison})`).join('\n');
@@ -8820,7 +8884,7 @@ function resolveSignal(id, action){
 
 function renderSalesLeads(){
   const el = document.getElementById('sales-leadsContent'); if(!el) return;
-  const all = LEADS.filter(l=>matchSector(l.sectorId));
+  const all = LEADS.filter(l=>monPerimetreLead(l) && matchSector(l.sectorId));
   const aAttribuer = all.filter(l=>l.statut==='À attribuer');
   const signales = all.filter(l=>l.statut==='Signalé');
   const attribues = all.filter(l=>l.statut==='Attribué');
@@ -9070,7 +9134,11 @@ let CURRENT_USER = SALES_REPS[0];
 /* Modules ouverts à un commercial freelance */
 const MODULES_COMMERCIAL = ['sales'];
 /* Sections de Prospection fermées à un commercial freelance */
-const SECTIONS_FERMEES = ['settings', 'reps', 'audit', 'leads'];
+/* Fermé à un commercial : les règles (il changerait ses propres taux),
+   la vue d'équipe, et le journal d'audit qui reste votre trace à vous.
+   Les leads lui sont ouverts, mais seulement les siens : sans ça il ne
+   peut pas tenir le délai de 2 heures qu'on lui demande. */
+const SECTIONS_FERMEES = ['settings', 'reps', 'audit'];
 function accessibleModule(m){
   if(CURRENT_USER.isOwner) return true;
   return MODULES_COMMERCIAL.includes(m.id);
@@ -9215,7 +9283,7 @@ function renderSalesDashboard(){
   const cms = dashFilter(COMMISSIONS);
   const cmTotal = s => cms.filter(c=>c.statut===s).reduce((x,c)=>x+c.montant,0);
 
-  el.innerHTML = sectorSelector() + `
+  el.innerHTML = perimetreCommercial() + sectorSelector() + `
     <div class="ana-filters" style="margin-bottom:18px">
       <div class="ana-filter-group">
         <span class="ana-filter-lab">Période</span>
@@ -13313,13 +13381,16 @@ function renderSalesReps(){
 /* ---------- 11. PERFORMANCES ---------- */
 function renderSalesPerf(){
   const el = document.getElementById('sales-perfContent'); if(!el) return;
-  const tabs = ['Par commercial','Par canal','Par secteur'];
+  /* Un freelance voit ses propres chiffres, jamais ceux des autres :
+     un classement entre indépendants crée de la rivalité, pas des ventes. */
+  const tabs = canSeeAllReps() ? ['Par commercial','Par canal','Par secteur'] : ['Mes chiffres','Par canal','Par secteur'];
   let body = '';
   const P = scopedProspects();
 
   if(perfTab===0){
+    const repsVisibles = canSeeAllReps() ? SALES_REPS : SALES_REPS.filter(r=>r.id===CURRENT_USER.id);
     body = `<table class="data-table"><thead><tr><th>Commercial</th><th>Leads reçus</th><th>Auto-acquis</th><th>Total</th><th>Appels</th><th>RDV</th><th>Démos</th><th>Devis</th><th>Signés</th><th>Taux</th><th>MRR</th><th>Commissions</th></tr></thead><tbody>
-      ${SALES_REPS.map(r=>{
+      ${repsVisibles.map(r=>{
         const ps = PROSPECTS_DATA.filter(p=>p.repId===r.id);
         const leads = ps.filter(p=>p.origine==='Marketing TigerFlow').length;
         const auto = ps.filter(p=>p.origine==='Prospection commerciale').length;
