@@ -193,6 +193,58 @@ h1{font-family:Sora,Inter,sans-serif;font-size:23px;font-weight:700;margin-botto
 .tone{color:var(--th-text-3);font-size:13px;margin-bottom:26px}
 .panel{display:none}.panel.active{display:block}
 
+
+/* Recherche globale, notifications, formulaires */
+.gs-modal{width:min(660px,92vw);background:var(--th-card);border:1px solid var(--th-border);
+  border-radius:16px;box-shadow:0 24px 64px rgba(16,18,22,.22);overflow:hidden;margin-top:-8vh}
+.gs-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--th-border)}
+.gs-bar i{font-size:17px;color:var(--th-text-3)}
+.gs-input{flex:1;border:0;outline:0;font-size:15px;font-family:inherit;color:var(--th-text-1);background:transparent}
+.gs-results{max-height:min(460px,56vh);overflow:auto;padding:6px}
+.gs-cat{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--th-text-3);padding:10px 12px 5px}
+.gs-row{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;cursor:pointer}
+.gs-row:hover,.gs-row.sel{background:var(--th-orange-soft)}
+.gs-row.sel .gs-ico{color:var(--th-orange)}
+.gs-ico{color:var(--th-text-3);display:inline-flex;flex-shrink:0}
+.gs-txt{display:flex;flex-direction:column;min-width:0}
+.gs-txt b{font-size:13.5px;font-weight:600;color:var(--th-text-1);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-txt span{font-size:11.5px;color:var(--th-text-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-hint{padding:26px 18px;text-align:center;color:var(--th-text-3);font-size:13px;line-height:1.6}
+.gs-hint-row{display:flex;gap:7px;justify-content:center;margin-top:13px;flex-wrap:wrap}
+.gs-chip{border:1px solid var(--th-border);background:var(--th-bg);border-radius:8px;
+  padding:4px 11px;font-size:12px;color:var(--th-text-2);cursor:pointer;font-family:inherit}
+.gs-chip:hover{border-color:var(--th-orange);color:var(--th-orange)}
+
+.nt-row{display:flex;align-items:flex-start;gap:11px;padding:11px 12px;border-radius:11px;
+  cursor:pointer;border:1px solid transparent}
+.nt-row:hover{background:var(--th-bg);border-color:var(--th-border)}
+.nt-ico{display:inline-flex;flex-shrink:0;margin-top:1px;color:var(--th-text-3)}
+.nt-row.red .nt-ico{color:var(--th-red)}
+.nt-row.amber .nt-ico{color:#B54708}
+.nt-row.green .nt-ico{color:var(--th-green)}
+.nt-row.blue .nt-ico{color:var(--th-blue)}
+.nt-txt{display:flex;flex-direction:column;min-width:0}
+.nt-txt b{font-size:13px;font-weight:600;color:var(--th-text-1)}
+.nt-txt span{font-size:11.5px;color:var(--th-text-3);margin-top:1px}
+.nt-foot{font-size:11px;color:var(--th-text-3);line-height:1.55;padding:13px 12px 2px;
+  border-top:1px solid var(--th-border);margin-top:10px}
+
+.fm-intro{font-size:12.5px;color:var(--th-text-3);line-height:1.55;margin:-4px 0 16px}
+.fm-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fm-lab{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:600;
+  color:var(--th-text-2);letter-spacing:.01em}
+.fm-lab:has(textarea){grid-column:1/-1}
+.fm-in{border:1px solid var(--th-border);border-radius:9px;padding:8px 11px;font-size:13.5px;
+  font-family:inherit;color:var(--th-text-1);background:var(--th-card);width:100%;font-weight:400}
+.fm-in:focus{outline:0;border-color:var(--th-orange);box-shadow:0 0 0 3px var(--th-orange-soft)}
+textarea.fm-in{resize:vertical;line-height:1.5}
+.fm-err{display:none;background:#FEF3F2;border:1px solid #FDA29B;color:#B42318;
+  border-radius:9px;padding:9px 12px;font-size:12.5px;margin-top:14px}
+@media(max-width:620px){.fm-grid{grid-template-columns:1fr}}
+
 /* Top bar */
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:28px}
 .topbar-search{
@@ -773,6 +825,11 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 .wiz-chan{display:flex;align-items:center;gap:10px;border:1px solid var(--th-border);border-radius:12px;padding:11px 13px}
 .wiz-chan.sel{border-color:var(--th-green);background:var(--th-green-bg)}
 .wiz-body{min-height:230px}
+.wiz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.wiz-head h3{font-family:Sora,Inter,sans-serif;font-size:17px;font-weight:700;letter-spacing:-0.01em;margin:0;color:var(--th-text-1)}
+.wiz-x{background:transparent;border:0;padding:2px;color:var(--th-text-3);cursor:pointer;
+  display:inline-flex;align-items:center;flex-shrink:0;border-radius:7px;line-height:0}
+.wiz-x:hover{color:var(--th-text-1);background:var(--th-bg)}
 .wiz-foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--th-border)}
 .utm-val{font-size:12.5px;font-family:monospace;background:var(--th-bg-alt);border-radius:8px;padding:9px 11px;word-break:break-all}
 .today-bar{display:flex;align-items:center;gap:20px;background:var(--th-card);border:1px solid var(--th-border);border-radius:14px;padding:15px 20px;margin-bottom:16px;box-shadow:var(--th-shadow-sm);flex-wrap:wrap;font-size:13px}
@@ -939,6 +996,12 @@ select.status-select{border:1px solid var(--th-border);border-radius:9px;padding
 </aside>
 <div id="app"></div>
 <div class="modal-overlay" id="wizard-overlay"><div class="wiz-modal"><div id="wizard-body"></div></div></div>
+<div class="modal-overlay" id="gs-overlay"><div class="gs-modal">
+  <div class="gs-bar"><input id="gs-input" class="gs-input" placeholder="Rechercher une entreprise, un contact, un devis, un écran…" oninput="renderSearch(this.value)" autocomplete="off"><span class="topbar-kbd">esc</span></div>
+  <div id="gs-results" class="gs-results"></div></div></div>
+<div class="modal-overlay" id="nt-overlay"><div class="wiz-modal" style="max-width:520px"><div id="nt-body"></div></div></div>
+<div class="modal-overlay" id="qa-overlay"><div class="wiz-modal" style="max-width:440px"><div id="qa-body"></div></div></div>
+<div class="modal-overlay" id="fm-overlay"><div class="wiz-modal" style="max-width:600px"><div id="fm-body"></div></div></div>
 <div class="modal-overlay" id="user-overlay"><div class="wiz-modal" style="max-width:540px"><div id="user-body"></div></div></div>
 <div class="modal-overlay" id="sim-overlay"><div class="wiz-modal" style="max-width:580px"><div id="sim-body"></div></div></div>
 <div class="modal-overlay" id="nc-overlay"><div class="wiz-modal" style="max-width:620px"><div id="nc-body"></div></div></div>
@@ -1085,7 +1148,8 @@ const ICONS = {
 };
 function ic(name, size){
   const key = String(name||'').replace(/^ti-/,'');
-  const body = ICONS[key] || ICONS['circle-check'];
+  // Repli neutre : une coche laisserait croire que c'est fait.
+  const body = ICONS[key] || ICONS['info-circle'];
   const px = size || 16;
   return `<svg class="icon" width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
@@ -1224,7 +1288,7 @@ const MODULES = [
 
 /* Affiché dans la barre latérale : permet de voir immédiatement si
    le navigateur sert encore une version en cache. */
-const APP_VERSION = 'v66';
+const APP_VERSION = 'v67';
 let currentModule = 'dashboard';
 
 /* ---------- Fraîcheur des données de démonstration ----------
@@ -1409,9 +1473,9 @@ function buildApp(){
     const topbar = document.createElement('div');
     topbar.className = 'topbar';
     topbar.innerHTML = `
-      <div class="topbar-search">${ic('ti-search')}Rechercher dans TigerHub...<span class="topbar-kbd">⌘K</span></div>
-      <div class="topbar-icon-btn">${ic('ti-plus')}</div>
-      <div class="topbar-icon-btn" style="position:relative">${ic('ti-bell')}<span class="topbar-badge">3</span></div>
+      <div class="topbar-search" onclick="openSearch()" style="cursor:text">${ic('ti-search')}Rechercher dans TigerHub...<span class="topbar-kbd">⌘K</span></div>
+      <div class="topbar-icon-btn" onclick="openQuickAdd()" style="cursor:pointer" title="Créer">${ic('ti-plus')}</div>
+      <div class="topbar-icon-btn" onclick="openNotifs()" style="position:relative;cursor:pointer" title="À traiter">${ic('ti-bell')}<span class="topbar-badge">0</span></div>
       <div class="topbar-profile" onclick="document.getElementById('user-overlay').classList.add('open')" style="cursor:pointer">
         <div class="topbar-avatar" id="tb-avatar">S</div>
         <div class="topbar-profile-text"><div class="name" id="tb-name">Sophie</div><div class="role" id="tb-role">Owner</div></div>
@@ -1467,7 +1531,7 @@ function panelTemplate(moduleId, s){
         <button class="add-btn" id="${p}-addBtn">Capturer</button>
       </div></div><div id="${p}-content"></div>`;
     case 'mktgOverview': return `<h1>Vue d'ensemble</h1><p class="subtitle">Comment va mon marketing et qu'est-ce qui mérite mon attention ?</p><div id="${p}-overviewContent"></div>`;
-    case 'mktgAudiences': return `<div class="page-head"><div><h1>Audiences</h1><p class="subtitle">À qui je parle, et qui répond le mieux ?</p></div><button class="add-btn">${ic('ti-plus',14)} Nouveau segment</button></div><div id="${p}-audiencesContent"></div>`;
+    case 'mktgAudiences': return `<div class="page-head"><div><h1>Audiences</h1><p class="subtitle">À qui je parle, et qui répond le mieux ?</p></div><button class="add-btn" onclick="newAudience()">${ic('ti-plus',14)} Nouveau segment</button></div><div id="${p}-audiencesContent"></div>`;
     case 'mktgCampaigns': return `<div class="page-head"><div><h1>Plan de campagnes</h1><p class="subtitle">Qu'est-ce que je prévois de lancer et où en sont mes campagnes ?</p></div></div><div id="${p}-campaignsContent"></div>`;
     case 'mktgChannels': return `<div class="page-head"><div><h1>Canaux</h1><p class="subtitle">Sur quels canaux je travaille et lesquels fonctionnent ?</p></div></div><div id="${p}-channelsContent"></div>`;
     case 'mktgContents': return `<div class="page-head"><div><h1>Contenus</h1><p class="subtitle">Quels contenus ai-je, lesquels dois-je créer et où sont-ils utilisés ?</p></div></div><div id="${p}-contentsContent"></div>`;
@@ -1478,7 +1542,7 @@ function panelTemplate(moduleId, s){
     case 'salesDashboard': return `<div class="page-head"><div><h1>Tableau de bord</h1><p class="subtitle">Où en est ma prospection et qu'est-ce qui mérite mon attention ?</p></div></div><div id="${p}-dashboardContent"></div>`;
     case 'salesLeads': return `<div class="page-head"><div><h1>Leads entrants</h1><p class="subtitle">Leads générés par le Marketing, en attente d'attribution</p></div><button class="add-btn" onclick="openImportWizard()">${ic('ti-plus',14)} Importer une liste</button></div><div id="${p}-leadsContent"></div>`;
     case 'salesAudit': return `<div class="page-head"><div><h1>Journal d'audit</h1><p class="subtitle">Qui a fait quoi, quand — historique complet et non modifiable</p></div></div><div id="${p}-auditContent"></div>`;
-    case 'salesProspects': return `<div class="page-head"><div><h1>Prospects</h1><p class="subtitle">Toutes les entreprises à contacter ou déjà contactées</p></div><button class="add-btn" onclick="openImportWizard()">${ic('ti-upload',14)} Importer une liste</button></div><div id="${p}-prospectsContent"></div>`;
+    case 'salesProspects': return `<div class="page-head"><div><h1>Prospects</h1><p class="subtitle">Toutes les entreprises à contacter ou déjà contactées</p></div><button class="add-btn" onclick="openImportWizard()">${ic('ti-download',14)} Importer une liste</button></div><div id="${p}-prospectsContent"></div>`;
     case 'salesProspection': return `<div class="page-head"><div><h1>Prospection</h1><p class="subtitle">Appels sortants et tournées terrain</p></div></div><div id="${p}-prospectionContent"></div>`;
     case 'salesPipeline': return `<div class="page-head"><div><h1>Pipeline</h1><p class="subtitle">Où se trouve chaque prospect dans le parcours commercial</p></div></div><div id="${p}-pipelineContent"></div>`;
     case 'salesMeetings': return `<div class="page-head"><div><h1>Rendez-vous &amp; démonstrations</h1><p class="subtitle">Rendez-vous obtenus et démonstrations TigerFlow</p></div></div><div id="${p}-meetingsContent"></div>`;
@@ -1612,6 +1676,11 @@ function selectModule(moduleId){
   updateSubmenuFade(document.getElementById('view-' + moduleId));
 }
 function selectSection(moduleId, sectionId){
+  // Un identifiant inconnu affichait un ecran blanc : on retombe sur la 1re section.
+  try{ const _m = MODULES.find(x=>x.id===moduleId);
+    if(_m && !(_m.sections||[]).some(s=>s.id===sectionId && s.kind)){
+      const _f=(_m.sections||[]).find(s=>s.kind); if(_f) sectionId=_f.id; } }catch(e){}
+
   const view = document.getElementById('view-' + moduleId);
   view.querySelectorAll('.sub-item').forEach(el => {
     const on = el.dataset.section === sectionId;
@@ -4937,7 +5006,7 @@ function renderMktgAudiences(){
   }
   else if(audienceTab === 4){
     body = `
-      <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button class="add-btn">${ic('ti-plus',14)} Nouvel apprentissage</button></div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button class="add-btn" onclick="newLearning()">${ic('ti-plus',14)} Nouvel apprentissage</button></div>
       ${INSIGHTS.map(i=>`<div class="insight-card" onclick="openSegment('${i.segmentId}')" style="cursor:pointer">
         <div class="insight-icon">${ic('ti-bulb',15)}</div>
         <div style="flex:1"><div style="font-size:13.5px;line-height:1.65;margin-bottom:7px">${esc(i.texte)}</div>
@@ -7469,7 +7538,7 @@ function renderMktgExperiments(){
 
     <div class="zone-label zone-blue" style="display:flex;justify-content:space-between;align-items:center">
       <span style="display:flex;align-items:center;gap:7px">${ic('ti-flask',14)} Expérimentations en cours</span>
-      <button class="add-btn" style="text-transform:none;letter-spacing:0">${ic('ti-plus',13)} Nouvelle expérimentation</button>
+      <button class="add-btn" onclick="newExperiment()" style="text-transform:none;letter-spacing:0">${ic('ti-plus',13)} Nouvelle expérimentation</button>
     </div>
     ${enCours.length ? `<div class="exp-grid">${enCours.map(e=>card(e)).join('')}</div>`
       : `<div class="empty">${ic('ti-flask',24)}Aucune expérimentation en cours.</div>`}
@@ -7700,7 +7769,7 @@ function renderMktgIntelligence(){
 
       <div class="filter-bar">
         ${['Tous',...LEARNING_CATEGORIES.filter(c=>catsUsed.includes(c))].map(c=>`<button class="filter-chip${learnFilter===c?' active':''}" onclick="setLearnFilter('${c}')">${c}</button>`).join('')}
-        <button class="add-btn" style="margin-left:auto">${ic('ti-plus',14)} Nouvel apprentissage</button>
+        <button class="add-btn" onclick="newLearning()" style="margin-left:auto">${ic('ti-plus',14)} Nouvel apprentissage</button>
       </div>
 
       ${list.length ? list.sort((a,b)=>(CONFIDENCE_STYLE[b.confiance].n)-(CONFIDENCE_STYLE[a.confiance].n)).map(l=>{
@@ -9215,7 +9284,7 @@ function renderImportWizard(){
       <p class="wiz-q">Quel fichier voulez-vous importer ?</p>
       <label class="drop-zone">
         <input type="file" accept=".csv,.txt,.tsv" onchange="onImportFile(this)" style="display:none">
-        ${ic('ti-upload',26)}
+        ${ic('ti-download',26)}
         <div style="font-size:13.5px;font-weight:700;margin-top:10px">Choisir un fichier CSV</div>
         <div style="font-size:12px;color:var(--th-text-2);margin-top:4px">Séparateur point-virgule ou virgule, encodage UTF-8</div>
       </label>
@@ -9360,7 +9429,7 @@ function renderImportWizard(){
     ${body}
     <div class="wiz-foot">
       ${impStep>0 && impStep<4?`<button class="btn-ghost" onclick="impPrev()">Retour</button>`:'<span></span>'}
-      ${impStep===3?`<button class="add-btn" onclick="doImport()">${ic('ti-upload',14)} Importer ${d.resultats?d.resultats.pret.length:0} prospects</button>`
+      ${impStep===3?`<button class="add-btn" onclick="doImport()">${ic('ti-download',14)} Importer ${d.resultats?d.resultats.pret.length:0} prospects</button>`
         : impStep===4?`<button class="add-btn" onclick="closeImportWizard()">Terminer</button>`
         : `<button class="add-btn" ${peutAvancer?'':'disabled style="opacity:.45;cursor:not-allowed"'} onclick="${peutAvancer?'impNext()':''}">Continuer</button>`}
     </div>`;
@@ -9980,7 +10049,7 @@ function renderProspects(){
 
     <div class="filter-bar">
       ${['Tous',...PROSPECT_STAGES.filter(s=>stagesUsed.includes(s))].map(s=>`<button class="filter-chip${prosFilterStage===s?' active':''}" onclick="setPros('stage','${s}')">${s}</button>`).join('')}
-      <button class="add-btn" style="margin-left:auto">${ic('ti-plus',14)} Nouveau prospect</button>
+      <button class="add-btn" onclick="newProspect()" style="margin-left:auto">${ic('ti-plus',14)} Nouveau prospect</button>
     </div>
     <div class="search-bar" style="max-width:320px">${ic('ti-search')}<input type="text" placeholder="Rechercher une entreprise..." oninput="setProspectSearch(this.value)"></div>
 
@@ -13989,7 +14058,7 @@ function renderSalesReps(){
   const el = document.getElementById('sales-repsContent'); if(!el) return;
   if(openBriefId){ el.innerHTML = renderBriefing(openBriefId); return; }
   el.innerHTML = sectorSelector() + `
-    <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button class="add-btn">${ic('ti-plus',14)} Nouveau commercial</button></div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button class="add-btn" onclick="newRep()">${ic('ti-plus',14)} Nouveau commercial</button></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px">
       ${SALES_REPS.map(r=>{
         const ps = PROSPECTS_DATA.filter(p=>p.repId===r.id);
@@ -15238,6 +15307,600 @@ function toggleLaunchDone(id){ const it=launchItems.find(i=>i.id===id); if(it) i
 function deleteLaunchItem(id){ launchItems=launchItems.filter(i=>i.id!==id); saveKey('launch-manager:checklist',launchItems); renderLaunch(); }
 
 /* ---------- Liaison des événements (une seule fois) ---------- */
+/* ============ BARRE DU HAUT : recherche, notifications, creation rapide ============ */
+
+function norm(s){
+  return (s==null?'':String(s)).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+
+/* ---------- Recherche globale ---------- */
+
+// Chaque entree : ou aller, quoi afficher, quoi ouvrir.
+function searchIndex(){
+  const ix = [];
+  const push = (o) => ix.push(o);
+  const repNom = (id) => (SALES_REPS.find(r=>r.id===id)||{}).nom || '';
+
+  scopedProspects().forEach(p => push({
+    cat:'Prospects', icon:'ti-building', id:p.id,
+    titre:p.entreprise, sous:[p.contact, p.ville, p.stage].filter(Boolean).join(' · '),
+    cles:[p.entreprise,p.contact,p.ville,p.tel,p.email,p.cp],
+    mod:'sales', sec:'prospects', open:()=>openProspect(p.id)
+  }));
+
+  LEADS.filter(monPerimetreLead).forEach(l => push({
+    cat:'Leads', icon:'ti-inbox', id:l.id,
+    titre:l.entreprise, sous:[l.contact, l.ville, l.statut].filter(Boolean).join(' · '),
+    cles:[l.entreprise,l.contact,l.ville,l.tel,l.email],
+    mod:'sales', sec:'leads'
+  }));
+
+  WON_CLIENTS.forEach(c => {
+    const p = PROSPECTS_DATA.find(x=>x.id===c.prospectId) || {};
+    if(!canSeeAllReps() && c.repId !== CURRENT_USER.id) return;
+    push({
+      cat:'Clients', icon:'ti-star', id:c.id,
+      titre:p.entreprise || c.id, sous:[c.statutAbo, (c.mrr?c.mrr+' €/mois':'')].filter(Boolean).join(' · '),
+      cles:[p.entreprise,p.contact,p.ville,c.id],
+      mod:'sales', sec:'clients', open:()=>openClient(c.id)
+    });
+  });
+
+  QUOTES.forEach(q => {
+    const p = PROSPECTS_DATA.find(x=>x.id===q.prospectId) || {};
+    if(!canSeeAllReps() && q.repId !== CURRENT_USER.id) return;
+    push({
+      cat:'Devis', icon:'ti-file-text', id:q.id,
+      titre:(q.id||'Devis') + ' — ' + (p.entreprise||''),
+      sous:[q.statut, (q.montantMensuel?q.montantMensuel+' €/mois':'')].filter(Boolean).join(' · '),
+      cles:[q.id,p.entreprise,q.statut],
+      mod:'sales', sec:'quotes', open:()=>openQuote(q.id)
+    });
+  });
+
+  CONTRACTS.forEach(ct => {
+    const p = PROSPECTS_DATA.find(x=>x.id===ct.prospectId) || {};
+    push({
+      cat:'Contrats', icon:'ti-file-certificate', id:ct.id,
+      titre:(ct.numero||ct.id) + ' — ' + (p.entreprise||''), sous:ct.statut||'',
+      cles:[ct.numero,ct.id,p.entreprise],
+      mod:'sales', sec:'contracts', open:()=>openContract(ct.id)
+    });
+  });
+
+  MEETINGS.forEach(m => {
+    const p = PROSPECTS_DATA.find(x=>x.id===m.prospectId) || {};
+    if(!canSeeAllReps() && m.repId !== CURRENT_USER.id) return;
+    push({
+      cat:'Rendez-vous', icon:'ti-calendar', id:m.id,
+      titre:(p.entreprise||'RDV') + ' — ' + (m.date||''), sous:[m.heure,m.type,m.statut].filter(Boolean).join(' · '),
+      cles:[p.entreprise,m.date,m.objectif,m.type],
+      mod:'sales', sec:'meetings', open:()=>openMeeting(m.id)
+    });
+  });
+
+  if(canSeeAllReps()){
+    CONTENTS.forEach(ct => push({
+      cat:'Contenus', icon:'ti-pencil', id:ct.id,
+      titre:ct.titre, sous:[ct.canal, ct.statut, ct.date].filter(Boolean).join(' · '),
+      cles:[ct.titre,ct.canal,ct.message,ct.objectif],
+      mod:'marketing', sec:'contents', open:()=>openContent(ct.id)
+    }));
+
+    SALES_REPS.filter(r=>!r.isOwner).forEach(r => push({
+      cat:'Commerciaux', icon:'ti-users', id:r.id,
+      titre:r.nom, sous:[r.zone, r.statut].filter(Boolean).join(' · '),
+      cles:[r.nom,r.zone,r.role],
+      mod:'sales', sec:'reps', open:()=>openRepCom(r.id)
+    }));
+
+    LEARNINGS.forEach(l => push({
+      cat:'Apprentissages', icon:'ti-bulb', id:l.id,
+      titre:(l.texte||'').slice(0,80), sous:[l.categorie,l.confiance].filter(Boolean).join(' · '),
+      cles:[l.texte,l.categorie,l.observation],
+      mod:'marketing', sec:'intelligence'
+    }));
+  }
+
+  // Les ecrans eux-memes, pour naviguer au clavier.
+  MODULES.filter(accessibleModule).forEach(m =>
+    (m.sections||[]).filter(s=>s.kind && accessibleSection(m,s)).forEach(s => push({
+      cat:'Aller à', icon:'ti-target-arrow', id:m.id+'/'+s.id,
+      titre:s.label, sous:m.label, cles:[s.label,m.label],
+      mod:m.id, sec:s.id
+    }))
+  );
+  return ix;
+}
+
+let GS_RESULTS = [], GS_SEL = 0;
+
+function fermerTout(sauf){
+  document.querySelectorAll('.modal-overlay.open, .side-panel.open').forEach(o=>{
+    if(o.id !== sauf) o.classList.remove('open');
+  });
+}
+
+function openSearch(){
+  fermerTout('gs-overlay');
+  const ov = document.getElementById('gs-overlay');
+  ov.classList.add('open');
+  renderSearch('');
+  const inp = document.getElementById('gs-input');
+  if(inp){ inp.value=''; inp.focus(); }
+}
+function closeSearch(){ document.getElementById('gs-overlay').classList.remove('open'); }
+
+function renderSearch(q){
+  const terme = norm(q).trim();
+  const body = document.getElementById('gs-results');
+  if(!body) return;
+
+  if(!terme){
+    GS_RESULTS = [];
+    body.innerHTML = `<div class="gs-hint">
+      Cherchez une entreprise, un contact, une ville, un numéro de devis, un écran…
+      <div class="gs-hint-row">${['Dératis','Lyon','Devis','Prospects'].map(s=>
+        `<button class="gs-chip" onclick="document.getElementById('gs-input').value='${s}';renderSearch('${s}')">${s}</button>`).join('')}</div>
+    </div>`;
+    return;
+  }
+
+  const mots = terme.split(/\s+/).filter(Boolean);
+  const trouves = searchIndex().filter(e => {
+    const foin = norm((e.cles||[]).filter(Boolean).join(' '));
+    return mots.every(m => foin.includes(m));
+  });
+
+  // Ce qui porte le terme dans son nom passe devant ; les ecrans en dernier.
+  const score = (e) => {
+    if(e.cat === 'Aller à') return 9;
+    const t = norm(e.titre);
+    if(t.startsWith(terme)) return 0;      // commence par
+    if(mots.every(m => t.includes(m))) return 1;  // le nom contient tout
+    return 2;                               // trouve ailleurs (ville, tel, texte)
+  };
+  trouves.sort((a,b) => score(a) - score(b) || norm(a.titre).localeCompare(norm(b.titre)));
+  GS_RESULTS = trouves.slice(0,40); GS_SEL = 0;
+
+  if(!GS_RESULTS.length){
+    body.innerHTML = `<div class="gs-hint">Aucun résultat pour « ${q} ».</div>`;
+    return;
+  }
+
+  let html = '', catCourante = null;
+  GS_RESULTS.forEach((e,i) => {
+    if(e.cat !== catCourante){ catCourante = e.cat; html += `<div class="gs-cat">${e.cat}</div>`; }
+    html += `<div class="gs-row${i===0?' sel':''}" data-i="${i}" onclick="gsGo(${i})">
+      <span class="gs-ico">${ic(e.icon,15)}</span>
+      <span class="gs-txt"><b>${e.titre||''}</b>${e.sous?`<span>${e.sous}</span>`:''}</span>
+    </div>`;
+  });
+  body.innerHTML = html;
+}
+
+function gsGo(i){
+  const e = GS_RESULTS[i]; if(!e) return;
+  closeSearch();
+  if(e.mod) selectModule(e.mod);
+  if(e.sec) selectSection(e.mod, e.sec);
+  if(e.open) setTimeout(()=>{ try{ fermerTout(); e.open(); }catch(err){} }, 160);
+}
+
+function gsNav(d){
+  if(!GS_RESULTS.length) return;
+  GS_SEL = Math.max(0, Math.min(GS_RESULTS.length-1, GS_SEL + d));
+  const body = document.getElementById('gs-results');
+  [...body.querySelectorAll('.gs-row')].forEach(r =>
+    r.classList.toggle('sel', +r.dataset.i === GS_SEL));
+  const el = body.querySelector('.gs-row.sel');
+  if(el) el.scrollIntoView({block:'nearest'});
+}
+
+/* ---------- Notifications : calculees, jamais en dur ---------- */
+
+function notifs(){
+  const out = [];
+  const auj = new Date().toISOString().slice(0,10);
+  const jours = (d) => Math.round((new Date(auj) - new Date(d)) / 86400000);
+  const nom = (pid) => (PROSPECTS_DATA.find(p=>p.id===pid)||{}).entreprise || '';
+
+  // Relances depassees
+  scopedProspects()
+    .filter(p => p.prochainContact && p.prochainContact < auj && !['Gagné','Perdu'].includes(p.stage))
+    .sort((a,b)=>a.prochainContact.localeCompare(b.prochainContact))
+    .forEach(p => out.push({
+      ton:'red', icon:'ti-alert-triangle', titre:`${p.entreprise} — relance en retard`,
+      sous:`Prévue il y a ${jours(p.prochainContact)} j · ${p.prochaineAction||'à recontacter'}`,
+      go:()=>{ selectModule('sales'); selectSection('sales','prospects'); setTimeout(()=>openProspect(p.id),160); }
+    }));
+
+  // RDV du jour
+  MEETINGS.filter(m => m.date===auj && m.statut!=='Annulé' && (canSeeAllReps()||m.repId===CURRENT_USER.id))
+    .forEach(m => out.push({
+      ton:'blue', icon:'ti-calendar', titre:`RDV aujourd'hui — ${nom(m.prospectId)}`,
+      sous:`${m.heure||''} · ${m.type||''} ${m.mode?'· '+m.mode:''}`,
+      go:()=>{ selectModule('sales'); selectSection('sales','meetings'); setTimeout(()=>openMeeting(m.id),160); }
+    }));
+
+  // Devis qui expirent
+  QUOTES.filter(q => q.statut==='Envoyé' && q.validite && (canSeeAllReps()||q.repId===CURRENT_USER.id))
+    .forEach(q => {
+      const reste = -jours(q.validite);
+      if(reste > 7) return;
+      out.push({
+        ton: reste < 0 ? 'red' : 'amber', icon:'ti-file-text',
+        titre:`${q.id} — ${nom(q.prospectId)}`,
+        sous: reste < 0 ? `Expiré depuis ${-reste} j` : (reste===0 ? "Expire aujourd'hui" : `Expire dans ${reste} j`),
+        go:()=>{ selectModule('sales'); selectSection('sales','quotes'); setTimeout(()=>openQuote(q.id),160); }
+      });
+    });
+
+  if(canSeeAllReps()){
+    // Leads a attribuer
+    const na = LEADS.filter(l => l.statut === 'À attribuer');
+    if(na.length) out.push({
+      ton:'amber', icon:'ti-inbox', titre:`${na.length} lead${na.length>1?'s':''} à attribuer`,
+      sous: na.map(l=>l.entreprise).slice(0,3).join(', '),
+      go:()=>{ selectModule('sales'); selectSection('sales','leads'); }
+    });
+
+    // Commissions acquises non payees
+    const ap = COMMISSIONS.filter(c => c.statut === 'Acquise');
+    if(ap.length) out.push({
+      ton:'green', icon:'ti-currency-euro',
+      titre:`${ap.length} commission${ap.length>1?'s':''} à payer`,
+      sous:`${ap.reduce((s,c)=>s+(c.montant||0),0)} € au total`,
+      go:()=>{ selectModule('sales'); selectSection('sales','commissions'); }
+    });
+
+    // Contenus en retard
+    CONTENTS.filter(c => c.date && c.date < auj && ['Idée','À écrire','En cours','À valider'].includes(c.statut))
+      .forEach(c => out.push({
+        ton:'amber', icon:'ti-pencil', titre:`${c.titre} — non publié`,
+        sous:`Prévu le ${c.date} · ${c.statut}`,
+        go:()=>{ selectModule('marketing'); selectSection('marketing','contents'); setTimeout(()=>openContent(c.id),160); }
+      }));
+  }
+  return out;
+}
+
+function openNotifs(){
+  fermerTout('nt-overlay');
+  const ov = document.getElementById('nt-overlay');
+  const n = notifs();
+  document.getElementById('nt-body').innerHTML = `
+    <div class="wiz-head"><h3>À traiter</h3>
+      <button class="wiz-x" onclick="closeNotifs()">${ic('ti-circle-x',16)}</button></div>
+    ${ n.length ? n.map((x,i)=>`
+      <div class="nt-row ${x.ton}" onclick="ntGo(${i})">
+        <span class="nt-ico">${ic(x.icon,15)}</span>
+        <span class="nt-txt"><b>${x.titre}</b><span>${x.sous}</span></span>
+      </div>`).join('')
+      : `<div class="gs-hint">Rien à traiter. Tout est à jour.</div>` }
+    <div class="nt-foot">Calculé à l'instant depuis vos données — relances dépassées, RDV du jour,
+      devis qui expirent, leads à attribuer, commissions à payer, contenus non publiés.</div>`;
+  ov.classList.add('open');
+  window.__NT = n;
+}
+function closeNotifs(){ document.getElementById('nt-overlay').classList.remove('open'); }
+function ntGo(i){ const x=(window.__NT||[])[i]; closeNotifs(); if(x&&x.go) x.go(); }
+
+function syncNotifBadge(){
+  const n = notifs().length;
+  document.querySelectorAll('.topbar-badge').forEach(b => {
+    b.textContent = n > 9 ? '9+' : n;
+    b.style.display = n ? 'flex' : 'none';
+  });
+}
+
+/* ---------- Creation rapide ---------- */
+
+function openQuickAdd(){
+  fermerTout('qa-overlay');
+  const actions = [
+    {l:'Nouveau prospect', i:'ti-building', f:'newProspect()', ok:true},
+    {l:'Importer une liste', i:'ti-download', f:'openImportWizard()', ok:true},
+    {l:'Planifier un rendez-vous', i:'ti-calendar', f:"selectModule('sales');selectSection('sales','meetings')", ok:true},
+    {l:'Nouveau devis', i:'ti-file-text', f:"selectModule('sales');selectSection('sales','quotes')", ok:true},
+    {l:'Nouveau contenu', i:'ti-pencil', f:"selectModule('marketing');selectSection('marketing','contents')", ok:canSeeAllReps()},
+    {l:'Nouvelle dépense', i:'ti-currency-euro', f:"selectModule('finance');selectSection('finance','expenses')", ok:canSeeAllReps()},
+    {l:'Nouveau commercial', i:'ti-users', f:'newRep()', ok:canSeeAllReps()}
+  ].filter(a=>a.ok);
+
+  document.getElementById('qa-body').innerHTML = `
+    <div class="wiz-head"><h3>Créer</h3>
+      <button class="wiz-x" onclick="closeQuickAdd()">${ic('ti-circle-x',16)}</button></div>
+    ${actions.map(a=>`<div class="nt-row" onclick="closeQuickAdd();${a.f}">
+      <span class="nt-ico">${ic(a.i,15)}</span><span class="nt-txt"><b>${a.l}</b></span></div>`).join('')}`;
+  document.getElementById('qa-overlay').classList.add('open');
+}
+function closeQuickAdd(){ document.getElementById('qa-overlay').classList.remove('open'); }
+
+/* ---------- Clavier ---------- */
+
+document.addEventListener('keydown', (e) => {
+  const ouvert = document.getElementById('gs-overlay');
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+    e.preventDefault();
+    ouvert && ouvert.classList.contains('open') ? closeSearch() : openSearch();
+    return;
+  }
+  if(e.key === 'Escape'){
+    [...document.querySelectorAll('.modal-overlay.open')].forEach(o=>o.classList.remove('open'));
+    return;
+  }
+  if(ouvert && ouvert.classList.contains('open')){
+    if(e.key === 'ArrowDown'){ e.preventDefault(); gsNav(1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); gsNav(-1); }
+    else if(e.key === 'Enter'){ e.preventDefault(); gsGo(GS_SEL); }
+  }
+});
+
+// Fermer en cliquant a cote.
+document.addEventListener('click', (e) => {
+  if(e.target.classList && e.target.classList.contains('modal-overlay'))
+    e.target.classList.remove('open');
+});
+
+/* ============ FORMULAIRES DE CREATION ============ */
+/* Un seul moteur : on decrit les champs, il fait le reste. */
+
+let FORM_DEF = null;
+
+function champHTML(c){
+  const v = c.val==null ? '' : c.val;
+  if(c.type === 'select')
+    return `<label class="fm-lab">${c.label}${c.requis?' *':''}
+      <select class="fm-in" id="fm-${c.id}">
+        ${c.options.map(o=>`<option value="${o}"${o===v?' selected':''}>${o}</option>`).join('')}
+      </select></label>`;
+  if(c.type === 'textarea')
+    return `<label class="fm-lab">${c.label}${c.requis?' *':''}
+      <textarea class="fm-in" id="fm-${c.id}" rows="3" placeholder="${c.ph||''}">${v}</textarea></label>`;
+  return `<label class="fm-lab">${c.label}${c.requis?' *':''}
+    <input class="fm-in" id="fm-${c.id}" type="${c.type||'text'}" value="${v}" placeholder="${c.ph||''}"></label>`;
+}
+
+function openForm(def){
+  fermerTout('fm-overlay');
+  FORM_DEF = def;
+  document.getElementById('fm-body').innerHTML = `
+    <div class="wiz-head"><h3>${def.titre}</h3>
+      <button class="wiz-x" onclick="closeForm()">${ic('ti-circle-x',16)}</button></div>
+    ${def.intro ? `<p class="fm-intro">${def.intro}</p>` : ''}
+    <div class="fm-grid">${def.champs.map(champHTML).join('')}</div>
+    <div class="fm-err" id="fm-err"></div>
+    <div class="wiz-foot">
+      <button class="btn-ghost" onclick="closeForm()">Annuler</button>
+      <button class="add-btn" onclick="submitForm()">${def.cta || 'Créer'}</button>
+    </div>`;
+  document.getElementById('fm-overlay').classList.add('open');
+  const p = document.getElementById('fm-' + def.champs[0].id);
+  if(p) p.focus();
+}
+function closeForm(){ document.getElementById('fm-overlay').classList.remove('open'); FORM_DEF = null; }
+
+function submitForm(){
+  if(!FORM_DEF) return;
+  const vals = {};
+  FORM_DEF.champs.forEach(c => {
+    const el = document.getElementById('fm-' + c.id);
+    vals[c.id] = el ? el.value.trim() : '';
+  });
+
+  const manque = FORM_DEF.champs.filter(c => c.requis && !vals[c.id]).map(c => c.label);
+  const err = document.getElementById('fm-err');
+  if(manque.length){
+    err.textContent = 'À renseigner : ' + manque.join(', ') + '.';
+    err.style.display = 'block';
+    return;
+  }
+  const refus = FORM_DEF.verifier ? FORM_DEF.verifier(vals) : null;
+  if(refus){ err.textContent = refus; err.style.display = 'block'; return; }
+
+  FORM_DEF.creer(vals);
+  closeForm();
+  refreshAll();
+  if(typeof syncNotifBadge === 'function') syncNotifBadge();
+}
+
+function prochainId(prefixe, tableau){
+  let n = tableau.length + 1;
+  while(tableau.some(x => x.id === prefixe + n)) n++;
+  return prefixe + n;
+}
+
+/* ---------- Nouveau prospect ---------- */
+
+function newProspect(){
+  const auj = new Date().toISOString().slice(0,10);
+  const dans3j = new Date(Date.now() + 3*86400000).toISOString().slice(0,10);
+  const commerciaux = SALES_REPS.filter(r => !r.isOwner && r.statut !== 'Inactif');
+
+  openForm({
+    titre:'Nouveau prospect',
+    intro:"Le nom de l'entreprise suffit pour commencer. Le reste se complète au fil des appels.",
+    cta:'Créer le prospect',
+    champs:[
+      {id:'entreprise', label:'Entreprise', requis:true, ph:'Dératis Pro Lyon'},
+      {id:'contact',    label:'Contact',    ph:'Marc Dupuis'},
+      {id:'fonction',   label:'Fonction',   ph:'Gérant'},
+      {id:'tel',        label:'Téléphone',  ph:'04 72 00 00 00'},
+      {id:'email',      label:'Email',      type:'email', ph:'contact@exemple.fr'},
+      {id:'ville',      label:'Ville',      ph:'Lyon'},
+      {id:'taille',     label:'Taille',     type:'select', options:['','1-3 salariés','4-10 salariés','11-25 salariés','25+ salariés']},
+      {id:'secteur',    label:'Secteur',    type:'select', options:SECTORS.map(s=>s.libelle||s.nom)},
+      {id:'origine',    label:'Origine',    type:'select', options:['Prospection','Recommandation','Site web','Salon','Réseaux sociaux','Autre']},
+      {id:'repId',      label:'Commercial', type:'select',
+        options:[CURRENT_USER.isOwner ? 'Non attribué' : CURRENT_USER.nom]
+          .concat(CURRENT_USER.isOwner ? commerciaux.map(r=>r.nom) : []),
+        val: CURRENT_USER.isOwner ? 'Non attribué' : CURRENT_USER.nom},
+      {id:'prochainContact', label:'Prochaine relance', type:'date', val:dans3j},
+      {id:'notes',      label:'Notes', type:'textarea', ph:'Ce qui a été dit, ce qu\'il faut retenir…'}
+    ],
+    verifier(v){
+      const dejala = PROSPECTS_DATA.find(p => norm(p.entreprise) === norm(v.entreprise));
+      if(dejala){
+        const qui = SALES_REPS.find(r => r.id === dejala.repId);
+        return `« ${dejala.entreprise} » est déjà dans vos prospects`
+             + (dejala.ville ? ` (${dejala.ville})` : '')
+             + ` — étape « ${dejala.stage} »`
+             + (qui ? `, suivi par ${qui.nom}` : ', non attribué') + '.';
+      }
+      const enLead = LEADS.find(l => norm(l.entreprise) === norm(v.entreprise));
+      if(enLead) return `« ${enLead.entreprise} » est déjà arrivé en lead `
+             + `(${enLead.origine||'origine inconnue'}, statut « ${enLead.statut} »). `
+             + `Attribuez-le depuis Leads entrants plutôt que de le créer en double.`;
+      return null;
+    },
+    creer(v){
+      const sect = SECTORS.find(s => (s.libelle||s.nom) === v.secteur) || SECTORS[0];
+      const rep  = SALES_REPS.find(r => r.nom === v.repId);
+      PROSPECTS_DATA.push({
+        id: prochainId('pr', PROSPECTS_DATA),
+        entreprise:v.entreprise, contact:v.contact, fonction:v.fonction,
+        tel:v.tel, email:v.email, site:'', ville:v.ville, zone:'',
+        sectorId: sect ? sect.id : '', taille:v.taille, techniciens:'',
+        origine:v.origine, source:'Saisie manuelle',
+        repId: rep ? rep.id : null,
+        stage:'À contacter', cree:auj, dernierContact:'',
+        prochainContact:v.prochainContact, prochaineAction:'Premier appel',
+        notes:v.notes, mrrPotentiel:0, historique:[]
+      });
+      selectModule('sales'); selectSection('sales','prospects');
+    }
+  });
+}
+
+/* ---------- Nouveau commercial ---------- */
+
+function newRep(){
+  openForm({
+    titre:'Nouveau commercial',
+    intro:"Il pourra se connecter à TigerHub et n'y verra que ses propres prospects.",
+    cta:'Ajouter',
+    champs:[
+      {id:'nom',   label:'Nom',    requis:true, ph:'Camille Ferrand'},
+      {id:'role',  label:'Statut', type:'select', options:['Commercial freelance','Commercial salarié']},
+      {id:'zone',  label:'Zone',   requis:true, ph:'Auvergne-Rhône-Alpes'},
+      {id:'debut', label:'Démarrage', type:'date', val:new Date().toISOString().slice(0,10)},
+      {id:'objectifMensuel', label:'Objectif mensuel (signatures)', type:'number', val:3}
+    ],
+    verifier(v){
+      if(SALES_REPS.some(r => norm(r.nom) === norm(v.nom))) return `${v.nom} est déjà dans l'équipe.`;
+      return null;
+    },
+    creer(v){
+      SALES_REPS.push({
+        id: prochainId('rep', SALES_REPS),
+        nom:v.nom, role:v.role, statut:'Actif', debut:v.debut, zone:v.zone,
+        secteurs:[SECTORS[0] ? SECTORS[0].id : ''], modes:['Téléphone','Terrain'],
+        objectifMensuel: +v.objectifMensuel || 3, isOwner:false
+      });
+      selectModule('sales'); selectSection('sales','reps');
+    }
+  });
+}
+
+/* ---------- Nouveau segment (Audiences) ---------- */
+
+function newAudience(){
+  openForm({
+    titre:'Nouveau segment',
+    intro:"Un segment, c'est un type de client à qui vous parlez de la même façon.",
+    cta:'Créer le segment',
+    champs:[
+      {id:'nom',    label:'Nom du segment', requis:true, ph:'Dératiseurs indépendants'},
+      {id:'metier', label:'Métier',         requis:true, ph:'Dératisation'},
+      {id:'taille', label:'Taille',  type:'select', options:['1-3 salariés','4-10 salariés','11-25 salariés','25+ salariés']},
+      {id:'zone',   label:'Zone',    ph:'France entière'},
+      {id:'maturite', label:'Maturité numérique', type:'select', options:['Faible','Moyenne','Forte']},
+      {id:'persona', label:'Qui décide', type:'textarea', ph:"Le gérant, souvent seul, qui fait aussi les interventions…"},
+      {id:'messages', label:'Ce qui lui parle', type:'textarea', ph:'Un message par ligne'}
+    ],
+    verifier(v){
+      if(AUDIENCES.some(a => norm(a.nom) === norm(v.nom))) return `Le segment « ${v.nom} » existe déjà.`;
+      return null;
+    },
+    creer(v){
+      AUDIENCES.push({
+        id: prochainId('aud', AUDIENCES),
+        sectorId: SECTORS[0] ? SECTORS[0].id : '',
+        nom:v.nom, metier:v.metier, taille:v.taille, zone:v.zone,
+        maturite:v.maturite, phase:'À explorer', persona:v.persona,
+        messages: v.messages ? v.messages.split('\n').filter(Boolean) : [],
+        potentiel:''
+      });
+    }
+  });
+}
+
+/* ---------- Nouvelle experimentation ---------- */
+
+function newExperiment(){
+  const auj = new Date().toISOString().slice(0,10);
+  const dans30j = new Date(Date.now() + 30*86400000).toISOString().slice(0,10);
+  openForm({
+    titre:'Nouvelle expérimentation',
+    intro:"Une expérimentation teste une idée précise. Écrivez d'abord ce qui la validerait.",
+    cta:'Lancer',
+    champs:[
+      {id:'titre',     label:'Ce que vous testez', requis:true, ph:'Publier 3 fois par semaine sur LinkedIn'},
+      {id:'hypothese', label:'Hypothèse', requis:true, type:'textarea', ph:'Si je publie plus souvent, j\'aurai plus de demandes entrantes.'},
+      {id:'aDemontrer', label:'Ce qui la validerait', requis:true, ph:'Au moins 5 leads en 30 jours'},
+      {id:'kpi',       label:'Indicateur suivi', requis:true, ph:'Leads entrants'},
+      {id:'canal',     label:'Canal', type:'select', options:['LinkedIn','Facebook','Instagram','Email','Terrain','Téléphone','Autre']},
+      {id:'depart',    label:'Point de départ', type:'number', val:0},
+      {id:'objectif',  label:'Objectif', type:'number', val:5},
+      {id:'unite',     label:'Unité', ph:'leads'},
+      {id:'debut',     label:'Début', type:'date', val:auj},
+      {id:'finPrevue', label:'Fin prévue', type:'date', val:dans30j}
+    ],
+    creer(v){
+      EXPERIMENTS.push({
+        id: prochainId('exp', EXPERIMENTS),
+        titre:v.titre, sectorId:SECTORS[0]?SECTORS[0].id:'', segmentId:'', canal:v.canal,
+        campId:'', contenuId:'', status:'En cours',
+        hypothese:v.hypothese, aDemontrer:v.aDemontrer, kpi:v.kpi,
+        depart:+v.depart||0, objectif:+v.objectif||0, resultat:null, unite:v.unite,
+        kpiSecondaires:[], debut:v.debut, finPrevue:v.finPrevue, finReelle:null
+      });
+    }
+  });
+}
+
+/* ---------- Nouvel apprentissage ---------- */
+
+function newLearning(){
+  openForm({
+    titre:'Nouvel apprentissage',
+    intro:"Ce que vous avez compris et qui doit changer votre façon de faire.",
+    cta:'Enregistrer',
+    champs:[
+      {id:'texte',     label:'Ce que vous avez appris', requis:true, type:'textarea',
+       ph:'Les gérants répondent mieux au téléphone en fin de journée.'},
+      {id:'categorie', label:'Catégorie', type:'select',
+       options:['Message','Canal','Cible','Offre','Timing','Process']},
+      {id:'observation', label:'Ce que vous avez observé', type:'textarea', ph:'Sur quoi vous vous appuyez'},
+      {id:'action',    label:'Ce que vous changez', type:'textarea', ph:'La conséquence concrète'},
+      {id:'confiance', label:'Degré de confiance', type:'select', options:['À confirmer','Probable','Confirmé']},
+      {id:'preuve',    label:'Preuve', ph:'12 appels testés, 7 réponses'}
+    ],
+    creer(v){
+      LEARNINGS.push({
+        id: prochainId('lrn', LEARNINGS),
+        sectorId:SECTORS[0]?SECTORS[0].id:'', categorie:v.categorie, texte:v.texte,
+        confiance:v.confiance, type:'Observation', segmentId:'', canal:'', expId:'',
+        campIds:[], preuve:v.preuve, sources:[], observation:v.observation,
+        interpretation:'', action:v.action, verifie:v.confiance === 'Confirmé'
+      });
+    }
+  });
+}
+
+
 function bindEvents(){
   /* Les modules masqués par le rôle n'existent pas dans la page :
      chaque accès doit tolérer l'absence de l'élément. */
@@ -15320,6 +15983,7 @@ async function init(){
 /* Rend tous les modules. Appelé au démarrage et après une reconstruction
    du DOM (changement d'affichage des sections à venir). */
 function refreshAll(){
+  try{ syncNotifBadge(); }catch(e){}
   syncTopbarUser();
   renderCockpitAll(); renderSops(); renderLegalAll(); renderIdeaTriage(); renderSuccessAll(); renderFbPriorities(); renderPmSectors(); renderVisibilityAll(); renderCwAll(); renderPlannerWeek(); renderTeamAll(); renderBugsReleases(); renderBugsHistory(); renderAiAll(); renderPlanner(); renderIdeaBox();
   refreshMktgAll();

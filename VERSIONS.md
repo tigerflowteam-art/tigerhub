@@ -15,6 +15,7 @@ commit, et le fichier exact de chaque version reste récupérable.
 
 | Version | Commit | Date | Taille | Contenu |
 |---|---|---|---|---|
+| **v67** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 30 déc. 2026 | — | Revue des 21 modules : boutons morts, recherche, notifications |
 | **v66** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Import de fichiers réel |
 | **v65** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Détail de l'activité par commercial |
 | **v64** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | — | Briefing par commercial |
@@ -34,6 +35,48 @@ commit, et le fichier exact de chaque version reste récupérable.
 | **v50** | [`à venir`](https://github.com/tigerflowteam-art/tigerhub/commits/main) | 29 déc. 2026 | 916 641 o | Interface alignée sur TigerFlow, menu filtré |
 | **v49** | [`31e0f33`](https://github.com/tigerflowteam-art/tigerhub/commit/31e0f335e56392f284cc7aeef7ff68a90fb214a1) | 29 déc. 2026 | 919 670 o | Commissions, Finances, publication multi-réseau |
 | **v46** | [`270477a`](https://github.com/tigerflowteam-art/tigerhub/commit/270477a) | 25 août 2026 | 800 826 o | Clients gagnés — en ligne pendant 4 mois |
+
+### v67 — 30 décembre 2026
+
+**Revue de tous les modules, bouton par bouton.** 593 éléments
+cliquables passés au crible : 5 boutons de création ne faisaient rien,
+et trois éléments de la barre du haut — présents sur *tous* les écrans —
+non plus.
+
+**La recherche cherche vraiment.** ⌘K (ou Ctrl+K) ouvre une recherche
+sur les prospects, leads, clients, devis, contrats, rendez-vous,
+contenus, commerciaux et apprentissages — par nom, contact, ville,
+téléphone ou numéro de devis. Flèches pour naviguer, Entrée pour
+ouvrir la fiche. Ce qui porte le terme dans son nom passe devant.
+
+**Les notifications sont calculées**, plus écrites en dur : relances
+dépassées, rendez-vous du jour, devis qui expirent, leads à attribuer,
+commissions à payer, contenus non publiés. La pastille compte pour de
+bon et se met à jour à chaque changement.
+
+**Le bouton + ouvre un menu de création** adapté au rôle : un
+commercial n'y voit que ce qu'il a le droit de créer.
+
+**Cinq formulaires de création réels** : prospect, commercial, segment,
+expérimentation, apprentissage. Ils créent vraiment, refusent les
+champs vides, et signalent les doublons — y compris quand l'entreprise
+est déjà arrivée en lead, en indiquant où elle se trouve et qui la suit.
+
+**Bugs corrigés en chemin :**
+
+Les raccourcis de navigation visaient des noms de sections qui
+n'existaient pas (`salesProspects` au lieu de `prospects`) : un clic sur
+un résultat de recherche menait à un **écran blanc**. 21 corrections. Un
+filet de sécurité a été ajouté : un identifiant inconnu retombe
+désormais sur la première section du module au lieu de ne rien afficher.
+
+Huit icônes portaient un nom inexistant. Elles s'affichaient en
+**coche** — le symbole « c'est fait » — sans que rien ne le signale. Le
+repli est devenu neutre, pour que l'erreur se voie la prochaine fois.
+
+Les fenêtres pouvaient se superposer : ouvrir la recherche par-dessus
+une fiche laissait les deux à l'écran. Une seule à la fois désormais,
+et Échap ferme.
 
 ### v66 — 29 décembre 2026
 
